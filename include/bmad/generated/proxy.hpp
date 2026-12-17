@@ -4117,6 +4117,8 @@ void tao_histogram_struct_get_logical(const void *struct_obj, int field_id, bool
 void tao_histogram_struct_set_logical(void *struct_obj, int field_id, bool value_in);
 void tao_histogram_struct_get_real(const void *struct_obj, int field_id, double *value_out);
 void tao_histogram_struct_set_real(void *struct_obj, int field_id, double value_in);
+void tao_init_struct_get_integer(const void *struct_obj, int field_id, int *value_out);
+void tao_init_struct_set_integer(void *struct_obj, int field_id, int value_in);
 void tao_init_struct_get_logical(const void *struct_obj, int field_id, bool *value_out);
 void tao_init_struct_set_logical(void *struct_obj, int field_id, bool value_in);
 void tao_init_struct_get_init_name_info(const void *s, char **d, int *bounds, bool *a);
@@ -31571,6 +31573,7 @@ public:
       std::optional<std::string> noinit_arg = std::nullopt,
       std::optional<std::string> nostartup_arg = std::nullopt,
       std::optional<std::string> symbol_import_arg = std::nullopt,
+      std::optional<int> n_threads_arg = std::nullopt,
       std::optional<std::string> unique_name_suffix = std::nullopt
   )
       : FortranProxy() {
@@ -31654,6 +31657,8 @@ public:
       set_nostartup_arg(*nostartup_arg);
     if (symbol_import_arg)
       set_symbol_import_arg(*symbol_import_arg);
+    if (n_threads_arg)
+      set_n_threads_arg(*n_threads_arg);
     if (unique_name_suffix)
       set_unique_name_suffix(*unique_name_suffix);
   }
@@ -31738,6 +31743,8 @@ public:
   void set_nostartup_arg(const std::string &value);
   std::string symbol_import_arg() const; // 0D_NOT_character
   void set_symbol_import_arg(const std::string &value);
+  int n_threads_arg() const; // 0D_NOT_integer [dispatch:0]
+  void set_n_threads_arg(int value);
   std::string unique_name_suffix() const; // 0D_NOT_character
   void set_unique_name_suffix(const std::string &value);
 };

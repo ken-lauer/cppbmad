@@ -2991,6 +2991,7 @@ std::string to_string(const TaoInitStruct &self) {
        std::pair{"noinit_arg", self.noinit_arg()},
        std::pair{"nostartup_arg", self.nostartup_arg()},
        std::pair{"symbol_import_arg", self.symbol_import_arg()},
+       std::pair{"n_threads_arg", to_string(self.n_threads_arg())},
        std::pair{"unique_name_suffix", self.unique_name_suffix()}}
   );
 }
@@ -5784,6 +5785,15 @@ std::string to_string(const Tao::TaoShowThis &self) {
   return repr(
       &self,
       "Tao::TaoShowThis",
+      {std::pair{"result_id", self.result_id},
+       std::pair{"lines", to_string(self.lines)},
+       std::pair{"nl", to_string(self.nl)}}
+  );
+}
+std::string to_string(const Tao::TaoShowThisCapture &self) {
+  return repr(
+      &self,
+      "Tao::TaoShowThisCapture",
       {std::pair{"result_id", self.result_id},
        std::pair{"lines", to_string(self.lines)},
        std::pair{"nl", to_string(self.nl)}}

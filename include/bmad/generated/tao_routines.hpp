@@ -1913,6 +1913,18 @@ extern "C" void fortran_tao_run_cmd(
     bool &abort /* 0D_NOT_logical out */
 );
 bool tao_run_cmd(std::string which);
+extern "C" void fortran_tao_run_program(
+    const char *command /* 0D_NOT_character in */,
+    void *lines /* 1D_NOT_character in */,
+    bool &err /* 0D_NOT_logical out */
+);
+bool tao_run_program(std::string command, CharacterAlloc1D &lines);
+extern "C" void fortran_tao_run_python_script(
+    const char *script /* 0D_NOT_character in */,
+    void *lines /* 1D_NOT_character in */,
+    bool &err /* 0D_NOT_logical out */
+);
+bool tao_run_python_script(std::string script, CharacterAlloc1D &lines);
 extern "C" void fortran_tao_scale_cmd(
     const char *where /* 0D_NOT_character in */,
     double &y_min_in /* 0D_NOT_real in */,
@@ -2400,6 +2412,18 @@ struct TaoShowThis {
   int nl;
 };
 Tao::TaoShowThis tao_show_this(std::string what);
+extern "C" void fortran_tao_show_this_capture(
+    const char *what /* 0D_NOT_character in */,
+    const char *result_id /* 0D_NOT_character out */,
+    void *lines /* 1D_ALLOC_character out */,
+    int &nl /* 0D_NOT_integer out */
+);
+struct TaoShowThisCapture {
+  std::string result_id;
+  CharacterAlloc1D lines;
+  int nl;
+};
+Tao::TaoShowThisCapture tao_show_this_capture(std::string what);
 extern "C" void fortran_tao_single_mode(const char *char_ /* 0D_NOT_character in */);
 void tao_single_mode(std::string char_);
 extern "C" void fortran_tao_single_track(

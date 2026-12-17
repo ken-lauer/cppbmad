@@ -14674,6 +14674,14 @@ void TaoInitStruct::set_symbol_import_arg(const std::string &value) {
       static_cast<int>(value.length())
   );
 }
+int TaoInitStruct::n_threads_arg() const {
+  int value;
+  tao_init_struct_get_integer(fortran_ptr_, 0, &value);
+  return value;
+}
+void TaoInitStruct::set_n_threads_arg(int value) {
+  tao_init_struct_set_integer(fortran_ptr_, 0, value);
+}
 std::string TaoInitStruct::unique_name_suffix() const {
   FArray1D<char> arr =
       ProxyHelpers::get_array_1d<char>(fortran_ptr_, tao_init_struct_get_unique_name_suffix_info);

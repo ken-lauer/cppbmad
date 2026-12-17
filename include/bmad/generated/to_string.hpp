@@ -520,6 +520,7 @@ std::string to_string(const Tao::TaoSetQpPointStruct &self);
 std::string to_string(const Tao::TaoSetQpRectStruct &self);
 std::string to_string(const Tao::TaoSetRealValue &self);
 std::string to_string(const Tao::TaoShowThis &self);
+std::string to_string(const Tao::TaoShowThisCapture &self);
 std::string to_string(const Tao::TaoSplitComponent &self);
 std::string to_string(const Tao::TaoSubinUniNumber &self);
 std::string to_string(const Tao::TaoToPhaseAndCouplingReading &self);

@@ -5569,6 +5569,48 @@ abort : bool
 )"""
   );
   m.def(
+      "tao_run_program",
+      &Tao::tao_run_program,
+      nb::arg("command"),
+      nb::arg("lines"),
+      R"""(Wrapper for Fortran routine tao_run_program
+
+Parameters
+----------
+command : str
+    Shell command to run.
+
+lines : 1D array of str
+    Lines to feed to the command.
+
+Returns
+-------
+err : bool, optional
+    Set True if there is an error.
+)"""
+  );
+  m.def(
+      "tao_run_python_script",
+      &Tao::tao_run_python_script,
+      nb::arg("script"),
+      nb::arg("lines"),
+      R"""(Wrapper for Fortran routine tao_run_python_script
+
+Parameters
+----------
+script : str
+    Script name. May be followed by arguments for the script.
+
+lines : 1D array of str
+    Lines to feed to the script.
+
+Returns
+-------
+err : bool, optional
+    Set True if there is an error.
+)"""
+  );
+  m.def(
       "tao_scale_cmd",
       &Tao::tao_scale_cmd,
       nb::arg("where"),
@@ -6871,6 +6913,45 @@ lines : 1D array of str
 
 nl : int
     Number of lines(:).
+)"""
+  );
+  nb::class_<Tao::TaoShowThisCapture>(m, "TaoShowThisCapture", "tao_show_this_capture return type")
+      .def_ro("result_id", &Tao::TaoShowThisCapture::result_id)
+      .def_ro("lines", &Tao::TaoShowThisCapture::lines)
+      .def_ro("nl", &Tao::TaoShowThisCapture::nl)
+      .def("__len__", [](const Tao::TaoShowThisCapture &) { return 3; })
+      .def("__getitem__", [](const Tao::TaoShowThisCapture &s, int i) -> nb::object {
+        if (i < 0)
+          i += 3;
+        if (i == 0)
+          return nb::cast(s.result_id);
+        if (i == 1)
+          return nb::cast(s.lines);
+        if (i == 2)
+          return nb::cast(s.nl);
+        throw nb::index_error();
+      });
+  m.def(
+      "tao_show_this_capture",
+      &Tao::tao_show_this_capture,
+      nb::arg("what"),
+      R"""(Wrapper for Fortran routine tao_show_this_capture
+
+Parameters
+----------
+what : str
+    What to show.
+
+Returns
+-------
+result_id : str
+    See tao_show_this.
+
+lines : 1D array of str
+    Output lines.
+
+nl : int
+    Number of lines.
 )"""
   );
   m.def(

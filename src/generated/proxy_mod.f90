@@ -63376,6 +63376,33 @@ contains
     endif
   end subroutine
     
+  ! dispatch: tao_init_struct%integer (1 fields)
+
+  subroutine tao_init_struct_get_integer(struct_obj_ptr, field_id, value_out) &
+      bind(c, name='tao_init_struct_get_integer')
+    type(c_ptr), intent(in), value :: struct_obj_ptr
+    integer(c_int), intent(in), value :: field_id
+    integer(c_int), intent(out) :: value_out
+    type(tao_init_struct), pointer :: struct_obj
+    call c_f_pointer(struct_obj_ptr, struct_obj)
+    select case(field_id)
+    case(0); value_out = struct_obj%n_threads_arg
+    end select
+  end subroutine
+
+
+  subroutine tao_init_struct_set_integer(struct_obj_ptr, field_id, value_in) &
+      bind(c, name='tao_init_struct_set_integer')
+    type(c_ptr), intent(in), value :: struct_obj_ptr
+    integer(c_int), intent(in), value :: field_id
+    integer(c_int), intent(in), value :: value_in
+    type(tao_init_struct), pointer :: struct_obj
+    call c_f_pointer(struct_obj_ptr, struct_obj)
+    select case(field_id)
+    case(0); struct_obj%n_threads_arg = value_in
+    end select
+  end subroutine
+
   ! dispatch: tao_init_struct%logical (3 fields)
 
   subroutine tao_init_struct_get_logical(struct_obj_ptr, field_id, value_out) &
