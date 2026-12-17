@@ -2342,6 +2342,8 @@
 | [`tao_regression_test`](tao.md#tao_regression_test) | Routine | [Tao](tao.md) |
 | [`tao_remove_blank_characters`](tao.md#tao_remove_blank_characters) | Routine | [Tao](tao.md) |
 | [`tao_run_cmd`](tao.md#tao_run_cmd) | Routine | [Tao](tao.md) |
+| [`tao_run_program`](tao.md#tao_run_program) | Routine | [Tao](tao.md) |
+| [`tao_run_python_script`](tao.md#tao_run_python_script) | Routine | [Tao](tao.md) |
 | [`tao_scale_cmd`](tao.md#tao_scale_cmd) | Routine | [Tao](tao.md) |
 | [`tao_scale_graph`](tao.md#tao_scale_graph) | Routine | [Tao](tao.md) |
 | [`tao_scale_ping_data`](tao.md#tao_scale_ping_data) | Routine | [Tao](tao.md) |
@@ -2398,6 +2400,7 @@
 | [`tao_show_cmd`](tao.md#tao_show_cmd) | Routine | [Tao](tao.md) |
 | [`tao_show_constraints`](tao.md#tao_show_constraints) | Routine | [Tao](tao.md) |
 | [`tao_show_this`](tao.md#tao_show_this) | Routine | [Tao](tao.md) |
+| [`tao_show_this_capture`](tao.md#tao_show_this_capture) | Routine | [Tao](tao.md) |
 | [`tao_single_mode`](tao.md#tao_single_mode) | Routine | [Tao](tao.md) |
 | [`tao_single_track`](tao.md#tao_single_track) | Routine | [Tao](tao.md) |
 | [`tao_spin_matrices_calc_needed`](tao.md#tao_spin_matrices_calc_needed) | Routine | [Tao](tao.md) |

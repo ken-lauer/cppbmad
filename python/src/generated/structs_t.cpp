@@ -5490,6 +5490,7 @@ void init_tao_init_struct(nb::module_ &m, nb::class_<TaoInitStruct> &cls) {
              std::optional<std::string>,
              std::optional<std::string>,
              std::optional<std::string>,
+             std::optional<int>,
              std::optional<std::string>>(),
          nb::arg("parse_cmd_args") = nb::none(),
          nb::arg("debug_switch") = nb::none(),
@@ -5531,6 +5532,7 @@ void init_tao_init_struct(nb::module_ &m, nb::class_<TaoInitStruct> &cls) {
          nb::arg("noinit_arg") = nb::none(),
          nb::arg("nostartup_arg") = nb::none(),
          nb::arg("symbol_import_arg") = nb::none(),
+         nb::arg("n_threads_arg") = nb::none(),
          nb::arg("unique_name_suffix") = nb::none()
   )
       .def_prop_rw(
@@ -5771,6 +5773,12 @@ void init_tao_init_struct(nb::module_ &m, nb::class_<TaoInitStruct> &cls) {
           &TaoInitStruct::symbol_import_arg,
           &TaoInitStruct::set_symbol_import_arg,
           "-symbol_import       command line argument"
+      )
+      .def_prop_rw(
+          "n_threads_arg",
+          &TaoInitStruct::n_threads_arg,
+          &TaoInitStruct::set_n_threads_arg,
+          "-n_threads           command line argument. -1 => not set."
       )
       .def_prop_rw(
           "unique_name_suffix",

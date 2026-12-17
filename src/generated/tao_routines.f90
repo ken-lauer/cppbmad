@@ -41,9 +41,10 @@ use tao_interface, only: tao_abort_command_file, tao_alias_cmd, tao_beam_emit_ca
     tao_pointer_to_universes, tao_print_command_line_info, tao_ptc_normal_form, tao_python_cmd, &
     tao_quiet_set, tao_rad_int_calc_needed, tao_re_allocate_expression_info, tao_read_cmd, &
     tao_read_phase_space_index, tao_regression_test, tao_remove_blank_characters, tao_run_cmd, &
-    tao_scale_ping_data, tao_set_data_useit_opt, tao_set_flags_for_changed_attribute, &
-    tao_set_invalid, tao_set_opt_vars, tao_set_var_model_value, tao_set_var_useit_opt, &
-    tao_setup_key_table, tao_shape_init, tao_show_cmd, tao_show_this, tao_single_mode, &
+    tao_run_program, tao_run_python_script, tao_scale_ping_data, tao_set_data_useit_opt, &
+    tao_set_flags_for_changed_attribute, tao_set_invalid, tao_set_opt_vars, &
+    tao_set_var_model_value, tao_set_var_useit_opt, tao_setup_key_table, tao_shape_init, &
+    tao_show_cmd, tao_show_this, tao_show_this_capture, tao_single_mode, &
     tao_spin_matrices_calc_needed, tao_spin_tracking_turn_on, tao_split_component, &
     tao_srdt_calc_needed, tao_subin_uni_number, tao_symbol_import_from_lat, tao_taper_cmd, &
     tao_to_real, tao_top_level, tao_turn_on_special_calcs_if_needed_for_plotting, &
@@ -6988,6 +6989,92 @@ subroutine fortran_tao_run_cmd (which, abort) bind(c)
   call c_f_pointer(abort, f_abort_ptr)
   f_abort_ptr = f_abort
 end subroutine
+subroutine fortran_tao_run_program (command, lines, err) bind(c)
+
+  use array_desc_mod
+  implicit none
+  ! ** In parameters **
+  type(c_ptr), intent(in), value :: command
+  character(len=4096), target :: f_command
+  character(kind=c_char), pointer :: f_command_ptr(:)
+  type(c_ptr), intent(in), value :: lines
+  type(character_container_alloc), pointer :: f_lines
+  character(200), allocatable :: f_lines_local(:)
+  ! ** Out parameters **
+  type(c_ptr), intent(in), value :: err  ! 0D_NOT_logical
+  logical :: f_err
+  logical(c_bool), pointer :: f_err_ptr
+  ! ** End of parameters **
+  ! in: f_command 0D_NOT_character
+  if (.not. c_associated(command)) return
+  call c_f_pointer(command, f_command_ptr, [huge(0)])
+  call to_f_str(f_command_ptr, f_command)
+  !! container character array (1D_NOT_character)
+  if (c_associated(lines))   call c_f_pointer(lines, f_lines)
+  if (c_associated(lines) .and. allocated(f_lines%data)) then
+    allocate(f_lines_local, mold=f_lines%data)
+    f_lines_local = ''
+  endif
+  ! out: f_err 0D_NOT_logical
+  if (c_associated(err)) then
+    call c_f_pointer(err, f_err_ptr)
+  else
+    f_err_ptr => null()
+  endif
+  call tao_run_program(f_command, f_lines_local, f_err)
+
+  !! copy allocatable character result into container
+  if (c_associated(lines) .and. allocated(f_lines_local)) then
+    if (allocated(f_lines%data)) deallocate(f_lines%data)
+    allocate(f_lines%data, source=f_lines_local)
+  endif
+  ! out: f_err 0D_NOT_logical
+  call c_f_pointer(err, f_err_ptr)
+  f_err_ptr = f_err
+end subroutine
+subroutine fortran_tao_run_python_script (script, lines, err) bind(c)
+
+  use array_desc_mod
+  implicit none
+  ! ** In parameters **
+  type(c_ptr), intent(in), value :: script
+  character(len=4096), target :: f_script
+  character(kind=c_char), pointer :: f_script_ptr(:)
+  type(c_ptr), intent(in), value :: lines
+  type(character_container_alloc), pointer :: f_lines
+  character(200), allocatable :: f_lines_local(:)
+  ! ** Out parameters **
+  type(c_ptr), intent(in), value :: err  ! 0D_NOT_logical
+  logical :: f_err
+  logical(c_bool), pointer :: f_err_ptr
+  ! ** End of parameters **
+  ! in: f_script 0D_NOT_character
+  if (.not. c_associated(script)) return
+  call c_f_pointer(script, f_script_ptr, [huge(0)])
+  call to_f_str(f_script_ptr, f_script)
+  !! container character array (1D_NOT_character)
+  if (c_associated(lines))   call c_f_pointer(lines, f_lines)
+  if (c_associated(lines) .and. allocated(f_lines%data)) then
+    allocate(f_lines_local, mold=f_lines%data)
+    f_lines_local = ''
+  endif
+  ! out: f_err 0D_NOT_logical
+  if (c_associated(err)) then
+    call c_f_pointer(err, f_err_ptr)
+  else
+    f_err_ptr => null()
+  endif
+  call tao_run_python_script(f_script, f_lines_local, f_err)
+
+  !! copy allocatable character result into container
+  if (c_associated(lines) .and. allocated(f_lines_local)) then
+    if (allocated(f_lines%data)) deallocate(f_lines%data)
+    allocate(f_lines%data, source=f_lines_local)
+  endif
+  ! out: f_err 0D_NOT_logical
+  call c_f_pointer(err, f_err_ptr)
+  f_err_ptr = f_err
+end subroutine
 subroutine fortran_tao_scale_cmd (where, y_min_in, y_max_in, axis, include_wall, gang, exact, &
     turn_autoscale_off) bind(c)
 
@@ -8912,6 +8999,45 @@ subroutine fortran_tao_show_this (what, result_id, lines, nl) bind(c)
   !! container character array (1D_ALLOC_character)
   if (c_associated(lines))   call c_f_pointer(lines, f_lines)
   call tao_show_this(f_what, f_result_id, f_lines_local, f_nl)
+
+  ! out: f_result_id 0D_NOT_character
+  call c_f_pointer(result_id, f_result_id_ptr, [len_trim(f_result_id) + 1])
+  call to_c_str(f_result_id, f_result_id_ptr)
+  !! copy allocatable character result into container
+  if (c_associated(lines) .and. allocated(f_lines_local)) then
+    if (allocated(f_lines%data)) deallocate(f_lines%data)
+    allocate(f_lines%data, source=f_lines_local)
+  endif
+  ! out: f_nl 0D_NOT_integer
+  call c_f_pointer(nl, f_nl_ptr)
+  f_nl_ptr = f_nl
+end subroutine
+subroutine fortran_tao_show_this_capture (what, result_id, lines, nl) bind(c)
+
+  use array_desc_mod
+  implicit none
+  ! ** In parameters **
+  type(c_ptr), intent(in), value :: what
+  character(len=4096), target :: f_what
+  character(kind=c_char), pointer :: f_what_ptr(:)
+  ! ** Out parameters **
+  type(c_ptr), intent(in), value :: result_id
+  character(len=4096), target :: f_result_id
+  character(kind=c_char), pointer :: f_result_id_ptr(:)
+  type(c_ptr), intent(in), value :: lines
+  type(character_container_alloc), pointer :: f_lines
+  character(200), allocatable :: f_lines_local(:)
+  type(c_ptr), intent(in), value :: nl  ! 0D_NOT_integer
+  integer :: f_nl
+  integer(c_int), pointer :: f_nl_ptr
+  ! ** End of parameters **
+  ! in: f_what 0D_NOT_character
+  if (.not. c_associated(what)) return
+  call c_f_pointer(what, f_what_ptr, [huge(0)])
+  call to_f_str(f_what_ptr, f_what)
+  !! container character array (1D_ALLOC_character)
+  if (c_associated(lines))   call c_f_pointer(lines, f_lines)
+  call tao_show_this_capture(f_what, f_result_id, f_lines_local, f_nl)
 
   ! out: f_result_id 0D_NOT_character
   call c_f_pointer(result_id, f_result_id_ptr, [len_trim(f_result_id) + 1])

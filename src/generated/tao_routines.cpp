@@ -2621,6 +2621,24 @@ bool Tao::tao_run_cmd(std::string which) {
   fortran_tao_run_cmd(/* const char* */ _which, /* bool& */ _abort);
   return _abort;
 }
+bool Tao::tao_run_program(std::string command, CharacterAlloc1D &lines) {
+  auto _command = command.c_str();
+  // intent=in character array container
+  bool _err{};
+  fortran_tao_run_program(/* const char* */ _command,
+                          /* void* */ lines.get_fortran_ptr(),
+                          /* bool& */ _err);
+  return _err;
+}
+bool Tao::tao_run_python_script(std::string script, CharacterAlloc1D &lines) {
+  auto _script = script.c_str();
+  // intent=in character array container
+  bool _err{};
+  fortran_tao_run_python_script(/* const char* */ _script,
+                                /* void* */ lines.get_fortran_ptr(),
+                                /* bool& */ _err);
+  return _err;
+}
 void Tao::tao_scale_cmd(
     std::string where,
     double y_min_in,
@@ -3340,6 +3358,18 @@ Tao::TaoShowThis Tao::tao_show_this(std::string what) {
                         /* void* */ lines.get_fortran_ptr(),
                         /* int& */ _nl);
   return TaoShowThis{_result_id, std::move(lines), _nl};
+}
+Tao::TaoShowThisCapture Tao::tao_show_this_capture(std::string what) {
+  auto _what = what.c_str();
+  char _result_id[4096];
+  // intent=out character array container
+  auto lines{CharacterAlloc1D()};
+  int _nl{};
+  fortran_tao_show_this_capture(/* const char* */ _what,
+                                /* const char* */ _result_id,
+                                /* void* */ lines.get_fortran_ptr(),
+                                /* int& */ _nl);
+  return TaoShowThisCapture{_result_id, std::move(lines), _nl};
 }
 void Tao::tao_single_mode(std::string char_) {
   auto _char_ = char_.c_str();
