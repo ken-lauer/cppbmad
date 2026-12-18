@@ -133,7 +133,7 @@ CppBmadTest::TestCharacterScalar CppBmadTest::test_character_scalar(
 ) {
   auto _val_in = val_in.c_str();
   auto _val_inout = val_inout.c_str(); // ptr, inout, required
-  char _val_out[4096];
+  char _val_out[4097];
   // opt_status: out NOT (CppWrapperGeneralArgumentArray) (['2'])
   Bmad::array_descriptor_t _opt_status_desc;
   _opt_status_desc.rank = 1;

@@ -822,6 +822,7 @@ subroutine fortran_add_superimpose (lat, super_ele_in, ix_branch, err_flag, supe
   ! in: f_ix_branch 0D_NOT_integer
   f_ix_branch = ix_branch
   ! out: f_super_ele_out 0D_PTR_type
+  nullify(f_super_ele_out)
   if (c_associated(super_ele_out))   call c_f_pointer(super_ele_out, f_super_ele_out)
   ! in: f_save_null_drift 0D_NOT_logical
   if (c_associated(save_null_drift)) then
@@ -896,6 +897,7 @@ subroutine fortran_add_this_multipass (lat, m_slaves, lord_in) bind(c)
     f_m_slaves => null()
   endif
   ! inout: f_lord_in 0D_NOT_type
+  nullify(f_lord_in)
   if (c_associated(lord_in))   call c_f_pointer(lord_in, f_lord_in)
   call add_this_multipass(f_lat, f_m_slaves, f_lord_in)
 
@@ -932,8 +934,10 @@ subroutine fortran_add_this_name_to_list (ele, names, an_indexx, n_names, ix_mat
   if (.not. c_associated(ele)) return
   call c_f_pointer(ele, f_ele)
   !! container character array (1D_ALLOC_character)
+  nullify(f_names)
   if (c_associated(names))   call c_f_pointer(names, f_names)
   !! container general array (1D_ALLOC_integer)
+  nullify(f_an_indexx)
   if (c_associated(an_indexx))   call c_f_pointer(an_indexx, f_an_indexx)
   ! in: f_n_names 0D_NOT_integer
   f_n_names = n_names
@@ -942,6 +946,7 @@ subroutine fortran_add_this_name_to_list (ele, names, an_indexx, n_names, ix_mat
   ! in: f_has_been_added 0D_NOT_logical
   f_has_been_added = has_been_added
   !! container type array (1D_ALLOC_type)
+  nullify(f_named_eles)
   if (c_associated(named_eles))   call c_f_pointer(named_eles, f_named_eles)
   ! in: f_name_in_list 0D_NOT_character
   if (c_associated(name_in_list)) then
@@ -955,9 +960,11 @@ subroutine fortran_add_this_name_to_list (ele, names, an_indexx, n_names, ix_mat
       f_has_been_added, f_named_eles%data, f_name_in_list_call_ptr)
 
   !! copy allocatable character result into container
-  if (c_associated(names) .and. allocated(f_names_local)) then
-    if (allocated(f_names%data)) deallocate(f_names%data)
-    allocate(f_names%data, source=f_names_local)
+  if (associated(f_names)) then
+    if (allocated(f_names_local)) then
+      if (allocated(f_names%data)) deallocate(f_names%data)
+      allocate(f_names%data, source=f_names_local)
+    endif
   endif
 end subroutine
 subroutine fortran_add_this_taylor_term (ele, i_out, coef, expn) bind(c)
@@ -2129,6 +2136,7 @@ subroutine fortran_attribute_set_bookkeeping (ele, attrib_name, err_flag, attrib
   ! in: f_err_flag 0D_NOT_logical
   f_err_flag = err_flag
   ! in: f_attrib_ptr 0D_NOT_type
+  nullify(f_attrib_ptr)
   if (c_associated(attrib_ptr))   call c_f_pointer(attrib_ptr, f_attrib_ptr)
   call attribute_set_bookkeeping(f_ele, f_attrib_name, f_err_flag, f_attrib_ptr)
 
@@ -2154,6 +2162,7 @@ subroutine fortran_attribute_type (attrib_name, ele, attrib_type) bind(c)
   call c_f_pointer(attrib_name, f_attrib_name_ptr, [huge(0)])
   call to_f_str(f_attrib_name_ptr, f_attrib_name)
   ! in: f_ele 0D_NOT_type
+  nullify(f_ele)
   if (c_associated(ele))   call c_f_pointer(ele, f_ele)
   f_attrib_type = attribute_type(f_attrib_name, f_ele)
 
@@ -2551,6 +2560,7 @@ subroutine fortran_beam_init_setup (beam_init_in, ele, species, modes, err_flag,
   ! in: f_species 0D_NOT_integer
   f_species = species
   ! in: f_modes 0D_NOT_type
+  nullify(f_modes)
   if (c_associated(modes))   call c_f_pointer(modes, f_modes)
   ! out: f_err_flag 0D_NOT_logical
   if (c_associated(err_flag)) then
@@ -3334,6 +3344,7 @@ subroutine fortran_bmad_parser (lat_file, lat, make_mats6, digested_read_ok, use
     f_err_flag_ptr => null()
   endif
   ! out: f_parse_lat 0D_NOT_type
+  nullify(f_parse_lat)
   if (c_associated(parse_lat))   call c_f_pointer(parse_lat, f_parse_lat)
   call bmad_parser(f_lat_file, f_lat, f_make_mats6_native_ptr, f_digested_read_ok, &
       f_use_line_call_ptr, f_err_flag, f_parse_lat)
@@ -3408,6 +3419,7 @@ subroutine fortran_bmad_parser2 (lat_file, lat, orbit, make_mats6, err_flag, par
     f_err_flag_native_ptr => null()
   endif
   ! in: f_parse_lat 0D_NOT_type
+  nullify(f_parse_lat)
   if (c_associated(parse_lat))   call c_f_pointer(parse_lat, f_parse_lat)
   call bmad_parser2(f_lat_file, f_lat, f_orbit, f_make_mats6_native_ptr, f_err_flag_native_ptr, &
       f_parse_lat)
@@ -3453,6 +3465,7 @@ subroutine fortran_bmad_parser_string_attribute_set (ele, attrib_name, delim, de
   ! in: f_delim_found 0D_NOT_logical
   f_delim_found = delim_found
   ! inout: f_pele 0D_NOT_type
+  nullify(f_pele)
   if (c_associated(pele))   call c_f_pointer(pele, f_pele)
   ! in: f_str_out 0D_NOT_character
   if (c_associated(str_out)) then
@@ -3671,6 +3684,7 @@ subroutine fortran_calc_bunch_params (bunch, bunch_params, error, print_err, n_m
     f_is_time_coords_native_ptr => null()
   endif
   ! in: f_ele 0D_NOT_type
+  nullify(f_ele)
   if (c_associated(ele))   call c_f_pointer(ele, f_ele)
   call calc_bunch_params(f_bunch, f_bunch_params, f_error, f_print_err_native_ptr, f_n_mat, &
       f_is_time_coords_native_ptr, f_ele)
@@ -3747,6 +3761,7 @@ subroutine fortran_calc_bunch_params_slice (bunch, bunch_params, plane, slice_ce
     f_is_time_coords_native_ptr => null()
   endif
   ! in: f_ele 0D_NOT_type
+  nullify(f_ele)
   if (c_associated(ele))   call c_f_pointer(ele, f_ele)
   call calc_bunch_params_slice(f_bunch, f_bunch_params, f_plane, f_slice_center, &
       f_slice_spread, f_err, f_print_err_native_ptr, f_is_time_coords_native_ptr, f_ele)
@@ -3817,6 +3832,7 @@ subroutine fortran_calc_bunch_params_z_slice (bunch, bunch_params, slice_bounds,
     f_is_time_coords_native_ptr => null()
   endif
   ! in: f_ele 0D_NOT_type
+  nullify(f_ele)
   if (c_associated(ele))   call c_f_pointer(ele, f_ele)
   call calc_bunch_params_z_slice(f_bunch, f_bunch_params, f_slice_bounds, f_err, &
       f_print_err_native_ptr, f_is_time_coords_native_ptr, f_ele)
@@ -3876,6 +3892,7 @@ subroutine fortran_calc_bunch_sigma_matrix_etc (particle, charge, bunch_params, 
     f_is_time_coords_native_ptr => null()
   endif
   ! inout: f_ele 0D_NOT_type
+  nullify(f_ele)
   if (c_associated(ele))   call c_f_pointer(ele, f_ele)
   call calc_bunch_sigma_matrix_etc(f_particle, f_charge, f_bunch_params, &
       f_is_time_coords_native_ptr, f_ele)
@@ -4159,6 +4176,7 @@ subroutine fortran_calc_wiggler_g_params (ele, param, s_rel, orb, pt, info) bind
   if (.not. c_associated(pt)) return
   call c_f_pointer(pt, f_pt)
   ! inout: f_info 0D_NOT_type
+  nullify(f_info)
   if (c_associated(info))   call c_f_pointer(info, f_info)
   call calc_wiggler_g_params(f_ele, f_param, f_s_rel, f_orb, f_pt, f_info)
 
@@ -4385,6 +4403,7 @@ subroutine fortran_check_aperture_limit (orb, ele, particle_at, param, old_orb, 
   if (.not. c_associated(param)) return
   call c_f_pointer(param, f_param)
   ! in: f_old_orb 0D_NOT_type
+  nullify(f_old_orb)
   if (c_associated(old_orb))   call c_f_pointer(old_orb, f_old_orb)
   ! in: f_check_momentum 0D_NOT_logical
   if (c_associated(check_momentum)) then
@@ -4464,6 +4483,7 @@ subroutine fortran_check_for_superimpose_problem (branch, super_ele, err_flag, r
   ! in: f_err_flag 0D_NOT_logical
   f_err_flag = err_flag
   ! inout: f_ref_ele 0D_NOT_type
+  nullify(f_ref_ele)
   if (c_associated(ref_ele))   call c_f_pointer(ref_ele, f_ref_ele)
   ! in: f_wrap 0D_NOT_logical
   f_wrap = wrap
@@ -4554,8 +4574,10 @@ subroutine fortran_choose_quads_for_set_tune (branch, dk1, eles, mask, err_flag)
   endif
   call c_f_pointer(branch, f_branch)
   !! container general array (1D_ALLOC_real)
+  nullify(f_dk1)
   if (c_associated(dk1))   call c_f_pointer(dk1, f_dk1)
   !! container type array (1D_ALLOC_type)
+  nullify(f_eles)
   if (c_associated(eles))   call c_f_pointer(eles, f_eles)
   ! in: f_mask 0D_NOT_character
   if (c_associated(mask)) then
@@ -4644,12 +4666,16 @@ subroutine fortran_chrom_calc (lat, delta_e, chrom_a, chrom_b, err_flag, pz, low
     f_pz_ptr => null()
   endif
   ! out: f_low_E_lat 0D_NOT_type
+  nullify(f_low_E_lat)
   if (c_associated(low_E_lat))   call c_f_pointer(low_E_lat, f_low_E_lat)
   ! out: f_high_E_lat 0D_NOT_type
+  nullify(f_high_E_lat)
   if (c_associated(high_E_lat))   call c_f_pointer(high_E_lat, f_high_E_lat)
   !! container type array (1D_ALLOC_type)
+  nullify(f_low_E_orb)
   if (c_associated(low_E_orb))   call c_f_pointer(low_E_orb, f_low_E_orb)
   !! container type array (1D_ALLOC_type)
+  nullify(f_high_E_orb)
   if (c_associated(high_E_orb))   call c_f_pointer(high_E_orb, f_high_E_orb)
   ! in: f_ix_branch 0D_NOT_integer
   if (c_associated(ix_branch)) then
@@ -4658,6 +4684,7 @@ subroutine fortran_chrom_calc (lat, delta_e, chrom_a, chrom_b, err_flag, pz, low
     f_ix_branch_ptr => null()
   endif
   ! in: f_orb0 0D_NOT_type
+  nullify(f_orb0)
   if (c_associated(orb0))   call c_f_pointer(orb0, f_orb0)
   call chrom_calc(f_lat, f_delta_e_ptr, f_chrom_a, f_chrom_b, f_err_flag, f_pz_ptr, &
       f_low_E_lat, f_high_E_lat, f_low_E_orb%data, f_high_E_orb%data, f_ix_branch_ptr, f_orb0)
@@ -4852,6 +4879,7 @@ subroutine fortran_closed_orbit_calc (lat, closed_orb, i_dim, direction, ix_bran
   endif
   call c_f_pointer(lat, f_lat)
   !! container type array (1D_ALLOC_type)
+  nullify(f_closed_orb)
   if (c_associated(closed_orb))   call c_f_pointer(closed_orb, f_closed_orb)
   ! in: f_i_dim 0D_NOT_integer
   if (c_associated(i_dim)) then
@@ -4926,6 +4954,7 @@ subroutine fortran_closed_orbit_from_tracking (lat, closed_orb, i_dim, eps_rel, 
   endif
   call c_f_pointer(lat, f_lat)
   !! container type array (1D_ALLOC_type)
+  nullify(f_closed_orb)
   if (c_associated(closed_orb))   call c_f_pointer(closed_orb, f_closed_orb)
   ! in: f_i_dim 0D_NOT_integer
   f_i_dim = i_dim
@@ -4944,6 +4973,7 @@ subroutine fortran_closed_orbit_from_tracking (lat, closed_orb, i_dim, eps_rel, 
     f_eps_abs => null()
   endif
   ! in: f_init_guess 0D_NOT_type
+  nullify(f_init_guess)
   if (c_associated(init_guess))   call c_f_pointer(init_guess, f_init_guess)
   ! out: f_err_flag 0D_NOT_logical
   if (c_associated(err_flag)) then
@@ -5552,6 +5582,7 @@ subroutine fortran_control_bookkeeper (lat, ele, err_flag) bind(c)
   if (.not. c_associated(lat)) return
   call c_f_pointer(lat, f_lat)
   ! in: f_ele 0D_NOT_type
+  nullify(f_ele)
   if (c_associated(ele))   call c_f_pointer(ele, f_ele)
   ! in: f_err_flag 0D_NOT_logical
   if (c_associated(err_flag)) then
@@ -6358,6 +6389,7 @@ subroutine fortran_coords_floor_to_curvilinear (floor_coords, ele0, ele1, status
   if (.not. c_associated(ele0)) return
   call c_f_pointer(ele0, f_ele0)
   ! out: f_ele1 0D_PTR_type
+  nullify(f_ele1)
   if (c_associated(ele1))   call c_f_pointer(ele1, f_ele1)
   !! general array (2D_NOT_real) out
   if (c_associated(w_mat%data_ptr)) then
@@ -6848,8 +6880,10 @@ subroutine fortran_create_element_slice (sliced_ele, ele_in, l_slice, offset, pa
   ! in: f_include_downstream_end 0D_NOT_logical
   f_include_downstream_end = include_downstream_end
   ! in: f_old_slice 0D_NOT_type
+  nullify(f_old_slice)
   if (c_associated(old_slice))   call c_f_pointer(old_slice, f_old_slice)
   ! in: f_orb_in 0D_NOT_type
+  nullify(f_orb_in)
   if (c_associated(orb_in))   call c_f_pointer(orb_in, f_orb_in)
   call create_element_slice(f_sliced_ele, f_ele_in, f_l_slice, f_offset, f_param, &
       f_include_upstream_end, f_include_downstream_end, f_err_flag, f_old_slice, f_orb_in)
@@ -6882,30 +6916,40 @@ subroutine fortran_create_feedback (lord, input, output, err_flag) bind(c)
   if (.not. c_associated(lord)) return
   call c_f_pointer(lord, f_lord)
   !! container character array (1D_NOT_character)
+  nullify(f_input)
   if (c_associated(input))   call c_f_pointer(input, f_input)
-  if (c_associated(input) .and. allocated(f_input%data)) then
-    allocate(f_input_local, mold=f_input%data)
-    f_input_local = ''
+  if (associated(f_input)) then
+    if (allocated(f_input%data)) then
+      allocate(f_input_local, mold=f_input%data)
+      f_input_local = f_input%data
+    endif
   endif
   !! container character array (1D_NOT_character)
+  nullify(f_output)
   if (c_associated(output))   call c_f_pointer(output, f_output)
-  if (c_associated(output) .and. allocated(f_output%data)) then
-    allocate(f_output_local, mold=f_output%data)
-    f_output_local = ''
+  if (associated(f_output)) then
+    if (allocated(f_output%data)) then
+      allocate(f_output_local, mold=f_output%data)
+      f_output_local = f_output%data
+    endif
   endif
   ! in: f_err_flag 0D_NOT_logical
   f_err_flag = err_flag
   call create_feedback(f_lord, f_input_local, f_output_local, f_err_flag)
 
   !! copy allocatable character result into container
-  if (c_associated(input) .and. allocated(f_input_local)) then
-    if (allocated(f_input%data)) deallocate(f_input%data)
-    allocate(f_input%data, source=f_input_local)
+  if (associated(f_input)) then
+    if (allocated(f_input_local)) then
+      if (allocated(f_input%data)) deallocate(f_input%data)
+      allocate(f_input%data, source=f_input_local)
+    endif
   endif
   !! copy allocatable character result into container
-  if (c_associated(output) .and. allocated(f_output_local)) then
-    if (allocated(f_output%data)) deallocate(f_output%data)
-    allocate(f_output%data, source=f_output_local)
+  if (associated(f_output)) then
+    if (allocated(f_output_local)) then
+      if (allocated(f_output%data)) deallocate(f_output%data)
+      allocate(f_output%data, source=f_output_local)
+    endif
   endif
 end subroutine
 subroutine fortran_create_field_overlap (lat, lord_name, slave_name, err_flag) bind(c)
@@ -7570,15 +7614,19 @@ subroutine fortran_custom_ele_attrib_name_list (index_list, name_list) bind(c)
   character(200), allocatable :: f_name_list_local(:)
   ! ** End of parameters **
   !! container general array (1D_ALLOC_integer)
+  nullify(f_index_list)
   if (c_associated(index_list))   call c_f_pointer(index_list, f_index_list)
   !! container character array (1D_ALLOC_character)
+  nullify(f_name_list)
   if (c_associated(name_list))   call c_f_pointer(name_list, f_name_list)
   call custom_ele_attrib_name_list(f_index_list%data, f_name_list_local)
 
   !! copy allocatable character result into container
-  if (c_associated(name_list) .and. allocated(f_name_list_local)) then
-    if (allocated(f_name_list%data)) deallocate(f_name_list%data)
-    allocate(f_name_list%data, source=f_name_list_local)
+  if (associated(f_name_list)) then
+    if (allocated(f_name_list_local)) then
+      if (allocated(f_name_list%data)) deallocate(f_name_list%data)
+      allocate(f_name_list%data, source=f_name_list_local)
+    endif
   endif
 end subroutine
 subroutine fortran_d_integral (x, fn, df, status) bind(c)
@@ -8327,6 +8375,7 @@ subroutine fortran_dynamic_aperture_scan (aperture_scan, aperture_param, pz_star
   type(aperture_scan_struct_container_alloc), pointer :: f_aperture_scan
   ! ** End of parameters **
   !! container type array (1D_ALLOC_type)
+  nullify(f_aperture_scan)
   if (c_associated(aperture_scan))   call c_f_pointer(aperture_scan, f_aperture_scan)
   ! in: f_aperture_param 0D_NOT_type
   if (.not. c_associated(aperture_param)) return
@@ -8642,6 +8691,7 @@ subroutine fortran_ele_geometry (floor_start, ele, floor_end, len_scale, ignore_
   if (.not. c_associated(ele)) return
   call c_f_pointer(ele, f_ele)
   ! out: f_floor_end 0D_NOT_type
+  nullify(f_floor_end)
   if (c_associated(floor_end))   call c_f_pointer(floor_end, f_floor_end)
   ! in: f_len_scale 0D_NOT_real
   if (c_associated(len_scale)) then
@@ -9074,6 +9124,7 @@ subroutine fortran_ele_to_fibre (ele, ptc_fibre, use_offsets, err_flag, integ_or
   endif
   call c_f_pointer(ele, f_ele)
   ! out: f_ptc_fibre 0D_PTR_type
+  nullify(f_ptc_fibre)
   if (c_associated(ptc_fibre))   call c_f_pointer(ptc_fibre, f_ptc_fibre)
   ! in: f_use_offsets 0D_NOT_logical
   f_use_offsets = use_offsets
@@ -9098,6 +9149,7 @@ subroutine fortran_ele_to_fibre (ele, ptc_fibre, use_offsets, err_flag, integ_or
     f_for_layout_native_ptr => null()
   endif
   ! in: f_ref_in 0D_NOT_type
+  nullify(f_ref_in)
   if (c_associated(ref_in))   call c_f_pointer(ref_in, f_ref_in)
   call ele_to_fibre(f_ele, f_ptc_fibre, f_use_offsets, f_err_flag, f_integ_order_ptr, &
       f_steps_ptr, f_for_layout_native_ptr, f_ref_in)
@@ -9228,6 +9280,7 @@ subroutine fortran_ele_to_taylor (ele, orb0, taylor_map_includes_offsets, includ
   if (.not. c_associated(ele)) return
   call c_f_pointer(ele, f_ele)
   ! in: f_orb0 0D_NOT_type
+  nullify(f_orb0)
   if (c_associated(orb0))   call c_f_pointer(orb0, f_orb0)
   ! in: f_taylor_map_includes_offsets 0D_NOT_logical
   if (c_associated(taylor_map_includes_offsets)) then
@@ -9491,6 +9544,7 @@ subroutine fortran_element_at_s_branch (branch, s, choose_max, err_flag, s_eff, 
     f_s_eff_ptr => null()
   endif
   ! out: f_position 0D_NOT_type
+  nullify(f_position)
   if (c_associated(position))   call c_f_pointer(position, f_position)
   ! in: f_print_err 0D_NOT_logical
   if (c_associated(print_err)) then
@@ -9579,6 +9633,7 @@ subroutine fortran_element_at_s_lat (lat, s, choose_max, ix_branch, err_flag, s_
     f_s_eff_ptr => null()
   endif
   ! out: f_position 0D_NOT_type
+  nullify(f_position)
   if (c_associated(position))   call c_f_pointer(position, f_position)
   ! in: f_print_err 0D_NOT_logical
   if (c_associated(print_err)) then
@@ -9799,6 +9854,7 @@ subroutine fortran_em_field_calc (ele, param, s_pos, orbit, local_ref_frame, fie
     f_rf_time_ptr => null()
   endif
   !! container type array (1D_ALLOC_type)
+  nullify(f_used_eles)
   if (c_associated(used_eles))   call c_f_pointer(used_eles, f_used_eles)
   ! in: f_print_err 0D_NOT_logical
   if (c_associated(print_err)) then
@@ -9809,6 +9865,7 @@ subroutine fortran_em_field_calc (ele, param, s_pos, orbit, local_ref_frame, fie
     f_print_err_native_ptr => null()
   endif
   ! in: f_original_ele 0D_NOT_type
+  nullify(f_original_ele)
   if (c_associated(original_ele))   call c_f_pointer(original_ele, f_original_ele)
   call em_field_calc(f_ele, f_param, f_s_pos, f_orbit, f_local_ref_frame, f_field, &
       f_calc_dfield_native_ptr, f_err_flag, f_calc_potential_native_ptr, &
@@ -9944,6 +10001,7 @@ subroutine fortran_em_field_kick_vector_time (ele, param, rf_time, orbit, dvec_d
     f_print_err_native_ptr => null()
   endif
   ! in: f_extra_field 0D_NOT_type
+  nullify(f_extra_field)
   if (c_associated(extra_field))   call c_f_pointer(extra_field, f_extra_field)
   call em_field_kick_vector_time(f_ele, f_param, f_rf_time, f_orbit, f_dvec_dt, f_err_flag, &
       f_print_err_native_ptr, f_extra_field)
@@ -10028,6 +10086,7 @@ subroutine fortran_emit_6d (ele_ref, include_opening_angle, mode, sigma_mat, clo
     f_closed_orbit => null()
   endif
   ! out: f_rad_int_by_ele 0D_NOT_type
+  nullify(f_rad_int_by_ele)
   if (c_associated(rad_int_by_ele))   call c_f_pointer(rad_int_by_ele, f_rad_int_by_ele)
   call emit_6d(f_ele_ref, f_include_opening_angle, f_mode, f_sigma_mat, f_closed_orbit, &
       f_rad_int_by_ele)
@@ -13318,6 +13377,7 @@ subroutine fortran_expression_string_to_stack (string, stack, n_stack, err_flag,
   call c_f_pointer(string, f_string_ptr, [huge(0)])
   call to_f_str(f_string_ptr, f_string)
   !! container type array (1D_ALLOC_type)
+  nullify(f_stack)
   if (c_associated(stack))   call c_f_pointer(stack, f_stack)
   call expression_string_to_stack(f_string, f_stack%data, f_n_stack, f_err_flag, f_err_str)
 
@@ -13416,6 +13476,7 @@ subroutine fortran_expression_tree_to_string (tree, include_root, n_node, parent
     f_n_node_ptr => null()
   endif
   ! in: f_parent 0D_NOT_type
+  nullify(f_parent)
   if (c_associated(parent))   call c_f_pointer(parent, f_parent)
   f_str_out = expression_tree_to_string(f_tree, f_include_root_native_ptr, f_n_node_ptr, &
       f_parent)
@@ -13675,8 +13736,10 @@ subroutine fortran_find_element_ends (ele, ele1, ele2, ix_multipass) bind(c)
   if (.not. c_associated(ele)) return
   call c_f_pointer(ele, f_ele)
   ! out: f_ele1 0D_PTR_type
+  nullify(f_ele1)
   if (c_associated(ele1))   call c_f_pointer(ele1, f_ele1)
   ! out: f_ele2 0D_PTR_type
+  nullify(f_ele2)
   if (c_associated(ele2))   call c_f_pointer(ele2, f_ele2)
   ! in: f_ix_multipass 0D_NOT_integer
   if (c_associated(ix_multipass)) then
@@ -13757,6 +13820,7 @@ subroutine fortran_find_matching_fieldmap (file_name, ele, fm_type, match_ele, i
   ! in: f_fm_type 0D_NOT_integer
   f_fm_type = fm_type
   ! out: f_match_ele 0D_PTR_type
+  nullify(f_match_ele)
   if (c_associated(match_ele))   call c_f_pointer(match_ele, f_match_ele)
   ! in: f_ignore_slaves 0D_NOT_logical
   if (c_associated(ignore_slaves)) then
@@ -13885,6 +13949,7 @@ subroutine fortran_floor_w_mat_to_angles (w_mat, theta, phi, psi, floor0) bind(c
     f_w_mat_ptr => null()
   endif
   ! in: f_floor0 0D_NOT_type
+  nullify(f_floor0)
   if (c_associated(floor0))   call c_f_pointer(floor0, f_floor0)
   call floor_w_mat_to_angles(f_w_mat, f_theta, f_phi, f_psi, f_floor0)
 
@@ -14485,6 +14550,7 @@ subroutine fortran_get_list_of_names (ele, err_str, name_list, delim, delim_foun
   call c_f_pointer(err_str, f_err_str_ptr, [huge(0)])
   call to_f_str(f_err_str_ptr, f_err_str)
   !! container character array (1D_ALLOC_character)
+  nullify(f_name_list)
   if (c_associated(name_list))   call c_f_pointer(name_list, f_name_list)
   ! in: f_delim 0D_NOT_character
   if (.not. c_associated(delim)) return
@@ -14498,9 +14564,11 @@ subroutine fortran_get_list_of_names (ele, err_str, name_list, delim, delim_foun
       f_err_flag)
 
   !! copy allocatable character result into container
-  if (c_associated(name_list) .and. allocated(f_name_list_local)) then
-    if (allocated(f_name_list%data)) deallocate(f_name_list%data)
-    allocate(f_name_list%data, source=f_name_list_local)
+  if (associated(f_name_list)) then
+    if (allocated(f_name_list_local)) then
+      if (allocated(f_name_list%data)) deallocate(f_name_list%data)
+      allocate(f_name_list%data, source=f_name_list_local)
+    endif
   endif
 end subroutine
 subroutine fortran_get_next_word (word, ix_word, delim_list, delim, delim_found, &
@@ -14683,14 +14751,17 @@ subroutine fortran_get_overlay_group_names (ele, lat, pele, delim, delim_found, 
   ! in: f_err_flag 0D_NOT_logical
   f_err_flag = err_flag
   !! container character array (1D_ALLOC_character)
+  nullify(f_names_out)
   if (c_associated(names_out))   call c_f_pointer(names_out, f_names_out)
   call get_overlay_group_names(f_ele, f_lat, f_pele, f_delim, f_delim_found, &
       f_is_control_var_list, f_err_flag, f_names_out_local)
 
   !! copy allocatable character result into container
-  if (c_associated(names_out) .and. allocated(f_names_out_local)) then
-    if (allocated(f_names_out%data)) deallocate(f_names_out%data)
-    allocate(f_names_out%data, source=f_names_out_local)
+  if (associated(f_names_out)) then
+    if (allocated(f_names_out_local)) then
+      if (allocated(f_names_out%data)) deallocate(f_names_out%data)
+      allocate(f_names_out%data, source=f_names_out_local)
+    endif
   endif
 end subroutine
 subroutine fortran_get_sequence_args (seq_name, arg_list, delim, err_flag) bind(c)
@@ -14716,6 +14787,7 @@ subroutine fortran_get_sequence_args (seq_name, arg_list, delim, err_flag) bind(
   call c_f_pointer(seq_name, f_seq_name_ptr, [huge(0)])
   call to_f_str(f_seq_name_ptr, f_seq_name)
   !! container character array (1D_ALLOC_character)
+  nullify(f_arg_list)
   if (c_associated(arg_list))   call c_f_pointer(arg_list, f_arg_list)
   ! in: f_delim 0D_NOT_character
   if (.not. c_associated(delim)) return
@@ -14726,9 +14798,11 @@ subroutine fortran_get_sequence_args (seq_name, arg_list, delim, err_flag) bind(
   call get_sequence_args(f_seq_name, f_arg_list_local, f_delim, f_err_flag)
 
   !! copy allocatable character result into container
-  if (c_associated(arg_list) .and. allocated(f_arg_list_local)) then
-    if (allocated(f_arg_list%data)) deallocate(f_arg_list%data)
-    allocate(f_arg_list%data, source=f_arg_list_local)
+  if (associated(f_arg_list)) then
+    if (allocated(f_arg_list_local)) then
+      if (allocated(f_arg_list%data)) deallocate(f_arg_list%data)
+      allocate(f_arg_list%data, source=f_arg_list_local)
+    endif
   endif
 end subroutine
 subroutine fortran_get_slave_list (lord, slaves, n_slave) bind(c)
@@ -14750,6 +14824,7 @@ subroutine fortran_get_slave_list (lord, slaves, n_slave) bind(c)
   if (.not. c_associated(lord)) return
   call c_f_pointer(lord, f_lord)
   !! container type array (1D_ALLOC_type)
+  nullify(f_slaves)
   if (c_associated(slaves))   call c_f_pointer(slaves, f_slaves)
   call get_slave_list(f_lord, f_slaves%data, f_n_slave)
 
@@ -14787,10 +14862,13 @@ subroutine fortran_get_switch (name, name_list, switch_, err, ele, delim, delim_
   call c_f_pointer(name, f_name_ptr, [huge(0)])
   call to_f_str(f_name_ptr, f_name)
   !! container character array (1D_NOT_character)
+  nullify(f_name_list)
   if (c_associated(name_list))   call c_f_pointer(name_list, f_name_list)
-  if (c_associated(name_list) .and. allocated(f_name_list%data)) then
-    allocate(f_name_list_local, mold=f_name_list%data)
-    f_name_list_local = ''
+  if (associated(f_name_list)) then
+    if (allocated(f_name_list%data)) then
+      allocate(f_name_list_local, mold=f_name_list%data)
+      f_name_list_local = f_name_list%data
+    endif
   endif
   ! in: f_switch 0D_NOT_integer
   f_switch = switch_
@@ -14808,9 +14886,11 @@ subroutine fortran_get_switch (name, name_list, switch_, err, ele, delim, delim_
   call get_switch(f_name, f_name_list_local, f_switch, f_err, f_ele, f_delim, f_delim_found)
 
   !! copy allocatable character result into container
-  if (c_associated(name_list) .and. allocated(f_name_list_local)) then
-    if (allocated(f_name_list%data)) deallocate(f_name_list%data)
-    allocate(f_name_list%data, source=f_name_list_local)
+  if (associated(f_name_list)) then
+    if (allocated(f_name_list_local)) then
+      if (allocated(f_name_list%data)) deallocate(f_name_list%data)
+      allocate(f_name_list%data, source=f_name_list_local)
+    endif
   endif
 end subroutine
 subroutine fortran_gg_coef_table_init () bind(c)
@@ -15371,8 +15451,10 @@ subroutine fortran_hdf5_read_beam (file_name, beam, error, ele, pmd_header, &
   ! in: f_error 0D_NOT_logical
   f_error = error
   ! inout: f_ele 0D_NOT_type
+  nullify(f_ele)
   if (c_associated(ele))   call c_f_pointer(ele, f_ele)
   ! inout: f_pmd_header 0D_NOT_type
+  nullify(f_pmd_header)
   if (c_associated(pmd_header))   call c_f_pointer(pmd_header, f_pmd_header)
   ! in: f_print_mom_shift_warning 0D_NOT_logical
   if (c_associated(print_mom_shift_warning)) then
@@ -15437,6 +15519,7 @@ subroutine fortran_hdf5_read_grid_field (file_name, ele, g_field, err_flag, pmd_
   ! in: f_err_flag 0D_NOT_logical
   f_err_flag = err_flag
   ! inout: f_pmd_header 0D_NOT_type
+  nullify(f_pmd_header)
   if (c_associated(pmd_header))   call c_f_pointer(pmd_header, f_pmd_header)
   ! in: f_combine 0D_NOT_logical
   if (c_associated(combine)) then
@@ -15497,6 +15580,7 @@ subroutine fortran_hdf5_write_beam (file_name, bunches, append, error, lat, aliv
   ! in: f_error 0D_NOT_logical
   f_error = error
   ! inout: f_lat 0D_NOT_type
+  nullify(f_lat)
   if (c_associated(lat))   call c_f_pointer(lat, f_lat)
   ! in: f_alive_only 0D_NOT_logical
   if (c_associated(alive_only)) then
@@ -16338,8 +16422,10 @@ subroutine fortran_init_beam_distribution (ele, param, beam_init, beam, err_flag
     f_err_flag_ptr => null()
   endif
   ! in: f_modes 0D_NOT_type
+  nullify(f_modes)
   if (c_associated(modes))   call c_f_pointer(modes, f_modes)
   ! out: f_beam_init_set 0D_NOT_type
+  nullify(f_beam_init_set)
   if (c_associated(beam_init_set))   call c_f_pointer(beam_init_set, f_beam_init_set)
   ! in: f_print_p0c_shift_warning 0D_NOT_logical
   if (c_associated(print_p0c_shift_warning)) then
@@ -16386,6 +16472,7 @@ subroutine fortran_init_bmad_parser_common (lat) bind(c)
   type(lat_struct), pointer :: f_lat
   ! ** End of parameters **
   ! inout: f_lat 0D_NOT_type
+  nullify(f_lat)
   if (c_associated(lat))   call c_f_pointer(lat, f_lat)
   call init_bmad_parser_common(f_lat)
 
@@ -16463,8 +16550,10 @@ subroutine fortran_init_bunch_distribution (ele, param, beam_init, ix_bunch, bun
     f_err_flag_ptr => null()
   endif
   ! in: f_modes 0D_NOT_type
+  nullify(f_modes)
   if (c_associated(modes))   call c_f_pointer(modes, f_modes)
   ! out: f_beam_init_used 0D_NOT_type
+  nullify(f_beam_init_used)
   if (c_associated(beam_init_used))   call c_f_pointer(beam_init_used, f_beam_init_used)
   ! in: f_print_p0c_shift_warning 0D_NOT_logical
   if (c_associated(print_p0c_shift_warning)) then
@@ -16585,6 +16674,7 @@ subroutine fortran_init_coord1 (orb, vec, ele, element_end, particle, direction,
     f_vec_ptr => null()
   endif
   ! in: f_ele 0D_NOT_type
+  nullify(f_ele)
   if (c_associated(ele))   call c_f_pointer(ele, f_ele)
   ! in: f_element_end 0D_NOT_integer
   if (c_associated(element_end)) then
@@ -16704,6 +16794,7 @@ subroutine fortran_init_coord2 (orb_out, orb_in, ele, element_end, particle, dir
   if (.not. c_associated(orb_in)) return
   call c_f_pointer(orb_in, f_orb_in)
   ! in: f_ele 0D_NOT_type
+  nullify(f_ele)
   if (c_associated(ele))   call c_f_pointer(ele, f_ele)
   ! in: f_element_end 0D_NOT_integer
   if (c_associated(element_end)) then
@@ -16811,6 +16902,7 @@ subroutine fortran_init_coord3 (orb, ele, element_end, particle, direction, E_ph
   if (.not. c_associated(orb)) return
   call c_f_pointer(orb, f_orb)
   ! in: f_ele 0D_NOT_type
+  nullify(f_ele)
   if (c_associated(ele))   call c_f_pointer(ele, f_ele)
   ! in: f_element_end 0D_NOT_integer
   if (c_associated(element_end)) then
@@ -16919,6 +17011,7 @@ subroutine fortran_init_ele (ele, key, sub_key, ix_ele, branch) bind(c)
     f_ix_ele_ptr => null()
   endif
   ! in: f_branch 0D_NOT_type
+  nullify(f_branch)
   if (c_associated(branch))   call c_f_pointer(branch, f_branch)
   call init_ele(f_ele, f_key_ptr, f_sub_key_ptr, f_ix_ele_ptr, f_branch)
 
@@ -16949,6 +17042,7 @@ subroutine fortran_init_fringe_info (fringe_info, ele, orbit, leng_sign) bind(c)
   if (.not. c_associated(ele)) return
   call c_f_pointer(ele, f_ele)
   ! in: f_orbit 0D_NOT_type
+  nullify(f_orbit)
   if (c_associated(orbit))   call c_f_pointer(orbit, f_orbit)
   ! in: f_leng_sign 0D_NOT_integer
   if (c_associated(leng_sign)) then
@@ -17285,6 +17379,7 @@ subroutine fortran_init_wake (wake, n_sr_long, n_sr_trans, n_sr_z, n_lr_mode, al
   type(wake_struct), pointer :: f_wake
   ! ** End of parameters **
   ! out: f_wake 0D_PTR_type
+  nullify(f_wake)
   if (c_associated(wake))   call c_f_pointer(wake, f_wake)
   ! in: f_n_sr_long 0D_NOT_integer
   f_n_sr_long = n_sr_long
@@ -17342,6 +17437,7 @@ subroutine fortran_insert_element (lat, insert_ele, ix_ele, ix_branch, orbit) bi
     f_ix_branch_ptr => null()
   endif
   !! container type array (1D_ALLOC_type)
+  nullify(f_orbit)
   if (c_associated(orbit))   call c_f_pointer(orbit, f_orbit)
   call insert_element(f_lat, f_insert_ele, f_ix_ele, f_ix_branch_ptr, f_orbit%data)
 
@@ -18063,6 +18159,7 @@ subroutine fortran_lat_ele_locator (loc_str, lat, eles, n_loc, err, above_ubound
   if (.not. c_associated(lat)) return
   call c_f_pointer(lat, f_lat)
   !! container type array (1D_ALLOC_type)
+  nullify(f_eles)
   if (c_associated(eles))   call c_f_pointer(eles, f_eles)
   ! inout: f_n_loc 0D_NOT_integer
   if (c_associated(n_loc)) then
@@ -19336,8 +19433,10 @@ subroutine fortran_make_mat6 (ele, param, start_orb, end_orb, err_flag) bind(c)
   endif
   call c_f_pointer(param, f_param)
   ! in: f_start_orb 0D_NOT_type
+  nullify(f_start_orb)
   if (c_associated(start_orb))   call c_f_pointer(start_orb, f_start_orb)
   ! out: f_end_orb 0D_NOT_type
+  nullify(f_end_orb)
   if (c_associated(end_orb))   call c_f_pointer(end_orb, f_end_orb)
   ! out: f_err_flag 0D_NOT_logical
   if (c_associated(err_flag)) then
@@ -20690,6 +20789,7 @@ subroutine fortran_misalign_ptc_fibre (ele, use_offsets, ptc_fibre, for_layout) 
   ! in: f_use_offsets 0D_NOT_logical
   f_use_offsets = use_offsets
   ! out: f_ptc_fibre 0D_PTR_type
+  nullify(f_ptc_fibre)
   if (c_associated(ptc_fibre))   call c_f_pointer(ptc_fibre, f_ptc_fibre)
   ! in: f_for_layout 0D_NOT_logical
   f_for_layout = for_layout
@@ -20965,6 +21065,7 @@ subroutine fortran_multipass_chain (ele, ix_pass, n_links, chain_ele, use_super_
   if (.not. c_associated(ele)) return
   call c_f_pointer(ele, f_ele)
   !! container type array (1D_ALLOC_type)
+  nullify(f_chain_ele)
   if (c_associated(chain_ele))   call c_f_pointer(chain_ele, f_chain_ele)
   ! in: f_use_super_lord 0D_NOT_logical
   if (c_associated(use_super_lord)) then
@@ -22083,6 +22184,7 @@ subroutine fortran_odeint_bmad (orbit, ele, param, s1_body, s2_body, err_flag, t
   ! in: f_s2_body 0D_NOT_real
   f_s2_body = s2_body
   ! out: f_track 0D_NOT_type
+  nullify(f_track)
   if (c_associated(track))   call c_f_pointer(track, f_track)
   !! general array (2D_NOT_real) inout
   if (c_associated(mat6%data_ptr)) then
@@ -22172,6 +22274,7 @@ subroutine fortran_odeint_bmad_time (orb, ele, param, t_dir, rf_time, err_flag, 
     f_rf_time_ptr => null()
   endif
   ! inout: f_track 0D_NOT_type
+  nullify(f_track)
   if (c_associated(track))   call c_f_pointer(track, f_track)
   ! in: f_t_end 0D_NOT_real
   if (c_associated(t_end)) then
@@ -22186,6 +22289,7 @@ subroutine fortran_odeint_bmad_time (orb, ele, param, t_dir, rf_time, err_flag, 
     f_dt_step_ptr => null()
   endif
   ! in: f_extra_field 0D_NOT_type
+  nullify(f_extra_field)
   if (c_associated(extra_field))   call c_f_pointer(extra_field, f_extra_field)
   call odeint_bmad_time(f_orb, f_ele, f_param, f_t_dir, f_rf_time_ptr, f_err_flag, f_track, &
       f_t_end_ptr, f_dt_step, f_extra_field)
@@ -22701,6 +22805,7 @@ subroutine fortran_orbit_too_large (orbit, param, check_momentum, is_too_large) 
   if (.not. c_associated(orbit)) return
   call c_f_pointer(orbit, f_orbit)
   ! out: f_param 0D_NOT_type
+  nullify(f_param)
   if (c_associated(param))   call c_f_pointer(param, f_param)
   ! in: f_check_momentum 0D_NOT_logical
   if (c_associated(check_momentum)) then
@@ -23501,6 +23606,7 @@ subroutine fortran_parse_integer_list2 (err_str, lat, int_array, num_found, deli
   if (.not. c_associated(lat)) return
   call c_f_pointer(lat, f_lat)
   !! container general array (1D_ALLOC_integer)
+  nullify(f_int_array)
   if (c_associated(int_array))   call c_f_pointer(int_array, f_int_array)
   ! in: f_num_expected 0D_NOT_integer
   if (c_associated(num_expected)) then
@@ -23573,6 +23679,7 @@ subroutine fortran_parse_line_or_list (sequence, iseq_tot, lat, top_level) bind(
   type(lat_struct), pointer :: f_lat
   ! ** End of parameters **
   !! container type array (1D_ALLOC_type)
+  nullify(f_sequence)
   if (c_associated(sequence))   call c_f_pointer(sequence, f_sequence)
   ! in: f_iseq_tot 0D_NOT_integer
   f_iseq_tot = iseq_tot
@@ -23761,6 +23868,7 @@ subroutine fortran_parse_real_list2 (lat, err_str, real_array, num_found, delim,
   call c_f_pointer(err_str, f_err_str_ptr, [huge(0)])
   call to_f_str(f_err_str_ptr, f_err_str)
   !! container general array (1D_ALLOC_real)
+  nullify(f_real_array)
   if (c_associated(real_array))   call c_f_pointer(real_array, f_real_array)
   ! in: f_num_expected 0D_NOT_integer
   if (c_associated(num_expected)) then
@@ -23883,6 +23991,7 @@ subroutine fortran_parser2_add_superimpose (lat, super_ele_in, pele, in_lat) bin
   if (.not. c_associated(pele)) return
   call c_f_pointer(pele, f_pele)
   ! inout: f_in_lat 0D_NOT_type
+  nullify(f_in_lat)
   if (c_associated(in_lat))   call c_f_pointer(in_lat, f_in_lat)
   call parser2_add_superimpose(f_lat, f_super_ele_in, f_pele, f_in_lat)
 
@@ -23927,10 +24036,13 @@ subroutine fortran_parser_add_branch (fork_ele, lat, sequence, seq_name, seq_ind
   if (.not. c_associated(lat)) return
   call c_f_pointer(lat, f_lat)
   !! container type array (1D_ALLOC_type)
+  nullify(f_sequence)
   if (c_associated(sequence))   call c_f_pointer(sequence, f_sequence)
   !! container character array (1D_ALLOC_character)
+  nullify(f_seq_name)
   if (c_associated(seq_name))   call c_f_pointer(seq_name, f_seq_name)
   !! container general array (1D_ALLOC_integer)
+  nullify(f_seq_indexx)
   if (c_associated(seq_indexx))   call c_f_pointer(seq_indexx, f_seq_indexx)
   ! in: f_no_end_marker 0D_NOT_logical
   f_no_end_marker = no_end_marker
@@ -23955,9 +24067,11 @@ subroutine fortran_parser_add_branch (fork_ele, lat, sequence, seq_name, seq_ind
       f_new_branch_name_call_ptr)
 
   !! copy allocatable character result into container
-  if (c_associated(seq_name) .and. allocated(f_seq_name_local)) then
-    if (allocated(f_seq_name%data)) deallocate(f_seq_name%data)
-    allocate(f_seq_name%data, source=f_seq_name_local)
+  if (associated(f_seq_name)) then
+    if (allocated(f_seq_name_local)) then
+      if (allocated(f_seq_name%data)) deallocate(f_seq_name%data)
+      allocate(f_seq_name%data, source=f_seq_name_local)
+    endif
   endif
 end subroutine
 subroutine fortran_parser_add_constant (word, lat, redef_is_error) bind(c)
@@ -24018,6 +24132,7 @@ subroutine fortran_parser_add_lords (lord_lat, n_ele_max, plat, lat, check_lat) 
   if (.not. c_associated(lat)) return
   call c_f_pointer(lat, f_lat)
   ! out: f_check_lat 0D_NOT_type
+  nullify(f_check_lat)
   if (c_associated(check_lat))   call c_f_pointer(check_lat, f_check_lat)
   call parser_add_lords(f_lord_lat, f_n_ele_max, f_plat, f_lat, f_check_lat)
 
@@ -24216,8 +24331,10 @@ subroutine fortran_parser_error (what1, what2, what3, what4, seq, pele, stop_her
     f_what4_call_ptr => null()
   endif
   ! in: f_seq 0D_NOT_type
+  nullify(f_seq)
   if (c_associated(seq))   call c_f_pointer(seq, f_seq)
   ! in: f_pele 0D_NOT_type
+  nullify(f_pele)
   if (c_associated(pele))   call c_f_pointer(pele, f_pele)
   ! in: f_stop_here 0D_NOT_logical
   if (c_associated(stop_here)) then
@@ -24292,27 +24409,35 @@ subroutine fortran_parser_expand_line (i_lev, line_name, sequence, seq_name, seq
   call c_f_pointer(line_name, f_line_name_ptr, [huge(0)])
   call to_f_str(f_line_name_ptr, f_line_name)
   !! container type array (1D_ALLOC_type)
+  nullify(f_sequence)
   if (c_associated(sequence))   call c_f_pointer(sequence, f_sequence)
   !! container character array (1D_ALLOC_character)
+  nullify(f_seq_name)
   if (c_associated(seq_name))   call c_f_pointer(seq_name, f_seq_name)
   !! container general array (1D_ALLOC_integer)
+  nullify(f_seq_indexx)
   if (c_associated(seq_indexx))   call c_f_pointer(seq_indexx, f_seq_indexx)
   ! in: f_no_end_marker 0D_NOT_logical
   f_no_end_marker = no_end_marker
   ! inout: f_lat 0D_NOT_type
+  nullify(f_lat)
   if (c_associated(lat))   call c_f_pointer(lat, f_lat)
   ! in: f_in_lat 0D_NOT_type
+  nullify(f_in_lat)
   if (c_associated(in_lat))   call c_f_pointer(in_lat, f_in_lat)
   !! container type array (1D_ALLOC_type)
+  nullify(f_expanded_line)
   if (c_associated(expanded_line))   call c_f_pointer(expanded_line, f_expanded_line)
   call parser_expand_line(f_i_lev, f_line_name, f_sequence%data, f_seq_name_local, &
       f_seq_indexx%data, f_no_end_marker, f_n_ele_expand, f_lat, f_in_lat, &
       f_expanded_line%data)
 
   !! copy allocatable character result into container
-  if (c_associated(seq_name) .and. allocated(f_seq_name_local)) then
-    if (allocated(f_seq_name%data)) deallocate(f_seq_name%data)
-    allocate(f_seq_name%data, source=f_seq_name_local)
+  if (associated(f_seq_name)) then
+    if (allocated(f_seq_name_local)) then
+      if (allocated(f_seq_name%data)) deallocate(f_seq_name%data)
+      allocate(f_seq_name%data, source=f_seq_name_local)
+    endif
   endif
   ! out: f_n_ele_expand 0D_NOT_integer
   call c_f_pointer(n_ele_expand, f_n_ele_expand_ptr)
@@ -24891,6 +25016,7 @@ subroutine fortran_parser_set_attribute (how, ele, delim, delim_found, err_flag,
   endif
   call c_f_pointer(ele, f_ele)
   ! out: f_pele 0D_NOT_type
+  nullify(f_pele)
   if (c_associated(pele))   call c_f_pointer(pele, f_pele)
   ! in: f_check_free 0D_NOT_logical
   if (c_associated(check_free)) then
@@ -25316,6 +25442,7 @@ subroutine fortran_photon_add_to_detector_statistics (orbit0, orbit, ele, ix_pt,
     f_iy_pt_ptr => null()
   endif
   ! in: f_pixel_pt 0D_NOT_type
+  nullify(f_pixel_pt)
   if (c_associated(pixel_pt))   call c_f_pointer(pixel_pt, f_pixel_pt)
   call photon_add_to_detector_statistics(f_orbit0, f_orbit, f_ele, f_ix_pt, f_iy_pt, &
       f_pixel_pt)
@@ -25359,6 +25486,7 @@ subroutine fortran_photon_diffuse_scattering (graze_angle_in, energy, surface, g
   if (.not. c_associated(surface)) return
   call c_f_pointer(surface, f_surface)
   ! out: f_diffuse_param 0D_NOT_type
+  nullify(f_diffuse_param)
   if (c_associated(diffuse_param))   call c_f_pointer(diffuse_param, f_diffuse_param)
   call photon_diffuse_scattering(f_graze_angle_in, f_energy, f_surface, f_graze_angle_out, &
       f_phi_out, f_diffuse_param)
@@ -25793,6 +25921,7 @@ subroutine fortran_pointer_to_branch_given_ele (ele, branch_ptr) bind(c)
   if (.not. c_associated(ele)) return
   call c_f_pointer(ele, f_ele)
   ! out: f_branch_ptr 0D_PTR_type
+  nullify(f_branch_ptr)
   if (c_associated(branch_ptr))   call c_f_pointer(branch_ptr, f_branch_ptr)
   f_branch_ptr => pointer_to_branch(f_ele)
 
@@ -25845,6 +25974,7 @@ subroutine fortran_pointer_to_branch_given_name (branch_name, lat, parameter_is_
     f_blank_branch_ptr => null()
   endif
   ! out: f_branch_ptr 0D_PTR_type
+  nullify(f_branch_ptr)
   if (c_associated(branch_ptr))   call c_f_pointer(branch_ptr, f_branch_ptr)
   f_branch_ptr => pointer_to_branch(f_branch_name, f_lat, f_parameter_is_branch0_native_ptr, &
       f_blank_branch_ptr)
@@ -25881,6 +26011,7 @@ subroutine fortran_pointer_to_ele1 (lat, ix_ele, ix_branch, ele_ptr) bind(c)
     f_ix_branch_ptr => null()
   endif
   ! out: f_ele_ptr 0D_PTR_type
+  nullify(f_ele_ptr)
   if (c_associated(ele_ptr))   call c_f_pointer(ele_ptr, f_ele_ptr)
   f_ele_ptr => pointer_to_ele(f_lat, f_ix_ele, f_ix_branch_ptr)
 
@@ -25908,6 +26039,7 @@ subroutine fortran_pointer_to_ele2 (lat, ele_loc, ele_ptr) bind(c)
   if (.not. c_associated(ele_loc)) return
   call c_f_pointer(ele_loc, f_ele_loc)
   ! out: f_ele_ptr 0D_PTR_type
+  nullify(f_ele_ptr)
   if (c_associated(ele_ptr))   call c_f_pointer(ele_ptr, f_ele_ptr)
   f_ele_ptr => pointer_to_ele(f_lat, f_ele_loc)
 
@@ -25937,6 +26069,7 @@ subroutine fortran_pointer_to_ele3 (lat, ele_name, ele_ptr) bind(c)
   call c_f_pointer(ele_name, f_ele_name_ptr, [huge(0)])
   call to_f_str(f_ele_name_ptr, f_ele_name)
   ! out: f_ele_ptr 0D_PTR_type
+  nullify(f_ele_ptr)
   if (c_associated(ele_ptr))   call c_f_pointer(ele_ptr, f_ele_ptr)
   f_ele_ptr => pointer_to_ele(f_lat, f_ele_name)
 
@@ -25964,6 +26097,7 @@ subroutine fortran_pointer_to_ele4 (lat, foreign_ele, ele_ptr) bind(c)
   if (.not. c_associated(foreign_ele)) return
   call c_f_pointer(foreign_ele, f_foreign_ele)
   ! out: f_ele_ptr 0D_PTR_type
+  nullify(f_ele_ptr)
   if (c_associated(ele_ptr))   call c_f_pointer(ele_ptr, f_ele_ptr)
   f_ele_ptr => pointer_to_ele(f_lat, f_foreign_ele)
 
@@ -26024,6 +26158,7 @@ subroutine fortran_pointer_to_element_at_s (branch, s, choose_max, err_flag, s_e
     f_s_eff_ptr => null()
   endif
   ! out: f_position 0D_NOT_type
+  nullify(f_position)
   if (c_associated(position))   call c_f_pointer(position, f_position)
   ! in: f_print_err 0D_NOT_logical
   if (c_associated(print_err)) then
@@ -26034,6 +26169,7 @@ subroutine fortran_pointer_to_element_at_s (branch, s, choose_max, err_flag, s_e
     f_print_err_native_ptr => null()
   endif
   ! out: f_ele 0D_PTR_type
+  nullify(f_ele)
   if (c_associated(ele))   call c_f_pointer(ele, f_ele)
   f_ele => pointer_to_element_at_s(f_branch, f_s, f_choose_max, f_err_flag, f_s_eff, &
       f_position, f_print_err_native_ptr)
@@ -26066,6 +26202,7 @@ subroutine fortran_pointer_to_fibre (ele, assoc_fibre) bind(c)
   if (.not. c_associated(ele)) return
   call c_f_pointer(ele, f_ele)
   ! out: f_assoc_fibre 0D_PTR_type
+  nullify(f_assoc_fibre)
   if (c_associated(assoc_fibre))   call c_f_pointer(assoc_fibre, f_assoc_fibre)
   f_assoc_fibre => pointer_to_fibre(f_ele)
 
@@ -26101,6 +26238,7 @@ subroutine fortran_pointer_to_field_ele (ele, ix_field_ele, dz_offset, field_ele
     f_dz_offset_ptr => null()
   endif
   ! out: f_field_ele 0D_PTR_type
+  nullify(f_field_ele)
   if (c_associated(field_ele))   call c_f_pointer(field_ele, f_field_ele)
   f_field_ele => pointer_to_field_ele(f_ele, f_ix_field_ele, f_dz_offset)
 
@@ -26135,6 +26273,7 @@ subroutine fortran_pointer_to_girder (ele, ix_slave_back, girder) bind(c)
     f_ix_slave_back_ptr => null()
   endif
   ! out: f_girder 0D_PTR_type
+  nullify(f_girder)
   if (c_associated(girder))   call c_f_pointer(girder, f_girder)
   f_girder => pointer_to_girder(f_ele, f_ix_slave_back)
 
@@ -26240,6 +26379,7 @@ subroutine fortran_pointer_to_lord (slave, ix_lord, control, ix_slave_back, lord
   ! in: f_ix_lord 0D_NOT_integer
   f_ix_lord = ix_lord
   ! out: f_control 0D_PTR_type
+  nullify(f_control)
   if (c_associated(control))   call c_f_pointer(control, f_control)
   ! out: f_ix_slave_back 0D_NOT_integer
   if (c_associated(ix_slave_back)) then
@@ -26266,6 +26406,7 @@ subroutine fortran_pointer_to_lord (slave, ix_lord, control, ix_slave_back, lord
     f_ix_ic_ptr => null()
   endif
   ! out: f_lord_ptr 0D_PTR_type
+  nullify(f_lord_ptr)
   if (c_associated(lord_ptr))   call c_f_pointer(lord_ptr, f_lord_ptr)
   f_lord_ptr => pointer_to_lord(f_slave, f_ix_lord, f_control, f_ix_slave_back, &
       f_lord_type_ptr, f_ix_control, f_ix_ic)
@@ -26311,8 +26452,10 @@ subroutine fortran_pointer_to_multipass_lord (ele, ix_pass, super_lord, multi_lo
     f_ix_pass_ptr => null()
   endif
   ! out: f_super_lord 0D_PTR_type
+  nullify(f_super_lord)
   if (c_associated(super_lord))   call c_f_pointer(super_lord, f_super_lord)
   ! out: f_multi_lord 0D_PTR_type
+  nullify(f_multi_lord)
   if (c_associated(multi_lord))   call c_f_pointer(multi_lord, f_multi_lord)
   f_multi_lord => pointer_to_multipass_lord(f_ele, f_ix_pass, f_super_lord)
 
@@ -26385,6 +26528,7 @@ subroutine fortran_pointer_to_next_ele (this_ele, offset, skip_beginning, follow
     f_ix_multipass_ptr => null()
   endif
   ! out: f_next_ele 0D_PTR_type
+  nullify(f_next_ele)
   if (c_associated(next_ele))   call c_f_pointer(next_ele, f_next_ele)
   f_next_ele => pointer_to_next_ele(f_this_ele, f_offset_ptr, f_skip_beginning_native_ptr, &
       f_follow_fork_native_ptr, f_ix_multipass_ptr)
@@ -26427,6 +26571,7 @@ subroutine fortran_pointer_to_slave (lord, ix_slave, control, slave_type, ix_lor
   ! in: f_ix_slave 0D_NOT_integer
   f_ix_slave = ix_slave
   ! out: f_control 0D_PTR_type
+  nullify(f_control)
   if (c_associated(control))   call c_f_pointer(control, f_control)
   ! in: f_slave_type 0D_NOT_integer
   if (c_associated(slave_type)) then
@@ -26453,6 +26598,7 @@ subroutine fortran_pointer_to_slave (lord, ix_slave, control, slave_type, ix_lor
     f_ix_ic_ptr => null()
   endif
   ! out: f_slave_ptr 0D_PTR_type
+  nullify(f_slave_ptr)
   if (c_associated(slave_ptr))   call c_f_pointer(slave_ptr, f_slave_ptr)
   f_slave_ptr => pointer_to_slave(f_lord, f_ix_slave, f_control, f_slave_type_ptr, &
       f_ix_lord_back, f_ix_control, f_ix_ic)
@@ -26502,6 +26648,7 @@ subroutine fortran_pointer_to_super_lord (slave, control, ix_slave_back, ix_cont
   if (.not. c_associated(slave)) return
   call c_f_pointer(slave, f_slave)
   ! out: f_control 0D_PTR_type
+  nullify(f_control)
   if (c_associated(control))   call c_f_pointer(control, f_control)
   ! out: f_ix_slave_back 0D_NOT_integer
   if (c_associated(ix_slave_back)) then
@@ -26528,6 +26675,7 @@ subroutine fortran_pointer_to_super_lord (slave, control, ix_slave_back, ix_cont
     f_lord_type_ptr => null()
   endif
   ! out: f_lord_ptr 0D_PTR_type
+  nullify(f_lord_ptr)
   if (c_associated(lord_ptr))   call c_f_pointer(lord_ptr, f_lord_ptr)
   f_lord_ptr => pointer_to_super_lord(f_slave, f_control, f_ix_slave_back, f_ix_control, &
       f_ix_ic, f_lord_type_ptr)
@@ -26624,6 +26772,7 @@ subroutine fortran_pointer_to_surface_displacement_pt (ele, nearest, x, y, ix, i
     f_yy_ptr => null()
   endif
   ! out: f_pt 0D_PTR_type
+  nullify(f_pt)
   if (c_associated(pt))   call c_f_pointer(pt, f_pt)
   f_pt => pointer_to_surface_displacement_pt(f_ele, f_nearest, f_x, f_y, f_ix, f_iy, &
       f_extend_grid_native_ptr, f_xx, f_yy)
@@ -26721,6 +26870,7 @@ subroutine fortran_pointer_to_surface_segmented_pt (ele, nearest, x, y, ix, iy, 
     f_yy_ptr => null()
   endif
   ! out: f_pt 0D_PTR_type
+  nullify(f_pt)
   if (c_associated(pt))   call c_f_pointer(pt, f_pt)
   f_pt => pointer_to_surface_segmented_pt(f_ele, f_nearest, f_x, f_y, f_ix, f_iy, &
       f_extend_grid_native_ptr, f_xx, f_yy)
@@ -26765,6 +26915,7 @@ subroutine fortran_pointer_to_wake_ele (ele, delta_s, wake_ele) bind(c)
     f_delta_s_ptr => null()
   endif
   ! out: f_wake_ele 0D_PTR_type
+  nullify(f_wake_ele)
   if (c_associated(wake_ele))   call c_f_pointer(wake_ele, f_wake_ele)
   f_wake_ele => pointer_to_wake_ele(f_ele, f_delta_s)
 
@@ -26817,6 +26968,7 @@ subroutine fortran_pointer_to_wall3d (ele, ix_wall, ds_offset, is_branch_wall, w
     f_is_branch_wall_ptr => null()
   endif
   ! out: f_wall3d 0D_PTR_type
+  nullify(f_wall3d)
   if (c_associated(wall3d))   call c_f_pointer(wall3d, f_wall3d)
   f_wall3d => pointer_to_wall3d(f_ele, f_ix_wall_ptr, f_ds_offset, f_is_branch_wall)
 
@@ -26895,6 +27047,7 @@ subroutine fortran_pointers_to_attribute (lat, ele_name, attrib_name, do_allocat
   ! in: f_do_allocation 0D_NOT_logical
   f_do_allocation = do_allocation
   !! container type array (1D_ALLOC_type)
+  nullify(f_ptr_array)
   if (c_associated(ptr_array))   call c_f_pointer(ptr_array, f_ptr_array)
   ! in: f_err_print_flag 0D_NOT_logical
   if (c_associated(err_print_flag)) then
@@ -26905,6 +27058,7 @@ subroutine fortran_pointers_to_attribute (lat, ele_name, attrib_name, do_allocat
     f_err_print_flag_native_ptr => null()
   endif
   !! container type array (1D_ALLOC_type)
+  nullify(f_eles)
   if (c_associated(eles))   call c_f_pointer(eles, f_eles)
   ! out: f_ix_attrib 0D_NOT_integer
   if (c_associated(ix_attrib)) then
@@ -27221,6 +27375,7 @@ subroutine fortran_ptc_calculate_tracking_step_size (ptc_layout, kl_max, ds_max,
     f_ds_max_ptr => null()
   endif
   !! container general array (1D_ALLOC_logical)
+  nullify(f_even_steps)
   if (c_associated(even_steps))   call c_f_pointer(even_steps, f_even_steps)
   ! in: f_r_typical 0D_NOT_real
   if (c_associated(r_typical)) then
@@ -27277,6 +27432,7 @@ subroutine fortran_ptc_check_for_lost_particle (state, ptc_fibre, do_reset) bind
   type(fibre), pointer :: f_ptc_fibre
   ! ** End of parameters **
   ! out: f_ptc_fibre 0D_PTR_type
+  nullify(f_ptc_fibre)
   if (c_associated(ptc_fibre))   call c_f_pointer(ptc_fibre, f_ptc_fibre)
   ! in: f_do_reset 0D_NOT_logical
   f_do_reset = do_reset
@@ -27309,6 +27465,7 @@ subroutine fortran_ptc_closed_orbit_calc (branch, closed_orbit, radiation_dampin
   if (.not. c_associated(branch)) return
   call c_f_pointer(branch, f_branch)
   !! container type array (1D_ALLOC_type)
+  nullify(f_closed_orbit)
   if (c_associated(closed_orbit))   call c_f_pointer(closed_orbit, f_closed_orbit)
   ! in: f_radiation_damping_on 0D_NOT_logical
   if (c_associated(radiation_damping_on)) then
@@ -27457,6 +27614,7 @@ subroutine fortran_ptc_linear_isf_calc (branch, ele_isf) bind(c)
   if (.not. c_associated(branch)) return
   call c_f_pointer(branch, f_branch)
   !! container type array (1D_ALLOC_type)
+  nullify(f_ele_isf)
   if (c_associated(ele_isf))   call c_f_pointer(ele_isf, f_ele_isf)
   call ptc_linear_isf_calc(f_branch, f_ele_isf%data)
 
@@ -27527,12 +27685,16 @@ subroutine fortran_ptc_read_flat_file (flat_file, err_flag, lat, create_end_mark
   type(lat_struct), pointer :: f_lat
   ! ** End of parameters **
   !! container character array (1D_NOT_character)
+  nullify(f_flat_file)
   if (c_associated(flat_file))   call c_f_pointer(flat_file, f_flat_file)
-  if (c_associated(flat_file) .and. allocated(f_flat_file%data)) then
-    allocate(f_flat_file_local, mold=f_flat_file%data)
-    f_flat_file_local = ''
+  if (associated(f_flat_file)) then
+    if (allocated(f_flat_file%data)) then
+      allocate(f_flat_file_local, mold=f_flat_file%data)
+      f_flat_file_local = f_flat_file%data
+    endif
   endif
   ! out: f_lat 0D_NOT_type
+  nullify(f_lat)
   if (c_associated(lat))   call c_f_pointer(lat, f_lat)
   ! in: f_create_end_marker 0D_NOT_logical
   if (c_associated(create_end_marker)) then
@@ -27554,9 +27716,11 @@ subroutine fortran_ptc_read_flat_file (flat_file, err_flag, lat, create_end_mark
       f_from_mad_native_ptr)
 
   !! copy allocatable character result into container
-  if (c_associated(flat_file) .and. allocated(f_flat_file_local)) then
-    if (allocated(f_flat_file%data)) deallocate(f_flat_file%data)
-    allocate(f_flat_file%data, source=f_flat_file_local)
+  if (associated(f_flat_file)) then
+    if (allocated(f_flat_file_local)) then
+      if (allocated(f_flat_file%data)) deallocate(f_flat_file%data)
+      allocate(f_flat_file%data, source=f_flat_file_local)
+    endif
   endif
   ! out: f_err_flag 0D_NOT_logical
   call c_f_pointer(err_flag, f_err_flag_ptr)
@@ -27685,6 +27849,7 @@ subroutine fortran_ptc_setup_map_with_radiation (rad_map, ele1, ele2, map_order,
   endif
   call c_f_pointer(ele1, f_ele1)
   ! in: f_ele2 0D_NOT_type
+  nullify(f_ele2)
   if (c_associated(ele2))   call c_f_pointer(ele2, f_ele2)
   ! in: f_map_order 0D_NOT_integer
   if (c_associated(map_order)) then
@@ -27709,6 +27874,7 @@ subroutine fortran_ptc_setup_map_with_radiation (rad_map, ele1, ele2, map_order,
     f_create_symplectic_map_native_ptr => null()
   endif
   ! in: f_orbit1 0D_NOT_type
+  nullify(f_orbit1)
   if (c_associated(orbit1))   call c_f_pointer(orbit1, f_orbit1)
   ! out: f_err_flag 0D_NOT_logical
   if (c_associated(err_flag)) then
@@ -27782,6 +27948,7 @@ subroutine fortran_ptc_spin_matching_calc (branch, match_info) bind(c)
   if (.not. c_associated(branch)) return
   call c_f_pointer(branch, f_branch)
   !! container type array (1D_ALLOC_type)
+  nullify(f_match_info)
   if (c_associated(match_info))   call c_f_pointer(match_info, f_match_info)
   call ptc_spin_matching_calc(f_branch, f_match_info%data)
 
@@ -27813,6 +27980,7 @@ subroutine fortran_ptc_track_all (branch, orbit, track_state, err_flag) bind(c)
   endif
   call c_f_pointer(branch, f_branch)
   !! container type array (1D_ALLOC_type)
+  nullify(f_orbit)
   if (c_associated(orbit))   call c_f_pointer(orbit, f_orbit)
   ! out: f_track_state 0D_NOT_integer
   if (c_associated(track_state)) then
@@ -28168,8 +28336,10 @@ subroutine fortran_rad1_damp_and_stoc_mats (ele, include_opening_angle, orb_in, 
   ! in: f_g3_tol 0D_NOT_real
   f_g3_tol = g3_tol
   ! in: f_ele0 0D_NOT_type
+  nullify(f_ele0)
   if (c_associated(ele0))   call c_f_pointer(ele0, f_ele0)
   ! out: f_rad_int1 0D_NOT_type
+  nullify(f_rad_int1)
   if (c_associated(rad_int1))   call c_f_pointer(rad_int1, f_rad_int1)
   call rad1_damp_and_stoc_mats(f_ele, f_include_opening_angle, f_orb_in, f_orb_out, f_rad_map, &
       f_g2_tol, f_g3_tol, f_err_flag, f_ele0, f_rad_int1)
@@ -28257,6 +28427,7 @@ subroutine fortran_rad_damp_and_stoc_mats (ele1, ele2, include_opening_angle, rm
     f_closed_orbit => null()
   endif
   ! out: f_rad_int_branch 0D_NOT_type
+  nullify(f_rad_int_branch)
   if (c_associated(rad_int_branch))   call c_f_pointer(rad_int_branch, f_rad_int_branch)
   call rad_damp_and_stoc_mats(f_ele1, f_ele2, f_include_opening_angle, f_rmap, f_mode, &
       f_xfer_nodamp_mat, f_err_flag, f_closed_orbit, f_rad_int_branch)
@@ -28393,6 +28564,7 @@ subroutine fortran_radiation_integrals (lat, orbit, mode, ix_cache, ix_branch, r
     f_ix_branch_ptr => null()
   endif
   ! out: f_rad_int_by_ele 0D_NOT_type
+  nullify(f_rad_int_by_ele)
   if (c_associated(rad_int_by_ele))   call c_f_pointer(rad_int_by_ele, f_rad_int_by_ele)
   call radiation_integrals(f_lat, f_orbit, f_mode, f_ix_cache_ptr, f_ix_branch_ptr, &
       f_rad_int_by_ele)
@@ -28427,6 +28599,7 @@ subroutine fortran_radiation_map_setup (ele, err_flag, ref_orbit_in) bind(c)
   endif
   call c_f_pointer(ele, f_ele)
   ! inout: f_ref_orbit_in 0D_NOT_type
+  nullify(f_ref_orbit_in)
   if (c_associated(ref_orbit_in))   call c_f_pointer(ref_orbit_in, f_ref_orbit_in)
   call radiation_map_setup(f_ele, f_err_flag, f_ref_orbit_in)
 
@@ -28579,6 +28752,7 @@ subroutine fortran_re_allocate_eles (eles, n, save_old, exact) bind(c)
   type(ele_pointer_struct_container_alloc), pointer :: f_eles
   ! ** End of parameters **
   !! container type array (1D_ALLOC_type)
+  nullify(f_eles)
   if (c_associated(eles))   call c_f_pointer(eles, f_eles)
   ! in: f_n 0D_NOT_integer
   f_n = n
@@ -28619,6 +28793,7 @@ subroutine fortran_re_allocate_wall3d_section_array (section, n, exact) bind(c)
   type(wall3d_section_struct_container_alloc), pointer :: f_section
   ! ** End of parameters **
   !! container type array (1D_ALLOC_type)
+  nullify(f_section)
   if (c_associated(section))   call c_f_pointer(section, f_section)
   ! in: f_n 0D_NOT_integer
   f_n = n
@@ -28651,6 +28826,7 @@ subroutine fortran_re_allocate_wall3d_vertex_array (v, n, exact) bind(c)
   type(wall3d_vertex_struct_container_alloc), pointer :: f_v
   ! ** End of parameters **
   !! container type array (1D_ALLOC_type)
+  nullify(f_v)
   if (c_associated(v))   call c_f_pointer(v, f_v)
   ! in: f_n 0D_NOT_integer
   f_n = n
@@ -28840,6 +29016,7 @@ subroutine fortran_read_beam_file (file_name, beam, beam_init, err_flag, ele, &
   endif
   call c_f_pointer(beam_init, f_beam_init)
   ! in: f_ele 0D_NOT_type
+  nullify(f_ele)
   if (c_associated(ele))   call c_f_pointer(ele, f_ele)
   ! in: f_print_mom_shift_warning 0D_NOT_logical
   if (c_associated(print_mom_shift_warning)) then
@@ -29064,6 +29241,7 @@ subroutine fortran_read_digested_bmad_file (digested_file, lat, inc_version, err
     f_parser_calling_ptr => null()
   endif
   !! container character array (1D_ALLOC_character)
+  nullify(f_lat_files)
   if (c_associated(lat_files))   call c_f_pointer(lat_files, f_lat_files)
   call read_digested_bmad_file(f_digested_file, f_lat, f_inc_version, f_err_flag, &
       f_parser_calling, f_lat_files_local)
@@ -29080,9 +29258,11 @@ subroutine fortran_read_digested_bmad_file (digested_file, lat, inc_version, err
   call c_f_pointer(parser_calling, f_parser_calling_ptr)
   f_parser_calling_ptr = f_parser_calling
   !! copy allocatable character result into container
-  if (c_associated(lat_files) .and. allocated(f_lat_files_local)) then
-    if (allocated(f_lat_files%data)) deallocate(f_lat_files%data)
-    allocate(f_lat_files%data, source=f_lat_files_local)
+  if (associated(f_lat_files)) then
+    if (allocated(f_lat_files_local)) then
+      if (allocated(f_lat_files%data)) deallocate(f_lat_files%data)
+      allocate(f_lat_files%data, source=f_lat_files_local)
+    endif
   endif
 end subroutine
 subroutine fortran_read_surface_reflection_file (file_name, surface) bind(c)
@@ -29228,6 +29408,7 @@ subroutine fortran_reallocate_coord_array (coord_array, lat) bind(c)
   type(coord_array_struct_container_alloc), pointer :: f_coord_array
   ! ** End of parameters **
   !! container type array (1D_ALLOC_type)
+  nullify(f_coord_array)
   if (c_associated(coord_array))   call c_f_pointer(coord_array, f_coord_array)
   ! in: f_lat 0D_NOT_type
   if (.not. c_associated(lat)) return
@@ -29251,6 +29432,7 @@ subroutine fortran_reallocate_coord_lat (coord, lat, ix_branch) bind(c)
   type(coord_struct_container_alloc), pointer :: f_coord
   ! ** End of parameters **
   !! container type array (1D_ALLOC_type)
+  nullify(f_coord)
   if (c_associated(coord))   call c_f_pointer(coord, f_coord)
   ! in: f_lat 0D_NOT_type
   if (.not. c_associated(lat)) return
@@ -29277,6 +29459,7 @@ subroutine fortran_reallocate_coord_n (coord, n_coord) bind(c)
   type(coord_struct_container_alloc), pointer :: f_coord
   ! ** End of parameters **
   !! container type array (1D_ALLOC_type)
+  nullify(f_coord)
   if (c_associated(coord))   call c_f_pointer(coord, f_coord)
   ! in: f_n_coord 0D_NOT_integer
   f_n_coord = n_coord
@@ -29301,6 +29484,7 @@ subroutine fortran_reallocate_expression_stack (stack, n, exact) bind(c)
   type(expression_atom_struct_container_alloc), pointer :: f_stack
   ! ** End of parameters **
   !! container type array (1D_ALLOC_type)
+  nullify(f_stack)
   if (c_associated(stack))   call c_f_pointer(stack, f_stack)
   ! in: f_n 0D_NOT_integer
   f_n = n
@@ -29328,6 +29512,7 @@ subroutine fortran_reallocate_sequence (sequence, n_seq) bind(c)
   type(seq_struct_container_alloc), pointer :: f_sequence
   ! ** End of parameters **
   !! container type array (1D_ALLOC_type)
+  nullify(f_sequence)
   if (c_associated(sequence))   call c_f_pointer(sequence, f_sequence)
   ! in: f_n_seq 0D_NOT_integer
   f_n_seq = n_seq
@@ -29823,6 +30008,7 @@ subroutine fortran_rk_adaptive_time_step (ele, param, orb, t_dir, rf_time, dt_tr
   ! in: f_err_flag 0D_NOT_logical
   f_err_flag = err_flag
   ! inout: f_extra_field 0D_NOT_type
+  nullify(f_extra_field)
   if (c_associated(extra_field))   call c_f_pointer(extra_field, f_extra_field)
   call rk_adaptive_time_step(f_ele, f_param, f_orb, f_t_dir, f_rf_time, f_dt_try, f_dt_did, &
       f_dt_next, f_err_flag, f_extra_field)
@@ -29906,6 +30092,7 @@ subroutine fortran_rk_time_step1 (ele, param, rf_time, orb, dt, new_orb, r_err, 
     f_print_err_native_ptr => null()
   endif
   ! inout: f_extra_field 0D_NOT_type
+  nullify(f_extra_field)
   if (c_associated(extra_field))   call c_f_pointer(extra_field, f_extra_field)
   call rk_time_step1(f_ele, f_param, f_rf_time, f_orb, f_dt, f_new_orb, f_r_err, f_dr_dt, &
       f_err_flag, f_print_err_native_ptr, f_extra_field)
@@ -30513,6 +30700,7 @@ subroutine fortran_save_a_bunch_step (ele, bunch, bunch_track, s_body, is_time_c
   if (.not. c_associated(bunch)) return
   call c_f_pointer(bunch, f_bunch)
   ! inout: f_bunch_track 0D_NOT_type
+  nullify(f_bunch_track)
   if (c_associated(bunch_track))   call c_f_pointer(bunch_track, f_bunch_track)
   ! in: f_s_body 0D_NOT_real
   if (c_associated(s_body)) then
@@ -30617,6 +30805,7 @@ subroutine fortran_save_a_step (track, ele, param, local_ref_frame, orb, s_rel, 
     f_rf_time_ptr => null()
   endif
   ! in: f_strong_beam 0D_NOT_type
+  nullify(f_strong_beam)
   if (c_associated(strong_beam))   call c_f_pointer(strong_beam, f_strong_beam)
   call save_a_step(f_track, f_ele, f_param, f_local_ref_frame, f_orb, f_s_rel, &
       f_save_field_native_ptr, f_mat6, f_make_matrix_native_ptr, f_rf_time_ptr, f_strong_beam)
@@ -30858,6 +31047,7 @@ subroutine fortran_set_active_fixer (fixer, turn_on, orbit) bind(c)
     f_turn_on_native_ptr => null()
   endif
   ! out: f_orbit 0D_NOT_type
+  nullify(f_orbit)
   if (c_associated(orbit))   call c_f_pointer(orbit, f_orbit)
   call set_active_fixer(f_fixer, f_turn_on_native_ptr, f_orbit)
 
@@ -30903,8 +31093,10 @@ subroutine fortran_set_branch_and_ele_for_omp (ix_lat, ele0_loc, lats, lat, bran
   if (.not. c_associated(lat)) return
   call c_f_pointer(lat, f_lat)
   ! out: f_branch 0D_PTR_type
+  nullify(f_branch)
   if (c_associated(branch))   call c_f_pointer(branch, f_branch)
   ! out: f_ele0 0D_PTR_type
+  nullify(f_ele0)
   if (c_associated(ele0))   call c_f_pointer(ele0, f_ele0)
   call set_branch_and_ele_for_omp(f_ix_lat, f_ele0_loc, f_lats, f_lat, f_branch, f_ele0)
 
@@ -31169,6 +31361,7 @@ subroutine fortran_set_ele_status_stale (ele, status_group, set_slaves, old_eles
     f_set_slaves_native_ptr => null()
   endif
   !! container type array (1D_ALLOC_type)
+  nullify(f_old_eles)
   if (c_associated(old_eles))   call c_f_pointer(old_eles, f_old_eles)
   call set_ele_status_stale(f_ele, f_status_group, f_set_slaves_native_ptr, f_old_eles%data)
 
@@ -31472,6 +31665,7 @@ subroutine fortran_set_on_off (key, lat, switch_, orb, use_ref_orb, ix_branch, s
     f_ix_branch_ptr => null()
   endif
   !! container general array (1D_ALLOC_real)
+  nullify(f_saved_values)
   if (c_associated(saved_values))   call c_f_pointer(saved_values, f_saved_values)
   ! in: f_attribute 0D_NOT_character
   if (c_associated(attribute)) then
@@ -31794,6 +31988,7 @@ subroutine fortran_set_tune (phi_a_set, phi_b_set, dk1, eles, branch, orb, print
   if (.not. c_associated(branch)) return
   call c_f_pointer(branch, f_branch)
   !! container type array (1D_ALLOC_type)
+  nullify(f_orb)
   if (c_associated(orb))   call c_f_pointer(orb, f_orb)
   ! in: f_print_err 0D_NOT_logical
   if (c_associated(print_err)) then
@@ -31853,6 +32048,7 @@ subroutine fortran_set_tune_via_group_knobs (phi_set, branch, group_knobs, orb, 
   call c_f_pointer(group_knobs, f_group_knobs_ptr, [huge(0)])
   call to_f_str(f_group_knobs_ptr, f_group_knobs)
   !! container type array (1D_ALLOC_type)
+  nullify(f_orb)
   if (c_associated(orb))   call c_f_pointer(orb, f_orb)
   ! in: f_print_err 0D_NOT_logical
   if (c_associated(print_err)) then
@@ -32009,6 +32205,7 @@ subroutine fortran_setup_high_energy_space_charge_calc (calc_on, branch, n_part,
   if (.not. c_associated(mode)) return
   call c_f_pointer(mode, f_mode)
   ! in: f_beam_init 0D_NOT_type
+  nullify(f_beam_init)
   if (c_associated(beam_init))   call c_f_pointer(beam_init, f_beam_init)
   !! type array (1D_NOT_type)
   if (c_associated(closed_orb%data_ptr)) then
@@ -33244,6 +33441,7 @@ subroutine fortran_split_expression_string (expr, width, indent, lines, break_st
   ! in: f_indent 0D_NOT_integer
   f_indent = indent
   !! container character array (1D_ALLOC_character)
+  nullify(f_lines)
   if (c_associated(lines))   call c_f_pointer(lines, f_lines)
   ! in: f_break_str 0D_NOT_character
   if (c_associated(break_str)) then
@@ -33256,9 +33454,11 @@ subroutine fortran_split_expression_string (expr, width, indent, lines, break_st
   call split_expression_string(f_expr, f_width, f_indent, f_lines_local, f_break_str_call_ptr)
 
   !! copy allocatable character result into container
-  if (c_associated(lines) .and. allocated(f_lines_local)) then
-    if (allocated(f_lines%data)) deallocate(f_lines%data)
-    allocate(f_lines%data, source=f_lines_local)
+  if (associated(f_lines)) then
+    if (allocated(f_lines_local)) then
+      if (allocated(f_lines%data)) deallocate(f_lines%data)
+      allocate(f_lines%data, source=f_lines_local)
+    endif
   endif
 end subroutine
 subroutine fortran_split_lat (lat, s_split, ix_branch, ix_split, split_done, add_suffix, &
@@ -33515,6 +33715,7 @@ subroutine fortran_srdt_calc (lat, srdt_sums, order, n_slices_gen_opt, n_slices_
     f_n_slices_sxt_opt_ptr => null()
   endif
   !! container type array (1D_ALLOC_type)
+  nullify(f_per_ele_out)
   if (c_associated(per_ele_out))   call c_f_pointer(per_ele_out, f_per_ele_out)
   call srdt_calc(f_lat, f_srdt_sums, f_order, f_n_slices_gen_opt_ptr, f_n_slices_sxt_opt_ptr, &
       f_per_ele_out%data)
@@ -33564,6 +33765,7 @@ subroutine fortran_srdt_lsq_solution (lat, var_indexes, ls_soln, n_slices_gen_op
     f_var_indexes => null()
   endif
   !! container general array (1D_ALLOC_real)
+  nullify(f_ls_soln)
   if (c_associated(ls_soln))   call c_f_pointer(ls_soln, f_ls_soln)
   ! in: f_n_slices_gen_opt 0D_NOT_integer
   if (c_associated(n_slices_gen_opt)) then
@@ -33876,6 +34078,7 @@ subroutine fortran_switch_attrib_value_name (attrib_name, attrib_value, ele, is_
     f_is_default_ptr => null()
   endif
   !! container character array (1D_ALLOC_character)
+  nullify(f_name_list)
   if (c_associated(name_list))   call c_f_pointer(name_list, f_name_list)
   f_attrib_val_name = switch_attrib_value_name(f_attrib_name, f_attrib_value, f_ele, &
       f_is_default, f_name_list_local)
@@ -33884,9 +34087,11 @@ subroutine fortran_switch_attrib_value_name (attrib_name, attrib_value, ele, is_
   call c_f_pointer(is_default, f_is_default_ptr)
   f_is_default_ptr = f_is_default
   !! copy allocatable character result into container
-  if (c_associated(name_list) .and. allocated(f_name_list_local)) then
-    if (allocated(f_name_list%data)) deallocate(f_name_list%data)
-    allocate(f_name_list%data, source=f_name_list_local)
+  if (associated(f_name_list)) then
+    if (allocated(f_name_list_local)) then
+      if (allocated(f_name_list%data)) deallocate(f_name_list%data)
+      allocate(f_name_list%data, source=f_name_list_local)
+    endif
   endif
   ! out: f_attrib_val_name 0D_NOT_character
   call c_f_pointer(attrib_val_name, f_attrib_val_name_ptr, [len_trim(f_attrib_val_name) + 1])
@@ -33933,6 +34138,7 @@ subroutine fortran_symp_lie_bmad (ele, param, orbit, track, mat6, make_matrix, o
   if (.not. c_associated(orbit)) return
   call c_f_pointer(orbit, f_orbit)
   ! out: f_track 0D_NOT_type
+  nullify(f_track)
   if (c_associated(track))   call c_f_pointer(track, f_track)
   !! general array (2D_NOT_real) inout
   if (c_associated(mat6%data_ptr)) then
@@ -34060,6 +34266,7 @@ subroutine fortran_taper_mag_strengths (lat, ref_lat, except, err_flag) bind(c)
   if (.not. c_associated(lat)) return
   call c_f_pointer(lat, f_lat)
   ! in: f_ref_lat 0D_NOT_type
+  nullify(f_ref_lat)
   if (c_associated(ref_lat))   call c_f_pointer(ref_lat, f_ref_lat)
   ! in: f_except 0D_NOT_character
   if (c_associated(except)) then
@@ -34325,6 +34532,7 @@ subroutine fortran_taylor_propagate1 (orb_taylor, ele, param, err_flag, ref_in, 
   endif
   call c_f_pointer(param, f_param)
   ! in: f_ref_in 0D_NOT_type
+  nullify(f_ref_in)
   if (c_associated(ref_in))   call c_f_pointer(ref_in, f_ref_in)
   !! type array (1D_NOT_type)
   if (c_associated(spin_taylor%data_ptr)) then
@@ -35032,6 +35240,7 @@ subroutine fortran_track1 (start_orb, ele, param, end_orb, track, err_flag, igno
   endif
   call c_f_pointer(end_orb, f_end_orb)
   ! inout: f_track 0D_NOT_type
+  nullify(f_track)
   if (c_associated(track))   call c_f_pointer(track, f_track)
   ! out: f_err_flag 0D_NOT_logical
   if (c_associated(err_flag)) then
@@ -35175,6 +35384,7 @@ subroutine fortran_track1_bmad (orbit, ele, param, err_flag, track, mat6, make_m
     f_err_flag_ptr => null()
   endif
   ! out: f_track 0D_NOT_type
+  nullify(f_track)
   if (c_associated(track))   call c_f_pointer(track, f_track)
   !! general array (2D_NOT_real) inout
   if (c_associated(mat6%data_ptr)) then
@@ -35295,6 +35505,7 @@ subroutine fortran_track1_bunch (bunch, ele, err, centroid, direction, bunch_tra
     f_direction_ptr => null()
   endif
   ! inout: f_bunch_track 0D_NOT_type
+  nullify(f_bunch_track)
   if (c_associated(bunch_track))   call c_f_pointer(bunch_track, f_bunch_track)
   call track1_bunch(f_bunch, f_ele, f_err, f_centroid, f_direction_ptr, f_bunch_track)
 
@@ -35356,6 +35567,7 @@ subroutine fortran_track1_bunch_csr (bunch, ele, centroid, err, s_start, s_end, 
     f_s_end_ptr => null()
   endif
   ! inout: f_bunch_track 0D_NOT_type
+  nullify(f_bunch_track)
   if (c_associated(bunch_track))   call c_f_pointer(bunch_track, f_bunch_track)
   call track1_bunch_csr(f_bunch, f_ele, f_centroid, f_err, f_s_start_ptr, f_s_end_ptr, &
       f_bunch_track)
@@ -35418,6 +35630,7 @@ subroutine fortran_track1_bunch_csr3d (bunch, ele, centroid, err, s_start, s_end
     f_s_end_ptr => null()
   endif
   ! inout: f_bunch_track 0D_NOT_type
+  nullify(f_bunch_track)
   if (c_associated(bunch_track))   call c_f_pointer(bunch_track, f_bunch_track)
   call track1_bunch_csr3d(f_bunch, f_ele, f_centroid, f_err, f_s_start_ptr, f_s_end_ptr, &
       f_bunch_track)
@@ -35456,6 +35669,7 @@ subroutine fortran_track1_bunch_hom (bunch, ele, direction, bunch_track) bind(c)
     f_direction_ptr => null()
   endif
   ! inout: f_bunch_track 0D_NOT_type
+  nullify(f_bunch_track)
   if (c_associated(bunch_track))   call c_f_pointer(bunch_track, f_bunch_track)
   call track1_bunch_hom(f_bunch, f_ele, f_direction_ptr, f_bunch_track)
 
@@ -35499,6 +35713,7 @@ subroutine fortran_track1_bunch_space_charge (bunch, ele, err, track_to_same_s, 
     f_track_to_same_s_native_ptr => null()
   endif
   ! inout: f_bunch_track 0D_NOT_type
+  nullify(f_bunch_track)
   if (c_associated(bunch_track))   call c_f_pointer(bunch_track, f_bunch_track)
   call track1_bunch_space_charge(f_bunch, f_ele, f_err, f_track_to_same_s_native_ptr, &
       f_bunch_track)
@@ -35890,6 +36105,7 @@ subroutine fortran_track1_runge_kutta (orbit, ele, param, err_flag, track, mat6,
   endif
   call c_f_pointer(param, f_param)
   ! out: f_track 0D_NOT_type
+  nullify(f_track)
   if (c_associated(track))   call c_f_pointer(track, f_track)
   !! general array (2D_NOT_real) inout
   if (c_associated(mat6%data_ptr)) then
@@ -36097,6 +36313,7 @@ subroutine fortran_track1_symp_lie_ptc (orbit, ele, param, track) bind(c)
   if (.not. c_associated(param)) return
   call c_f_pointer(param, f_param)
   ! out: f_track 0D_NOT_type
+  nullify(f_track)
   if (c_associated(track))   call c_f_pointer(track, f_track)
   call track1_symp_lie_ptc(f_orbit, f_ele, f_param, f_track)
 
@@ -36209,6 +36426,7 @@ subroutine fortran_track1_time_runge_kutta (orbit, ele, param, err_flag, track, 
   endif
   call c_f_pointer(param, f_param)
   ! out: f_track 0D_NOT_type
+  nullify(f_track)
   if (c_associated(track))   call c_f_pointer(track, f_track)
   ! in: f_t_end 0D_NOT_real
   if (c_associated(t_end)) then
@@ -36268,6 +36486,7 @@ subroutine fortran_track_a_beambeam (orbit, ele, param, track, mat6, make_matrix
   if (.not. c_associated(param)) return
   call c_f_pointer(param, f_param)
   ! out: f_track 0D_NOT_type
+  nullify(f_track)
   if (c_associated(track))   call c_f_pointer(track, f_track)
   !! general array (2D_NOT_real) out
   if (c_associated(mat6%data_ptr)) then
@@ -37469,6 +37688,7 @@ subroutine fortran_track_a_zero_length_element (orbit, ele, param, err_flag, tra
   endif
   call c_f_pointer(param, f_param)
   ! out: f_track 0D_NOT_type
+  nullify(f_track)
   if (c_associated(track))   call c_f_pointer(track, f_track)
   call track_a_zero_length_element(f_orbit, f_ele, f_param, f_err_flag, f_track)
 
@@ -37516,6 +37736,7 @@ subroutine fortran_track_all (lat, orbit, ix_branch, track_state, err_flag, orbi
   endif
   call c_f_pointer(lat, f_lat)
   !! container type array (1D_ALLOC_type)
+  nullify(f_orbit)
   if (c_associated(orbit))   call c_f_pointer(orbit, f_orbit)
   ! in: f_ix_branch 0D_NOT_integer
   if (c_associated(ix_branch)) then
@@ -37536,6 +37757,7 @@ subroutine fortran_track_all (lat, orbit, ix_branch, track_state, err_flag, orbi
     f_err_flag_ptr => null()
   endif
   !! container type array (1D_ALLOC_type)
+  nullify(f_orbit0)
   if (c_associated(orbit0))   call c_f_pointer(orbit0, f_orbit0)
   ! in: f_init_lost 0D_NOT_logical
   if (c_associated(init_lost)) then
@@ -37592,8 +37814,10 @@ subroutine fortran_track_beam (lat, beam, ele1, ele2, err, centroid, direction, 
   if (.not. c_associated(beam)) return
   call c_f_pointer(beam, f_beam)
   ! in: f_ele1 0D_NOT_type
+  nullify(f_ele1)
   if (c_associated(ele1))   call c_f_pointer(ele1, f_ele1)
   ! in: f_ele2 0D_NOT_type
+  nullify(f_ele2)
   if (c_associated(ele2))   call c_f_pointer(ele2, f_ele2)
   !! type array (1D_NOT_type)
   if (c_associated(centroid%data_ptr)) then
@@ -37658,8 +37882,10 @@ subroutine fortran_track_bunch (lat, bunch, ele1, ele2, err, centroid, direction
   if (.not. c_associated(bunch)) return
   call c_f_pointer(bunch, f_bunch)
   ! in: f_ele1 0D_NOT_type
+  nullify(f_ele1)
   if (c_associated(ele1))   call c_f_pointer(ele1, f_ele1)
   ! in: f_ele2 0D_NOT_type
+  nullify(f_ele2)
   if (c_associated(ele2))   call c_f_pointer(ele2, f_ele2)
   !! type array (1D_NOT_type)
   if (c_associated(centroid%data_ptr)) then
@@ -37675,6 +37901,7 @@ subroutine fortran_track_bunch (lat, bunch, ele1, ele2, err, centroid, direction
     f_direction_ptr => null()
   endif
   ! inout: f_bunch_track 0D_NOT_type
+  nullify(f_bunch_track)
   if (c_associated(bunch_track))   call c_f_pointer(bunch_track, f_bunch_track)
   call track_bunch(f_lat, f_bunch, f_ele1, f_ele2, f_err, f_centroid, f_direction_ptr, &
       f_bunch_track)
@@ -37872,6 +38099,7 @@ subroutine fortran_track_from_s_to_s (lat, s_start, s_end, orbit_start, orbit_en
   if (.not. c_associated(orbit_end)) return
   call c_f_pointer(orbit_end, f_orbit_end)
   !! container type array (1D_ALLOC_type)
+  nullify(f_all_orb)
   if (c_associated(all_orb))   call c_f_pointer(all_orb, f_all_orb)
   ! in: f_ix_branch 0D_NOT_integer
   if (c_associated(ix_branch)) then
@@ -38059,6 +38287,7 @@ subroutine fortran_track_until_dead (start_orb, lat, end_orb, track) bind(c)
   if (.not. c_associated(end_orb)) return
   call c_f_pointer(end_orb, f_end_orb)
   ! out: f_track 0D_NOT_type
+  nullify(f_track)
   if (c_associated(track))   call c_f_pointer(track, f_track)
   call track_until_dead(f_start_orb, f_lat, f_end_orb, f_track)
 
@@ -38129,6 +38358,7 @@ subroutine fortran_transfer_ac_kick (ac_in, ac_out) bind(c)
   if (.not. c_associated(ac_in)) return
   call c_f_pointer(ac_in, f_ac_in)
   ! out: f_ac_out 0D_PTR_type
+  nullify(f_ac_out)
   if (c_associated(ac_out))   call c_f_pointer(ac_out, f_ac_out)
   call transfer_ac_kick(f_ac_in, f_ac_out)
 
@@ -38366,6 +38596,7 @@ subroutine fortran_transfer_fixer_params (fixer, to_stored, orbit, who, is_ok) b
   ! in: f_to_stored 0D_NOT_logical
   f_to_stored = to_stored
   ! inout: f_orbit 0D_NOT_type
+  nullify(f_orbit)
   if (c_associated(orbit))   call c_f_pointer(orbit, f_orbit)
   ! in: f_who 0D_NOT_character
   if (c_associated(who)) then
@@ -38501,6 +38732,7 @@ subroutine fortran_transfer_map_calc (lat, orb_map, err_flag, ix1, ix2, ref_orb,
     f_ix2_ptr => null()
   endif
   ! in: f_ref_orb 0D_NOT_type
+  nullify(f_ref_orb)
   if (c_associated(ref_orb))   call c_f_pointer(ref_orb, f_ref_orb)
   ! in: f_ix_branch 0D_NOT_integer
   if (c_associated(ix_branch)) then
@@ -38623,8 +38855,10 @@ subroutine fortran_transfer_map_from_s_to_s (lat, t_map, s1, s2, ref_orb_in, ref
     f_s2_ptr => null()
   endif
   ! in: f_ref_orb_in 0D_NOT_type
+  nullify(f_ref_orb_in)
   if (c_associated(ref_orb_in))   call c_f_pointer(ref_orb_in, f_ref_orb_in)
   ! out: f_ref_orb_out 0D_NOT_type
+  nullify(f_ref_orb_out)
   if (c_associated(ref_orb_out))   call c_f_pointer(ref_orb_out, f_ref_orb_out)
   ! in: f_ix_branch 0D_NOT_integer
   if (c_associated(ix_branch)) then
@@ -38895,6 +39129,7 @@ subroutine fortran_transfer_wake (wake_in, wake_out) bind(c)
   if (.not. c_associated(wake_in)) return
   call c_f_pointer(wake_in, f_wake_in)
   ! out: f_wake_out 0D_PTR_type
+  nullify(f_wake_out)
   if (c_associated(wake_out))   call c_f_pointer(wake_out, f_wake_out)
   call transfer_wake(f_wake_in, f_wake_out)
 
@@ -39129,6 +39364,7 @@ subroutine fortran_twiss_and_track_all (lat, orb_array, status, print_err, calc_
   if (.not. c_associated(lat)) return
   call c_f_pointer(lat, f_lat)
   !! container type array (1D_ALLOC_type)
+  nullify(f_orb_array)
   if (c_associated(orb_array))   call c_f_pointer(orb_array, f_orb_array)
   ! out: f_status 0D_NOT_integer
   if (c_associated(status)) then
@@ -39210,6 +39446,7 @@ subroutine fortran_twiss_and_track_at_s (lat, s, ele_at_s, orb, orb_at_s, ix_bra
   ! in: f_s 0D_NOT_real
   f_s = s
   ! inout: f_ele_at_s 0D_NOT_type
+  nullify(f_ele_at_s)
   if (c_associated(ele_at_s))   call c_f_pointer(ele_at_s, f_ele_at_s)
   !! type array (1D_NOT_type)
   if (c_associated(orb%data_ptr)) then
@@ -39219,6 +39456,7 @@ subroutine fortran_twiss_and_track_at_s (lat, s, ele_at_s, orb, orb_at_s, ix_bra
     f_orb => null()
   endif
   ! inout: f_orb_at_s 0D_NOT_type
+  nullify(f_orb_at_s)
   if (c_associated(orb_at_s))   call c_f_pointer(orb_at_s, f_orb_at_s)
   ! in: f_ix_branch 0D_NOT_integer
   if (c_associated(ix_branch)) then
@@ -39296,6 +39534,7 @@ subroutine fortran_twiss_and_track_branch (lat, orb, status, ix_branch, print_er
   if (.not. c_associated(lat)) return
   call c_f_pointer(lat, f_lat)
   !! container type array (1D_ALLOC_type)
+  nullify(f_orb)
   if (c_associated(orb))   call c_f_pointer(orb, f_orb)
   ! out: f_status 0D_NOT_integer
   if (c_associated(status)) then
@@ -39326,6 +39565,7 @@ subroutine fortran_twiss_and_track_branch (lat, orb, status, ix_branch, print_er
     f_calc_chrom_native_ptr => null()
   endif
   ! in: f_orb_start 0D_NOT_type
+  nullify(f_orb_start)
   if (c_associated(orb_start))   call c_f_pointer(orb_start, f_orb_start)
   ! in: f_use_particle_start 0D_NOT_logical
   if (c_associated(use_particle_start)) then
@@ -39388,8 +39628,10 @@ subroutine fortran_twiss_and_track_from_s_to_s (branch, orbit_start, s_end, orbi
   if (.not. c_associated(orbit_end)) return
   call c_f_pointer(orbit_end, f_orbit_end)
   ! in: f_ele_start 0D_NOT_type
+  nullify(f_ele_start)
   if (c_associated(ele_start))   call c_f_pointer(ele_start, f_ele_start)
   ! out: f_ele_end 0D_NOT_type
+  nullify(f_ele_end)
   if (c_associated(ele_end))   call c_f_pointer(ele_end, f_ele_end)
   ! out: f_err 0D_NOT_logical
   if (c_associated(err)) then
@@ -39488,12 +39730,16 @@ subroutine fortran_twiss_and_track_intra_ele (ele, param, l_start, l_end, track_
   ! in: f_track_downstream_end 0D_NOT_logical
   f_track_downstream_end = track_downstream_end
   ! in: f_orbit_start 0D_NOT_type
+  nullify(f_orbit_start)
   if (c_associated(orbit_start))   call c_f_pointer(orbit_start, f_orbit_start)
   ! out: f_orbit_end 0D_NOT_type
+  nullify(f_orbit_end)
   if (c_associated(orbit_end))   call c_f_pointer(orbit_end, f_orbit_end)
   ! in: f_ele_start 0D_NOT_type
+  nullify(f_ele_start)
   if (c_associated(ele_start))   call c_f_pointer(ele_start, f_ele_start)
   ! inout: f_ele_end 0D_NOT_type
+  nullify(f_ele_end)
   if (c_associated(ele_end))   call c_f_pointer(ele_end, f_ele_end)
   ! out: f_err 0D_NOT_logical
   if (c_associated(err)) then
@@ -39556,10 +39802,13 @@ subroutine fortran_twiss_at_element (ele, start, end, average) bind(c)
   if (.not. c_associated(ele)) return
   call c_f_pointer(ele, f_ele)
   ! out: f_start 0D_NOT_type
+  nullify(f_start)
   if (c_associated(start))   call c_f_pointer(start, f_start)
   ! out: f_end 0D_NOT_type
+  nullify(f_end)
   if (c_associated(end))   call c_f_pointer(end, f_end)
   ! out: f_average 0D_NOT_type
+  nullify(f_average)
   if (c_associated(average))   call c_f_pointer(average, f_average)
   call twiss_at_element(f_ele, f_start, f_end, f_average)
 
@@ -39867,6 +40116,7 @@ subroutine fortran_type_complex_taylors (complex_taylor, max_order, lines, n_lin
     f_max_order_ptr => null()
   endif
   !! container character array (1D_ALLOC_character)
+  nullify(f_lines)
   if (c_associated(lines))   call c_f_pointer(lines, f_lines)
   ! out: f_n_lines 0D_NOT_integer
   if (c_associated(n_lines)) then
@@ -39900,9 +40150,11 @@ subroutine fortran_type_complex_taylors (complex_taylor, max_order, lines, n_lin
       f_file_id_ptr, f_out_type_call_ptr, f_clean_native_ptr)
 
   !! copy allocatable character result into container
-  if (c_associated(lines) .and. allocated(f_lines_local)) then
-    if (allocated(f_lines%data)) deallocate(f_lines%data)
-    allocate(f_lines%data, source=f_lines_local)
+  if (associated(f_lines)) then
+    if (allocated(f_lines_local)) then
+      if (allocated(f_lines%data)) deallocate(f_lines%data)
+      allocate(f_lines%data, source=f_lines_local)
+    endif
   endif
   ! out: f_n_lines 0D_NOT_integer
   call c_f_pointer(n_lines, f_n_lines_ptr)
@@ -40072,6 +40324,7 @@ subroutine fortran_type_ele (ele, type_zero_attrib, type_mat6, type_taylor, twis
     f_type_internal_native_ptr => null()
   endif
   !! container character array (1D_ALLOC_character)
+  nullify(f_lines)
   if (c_associated(lines))   call c_f_pointer(lines, f_lines)
   ! out: f_n_lines 0D_NOT_integer
   if (c_associated(n_lines)) then
@@ -40085,9 +40338,11 @@ subroutine fortran_type_ele (ele, type_zero_attrib, type_mat6, type_taylor, twis
       f_type_rad_kick_native_ptr, f_type_internal_native_ptr, f_lines_local, f_n_lines)
 
   !! copy allocatable character result into container
-  if (c_associated(lines) .and. allocated(f_lines_local)) then
-    if (allocated(f_lines%data)) deallocate(f_lines%data)
-    allocate(f_lines%data, source=f_lines_local)
+  if (associated(f_lines)) then
+    if (allocated(f_lines_local)) then
+      if (allocated(f_lines%data)) deallocate(f_lines%data)
+      allocate(f_lines%data, source=f_lines_local)
+    endif
   endif
   ! out: f_n_lines 0D_NOT_integer
   call c_f_pointer(n_lines, f_n_lines_ptr)
@@ -40112,10 +40367,12 @@ subroutine fortran_type_end_stuff (li, nl, lines, n_lines) bind(c)
   character(200), allocatable :: f_lines_local(:)
   ! ** End of parameters **
   !! container character array (1D_ALLOC_character)
+  nullify(f_li)
   if (c_associated(li))   call c_f_pointer(li, f_li)
   ! in: f_nl 0D_NOT_integer
   f_nl = nl
   !! container character array (1D_ALLOC_character)
+  nullify(f_lines)
   if (c_associated(lines))   call c_f_pointer(lines, f_lines)
   ! in: f_n_lines 0D_NOT_integer
   if (c_associated(n_lines)) then
@@ -40126,14 +40383,18 @@ subroutine fortran_type_end_stuff (li, nl, lines, n_lines) bind(c)
   call type_end_stuff(f_li_local, f_nl, f_lines_local, f_n_lines_ptr)
 
   !! copy allocatable character result into container
-  if (c_associated(li) .and. allocated(f_li_local)) then
-    if (allocated(f_li%data)) deallocate(f_li%data)
-    allocate(f_li%data, source=f_li_local)
+  if (associated(f_li)) then
+    if (allocated(f_li_local)) then
+      if (allocated(f_li%data)) deallocate(f_li%data)
+      allocate(f_li%data, source=f_li_local)
+    endif
   endif
   !! copy allocatable character result into container
-  if (c_associated(lines) .and. allocated(f_lines_local)) then
-    if (allocated(f_lines%data)) deallocate(f_lines%data)
-    allocate(f_lines%data, source=f_lines_local)
+  if (associated(f_lines)) then
+    if (allocated(f_lines_local)) then
+      if (allocated(f_lines%data)) deallocate(f_lines%data)
+      allocate(f_lines%data, source=f_lines_local)
+    endif
   endif
 end subroutine
 subroutine fortran_type_expression_tree (tree, indent) bind(c)
@@ -40193,6 +40454,7 @@ subroutine fortran_type_ptc_fibre (ptc_fibre, print_coords, lines, n_lines) bind
     f_print_coords_native_ptr => null()
   endif
   !! container character array (1D_ALLOC_character)
+  nullify(f_lines)
   if (c_associated(lines))   call c_f_pointer(lines, f_lines)
   ! out: f_n_lines 0D_NOT_integer
   if (c_associated(n_lines)) then
@@ -40203,9 +40465,11 @@ subroutine fortran_type_ptc_fibre (ptc_fibre, print_coords, lines, n_lines) bind
   call type_ptc_fibre(f_ptc_fibre, f_print_coords_native_ptr, f_lines_local, f_n_lines)
 
   !! copy allocatable character result into container
-  if (c_associated(lines) .and. allocated(f_lines_local)) then
-    if (allocated(f_lines%data)) deallocate(f_lines%data)
-    allocate(f_lines%data, source=f_lines_local)
+  if (associated(f_lines)) then
+    if (allocated(f_lines_local)) then
+      if (allocated(f_lines%data)) deallocate(f_lines%data)
+      allocate(f_lines%data, source=f_lines_local)
+    endif
   endif
   ! out: f_n_lines 0D_NOT_integer
   call c_f_pointer(n_lines, f_n_lines_ptr)
@@ -40282,6 +40546,7 @@ subroutine fortran_type_taylors (bmad_taylor, max_order, lines, n_lines, file_id
     f_max_order_ptr => null()
   endif
   !! container character array (1D_ALLOC_character)
+  nullify(f_lines)
   if (c_associated(lines))   call c_f_pointer(lines, f_lines)
   ! inout: f_n_lines 0D_NOT_integer
   if (c_associated(n_lines)) then
@@ -40332,9 +40597,11 @@ subroutine fortran_type_taylors (bmad_taylor, max_order, lines, n_lines, file_id
       f_append_native_ptr)
 
   !! copy allocatable character result into container
-  if (c_associated(lines) .and. allocated(f_lines_local)) then
-    if (allocated(f_lines%data)) deallocate(f_lines%data)
-    allocate(f_lines%data, source=f_lines_local)
+  if (associated(f_lines)) then
+    if (allocated(f_lines_local)) then
+      if (allocated(f_lines%data)) deallocate(f_lines%data)
+      allocate(f_lines%data, source=f_lines_local)
+    endif
   endif
   ! inout: f_n_lines 0D_NOT_integer
   ! no output conversion for f_n_lines
@@ -40382,10 +40649,13 @@ subroutine fortran_type_twiss (ele, frequency_units, compact_format, lines, n_li
     f_compact_format_native_ptr => null()
   endif
   !! container character array (1D_NOT_character)
+  nullify(f_lines)
   if (c_associated(lines))   call c_f_pointer(lines, f_lines)
-  if (c_associated(lines) .and. allocated(f_lines%data)) then
-    allocate(f_lines_local, mold=f_lines%data)
-    f_lines_local = ''
+  if (associated(f_lines)) then
+    if (allocated(f_lines%data)) then
+      allocate(f_lines_local, mold=f_lines%data)
+      f_lines_local = f_lines%data
+    endif
   endif
   ! out: f_n_lines 0D_NOT_integer
   if (c_associated(n_lines)) then
@@ -40397,9 +40667,11 @@ subroutine fortran_type_twiss (ele, frequency_units, compact_format, lines, n_li
       f_n_lines)
 
   !! copy allocatable character result into container
-  if (c_associated(lines) .and. allocated(f_lines_local)) then
-    if (allocated(f_lines%data)) deallocate(f_lines%data)
-    allocate(f_lines%data, source=f_lines_local)
+  if (associated(f_lines)) then
+    if (allocated(f_lines_local)) then
+      if (allocated(f_lines%data)) deallocate(f_lines%data)
+      allocate(f_lines%data, source=f_lines_local)
+    endif
   endif
   ! out: f_n_lines 0D_NOT_integer
   call c_f_pointer(n_lines, f_n_lines_ptr)
@@ -40458,6 +40730,7 @@ subroutine fortran_update_floor_angles (floor, floor0) bind(c)
   if (.not. c_associated(floor)) return
   call c_f_pointer(floor, f_floor)
   ! in: f_floor0 0D_NOT_type
+  nullify(f_floor0)
   if (c_associated(floor0))   call c_f_pointer(floor0, f_floor0)
   call update_floor_angles(f_floor, f_floor0)
 
@@ -41322,6 +41595,7 @@ subroutine fortran_word_to_value (word, lat, value, err_flag, ele) bind(c)
   ! in: f_err_flag 0D_NOT_logical
   f_err_flag = err_flag
   ! inout: f_ele 0D_NOT_type
+  nullify(f_ele)
   if (c_associated(ele))   call c_f_pointer(ele, f_ele)
   call word_to_value(f_word, f_lat, f_value, f_err_flag, f_ele)
 
@@ -41465,6 +41739,7 @@ subroutine fortran_write_astra_ele (iu, ele, id, fieldgrid_names, dimensions) bi
   ! in: f_id 0D_NOT_integer
   f_id = id
   ! inout: f_fieldgrid_names 0D_NOT_type
+  nullify(f_fieldgrid_names)
   if (c_associated(fieldgrid_names))   call c_f_pointer(fieldgrid_names, f_fieldgrid_names)
   ! in: f_dimensions 0D_NOT_integer
   if (c_associated(dimensions)) then
@@ -41663,6 +41938,7 @@ subroutine fortran_write_beam_file (file_name, beam, new_file, file_format, lat,
     f_file_format_ptr => null()
   endif
   ! in: f_lat 0D_NOT_type
+  nullify(f_lat)
   if (c_associated(lat))   call c_f_pointer(lat, f_lat)
   ! in: f_alive_only 0D_NOT_logical
   if (c_associated(alive_only)) then
@@ -41959,6 +42235,7 @@ subroutine fortran_write_bmad_lattice_file (bmad_file, lat, err, output_form, or
     f_output_form_ptr => null()
   endif
   ! in: f_orbit0 0D_NOT_type
+  nullify(f_orbit0)
   if (c_associated(orbit0))   call c_f_pointer(orbit0, f_orbit0)
   call write_bmad_lattice_file(f_bmad_file, f_lat, f_err, f_output_form_ptr, f_orbit0)
 
@@ -42013,12 +42290,16 @@ subroutine fortran_write_digested_bmad_file (digested_name, lat, n_files, file_n
     f_n_files_ptr => null()
   endif
   !! container character array (1D_NOT_character)
+  nullify(f_file_names)
   if (c_associated(file_names))   call c_f_pointer(file_names, f_file_names)
-  if (c_associated(file_names) .and. allocated(f_file_names%data)) then
-    allocate(f_file_names_local, mold=f_file_names%data)
-    f_file_names_local = ''
+  if (associated(f_file_names)) then
+    if (allocated(f_file_names%data)) then
+      allocate(f_file_names_local, mold=f_file_names%data)
+      f_file_names_local = f_file_names%data
+    endif
   endif
   ! in: f_extra 0D_NOT_type
+  nullify(f_extra)
   if (c_associated(extra))   call c_f_pointer(extra, f_extra)
   ! out: f_err_flag 0D_NOT_logical
   if (c_associated(err_flag)) then
@@ -42030,9 +42311,11 @@ subroutine fortran_write_digested_bmad_file (digested_name, lat, n_files, file_n
       f_extra, f_err_flag)
 
   !! copy allocatable character result into container
-  if (c_associated(file_names) .and. allocated(f_file_names_local)) then
-    if (allocated(f_file_names%data)) deallocate(f_file_names%data)
-    allocate(f_file_names%data, source=f_file_names_local)
+  if (associated(f_file_names)) then
+    if (allocated(f_file_names_local)) then
+      if (allocated(f_file_names%data)) deallocate(f_file_names%data)
+      allocate(f_file_names%data, source=f_file_names_local)
+    endif
   endif
   ! out: f_err_flag 0D_NOT_logical
   call c_f_pointer(err_flag, f_err_flag_ptr)
@@ -42074,6 +42357,7 @@ subroutine fortran_write_gpt_ele (iu, ele, name, fieldgrid_names, dimensions, on
   call c_f_pointer(name, f_name_ptr, [huge(0)])
   call to_f_str(f_name_ptr, f_name)
   ! inout: f_fieldgrid_names 0D_NOT_type
+  nullify(f_fieldgrid_names)
   if (c_associated(fieldgrid_names))   call c_f_pointer(fieldgrid_names, f_fieldgrid_names)
   ! in: f_dimensions 0D_NOT_integer
   f_dimensions = dimensions
@@ -42401,6 +42685,7 @@ subroutine fortran_write_lattice_elegant_format (out_file_name, lat, ref_orbit, 
   if (.not. c_associated(lat)) return
   call c_f_pointer(lat, f_lat)
   !! container type array (1D_ALLOC_type)
+  nullify(f_ref_orbit)
   if (c_associated(ref_orbit))   call c_f_pointer(ref_orbit, f_ref_orbit)
   ! in: f_use_matrix_model 0D_NOT_logical
   if (c_associated(use_matrix_model)) then
@@ -42494,6 +42779,7 @@ subroutine fortran_write_lattice_foreign_format (out_type, out_file_name, lat, r
   if (.not. c_associated(lat)) return
   call c_f_pointer(lat, f_lat)
   !! container type array (1D_ALLOC_type)
+  nullify(f_ref_orbit)
   if (c_associated(ref_orbit))   call c_f_pointer(ref_orbit, f_ref_orbit)
   ! in: f_use_matrix_model 0D_NOT_logical
   if (c_associated(use_matrix_model)) then
@@ -42587,6 +42873,7 @@ subroutine fortran_write_lattice_mad_format (out_type, out_file_name, lat, ref_o
   if (.not. c_associated(lat)) return
   call c_f_pointer(lat, f_lat)
   !! container type array (1D_ALLOC_type)
+  nullify(f_ref_orbit)
   if (c_associated(ref_orbit))   call c_f_pointer(ref_orbit, f_ref_orbit)
   ! in: f_use_matrix_model 0D_NOT_logical
   if (c_associated(use_matrix_model)) then
@@ -42924,6 +43211,7 @@ subroutine fortran_write_time_particle_distribution (time_file_unit, bunch, ele,
     f_style_call_ptr => null()
   endif
   ! in: f_branch 0D_NOT_type
+  nullify(f_branch)
   if (c_associated(branch))   call c_f_pointer(branch, f_branch)
   ! in: f_format 0D_NOT_character
   if (c_associated(format)) then

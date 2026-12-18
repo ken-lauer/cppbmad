@@ -2138,6 +2138,7 @@ subroutine fortran_find_location_logic (arr, value, ix_match) bind(c)
   type(logical_container_alloc), pointer :: f_arr
   ! ** End of parameters **
   !! container general array (1D_ALLOC_logical)
+  nullify(f_arr)
   if (c_associated(arr))   call c_f_pointer(arr, f_arr)
   ! in: f_value 0D_NOT_logical
   f_value = value
@@ -2195,10 +2196,13 @@ subroutine fortran_find_location_str (arr, value, ix_match) bind(c)
   character(200), allocatable :: f_arr_local(:)
   ! ** End of parameters **
   !! container character array (1D_NOT_character)
+  nullify(f_arr)
   if (c_associated(arr))   call c_f_pointer(arr, f_arr)
-  if (c_associated(arr) .and. allocated(f_arr%data)) then
-    allocate(f_arr_local, mold=f_arr%data)
-    f_arr_local = ''
+  if (associated(f_arr)) then
+    if (allocated(f_arr%data)) then
+      allocate(f_arr_local, mold=f_arr%data)
+      f_arr_local = f_arr%data
+    endif
   endif
   ! in: f_value 0D_NOT_character
   if (.not. c_associated(value)) return
@@ -2207,9 +2211,11 @@ subroutine fortran_find_location_str (arr, value, ix_match) bind(c)
   f_ix_match = find_location(f_arr_local, f_value)
 
   !! copy allocatable character result into container
-  if (c_associated(arr) .and. allocated(f_arr_local)) then
-    if (allocated(f_arr%data)) deallocate(f_arr%data)
-    allocate(f_arr%data, source=f_arr_local)
+  if (associated(f_arr)) then
+    if (allocated(f_arr_local)) then
+      if (allocated(f_arr%data)) deallocate(f_arr%data)
+      allocate(f_arr%data, source=f_arr_local)
+    endif
   endif
   ! out: f_ix_match 0D_NOT_integer
   call c_f_pointer(ix_match, f_ix_match_ptr)
@@ -2550,10 +2556,13 @@ subroutine fortran_get_a_char (this_char, wait, ignore_this) bind(c)
   ! in: f_wait 0D_NOT_logical
   f_wait = wait
   !! container character array (1D_NOT_character)
+  nullify(f_ignore_this)
   if (c_associated(ignore_this))   call c_f_pointer(ignore_this, f_ignore_this)
-  if (c_associated(ignore_this) .and. allocated(f_ignore_this%data)) then
-    allocate(f_ignore_this_local, mold=f_ignore_this%data)
-    f_ignore_this_local = ''
+  if (associated(f_ignore_this)) then
+    if (allocated(f_ignore_this%data)) then
+      allocate(f_ignore_this_local, mold=f_ignore_this%data)
+      f_ignore_this_local = f_ignore_this%data
+    endif
   endif
   call get_a_char(f_this_char, f_wait, f_ignore_this_local)
 
@@ -2561,9 +2570,11 @@ subroutine fortran_get_a_char (this_char, wait, ignore_this) bind(c)
   call c_f_pointer(this_char, f_this_char_ptr, [len_trim(f_this_char) + 1])
   call to_c_str(f_this_char, f_this_char_ptr)
   !! copy allocatable character result into container
-  if (c_associated(ignore_this) .and. allocated(f_ignore_this_local)) then
-    if (allocated(f_ignore_this%data)) deallocate(f_ignore_this%data)
-    allocate(f_ignore_this%data, source=f_ignore_this_local)
+  if (associated(f_ignore_this)) then
+    if (allocated(f_ignore_this_local)) then
+      if (allocated(f_ignore_this%data)) deallocate(f_ignore_this%data)
+      allocate(f_ignore_this%data, source=f_ignore_this_local)
+    endif
   endif
 end subroutine
 subroutine fortran_get_file_number (file_name, cnum_in, num_out, err_flag) bind(c)
@@ -3557,10 +3568,13 @@ subroutine fortran_match_word (string, names, ix, exact_case, can_abbreviate, ma
   call c_f_pointer(string, f_string_ptr, [huge(0)])
   call to_f_str(f_string_ptr, f_string)
   !! container character array (1D_NOT_character)
+  nullify(f_names)
   if (c_associated(names))   call c_f_pointer(names, f_names)
-  if (c_associated(names) .and. allocated(f_names%data)) then
-    allocate(f_names_local, mold=f_names%data)
-    f_names_local = ''
+  if (associated(f_names)) then
+    if (allocated(f_names%data)) then
+      allocate(f_names_local, mold=f_names%data)
+      f_names_local = f_names%data
+    endif
   endif
   ! in: f_ix 0D_NOT_integer
   f_ix = ix
@@ -3592,9 +3606,11 @@ subroutine fortran_match_word (string, names, ix, exact_case, can_abbreviate, ma
       f_can_abbreviate_native_ptr, f_matched_name_call_ptr)
 
   !! copy allocatable character result into container
-  if (c_associated(names) .and. allocated(f_names_local)) then
-    if (allocated(f_names%data)) deallocate(f_names%data)
-    allocate(f_names%data, source=f_names_local)
+  if (associated(f_names)) then
+    if (allocated(f_names_local)) then
+      if (allocated(f_names%data)) deallocate(f_names%data)
+      allocate(f_names%data, source=f_names_local)
+    endif
   endif
 end subroutine
 subroutine fortran_maximize_projection (seed, cdata, func_retval__) bind(c)
@@ -3755,6 +3771,7 @@ subroutine fortran_molecular_components (molecule, component) bind(c)
   call c_f_pointer(molecule, f_molecule_ptr, [huge(0)])
   call to_f_str(f_molecule_ptr, f_molecule)
   !! container type array (1D_ALLOC_type)
+  nullify(f_component)
   if (c_associated(component))   call c_f_pointer(component, f_component)
   call molecular_components(f_molecule, f_component%data)
 
@@ -4463,6 +4480,7 @@ subroutine fortran_out_io_line12 (level, routine_name, line1, line2, line3, line
     f_i_array => null()
   endif
   !! container general array (1D_ALLOC_logical)
+  nullify(f_l_array)
   if (c_associated(l_array))   call c_f_pointer(l_array, f_l_array)
   ! in: f_insert_tag_line 0D_NOT_logical
   if (c_associated(insert_tag_line)) then
@@ -4514,10 +4532,13 @@ subroutine fortran_out_io_lines (level, routine_name, lines, r_array, i_array, l
   call c_f_pointer(routine_name, f_routine_name_ptr, [huge(0)])
   call to_f_str(f_routine_name_ptr, f_routine_name)
   !! container character array (1D_NOT_character)
+  nullify(f_lines)
   if (c_associated(lines))   call c_f_pointer(lines, f_lines)
-  if (c_associated(lines) .and. allocated(f_lines%data)) then
-    allocate(f_lines_local, mold=f_lines%data)
-    f_lines_local = ''
+  if (associated(f_lines)) then
+    if (allocated(f_lines%data)) then
+      allocate(f_lines_local, mold=f_lines%data)
+      f_lines_local = f_lines%data
+    endif
   endif
   !! general array (1D_NOT_real) inout
   if (c_associated(r_array%data_ptr)) then
@@ -4534,6 +4555,7 @@ subroutine fortran_out_io_lines (level, routine_name, lines, r_array, i_array, l
     f_i_array => null()
   endif
   !! container general array (1D_ALLOC_logical)
+  nullify(f_l_array)
   if (c_associated(l_array))   call c_f_pointer(l_array, f_l_array)
   ! in: f_insert_tag_line 0D_NOT_logical
   if (c_associated(insert_tag_line)) then
@@ -4547,9 +4569,11 @@ subroutine fortran_out_io_lines (level, routine_name, lines, r_array, i_array, l
       f_insert_tag_line_native_ptr)
 
   !! copy allocatable character result into container
-  if (c_associated(lines) .and. allocated(f_lines_local)) then
-    if (allocated(f_lines%data)) deallocate(f_lines%data)
-    allocate(f_lines%data, source=f_lines_local)
+  if (associated(f_lines)) then
+    if (allocated(f_lines_local)) then
+      if (allocated(f_lines%data)) deallocate(f_lines%data)
+      allocate(f_lines%data, source=f_lines_local)
+    endif
   endif
 end subroutine
 subroutine fortran_out_io_logical (level, routine_name, line, l_num, insert_tag_line) bind(c)
@@ -4743,8 +4767,10 @@ subroutine fortran_output_direct (file_unit, print_and_capture, min_level, max_l
     f_max_level_ptr => null()
   endif
   ! in: f_set 0D_NOT_type
+  nullify(f_set)
   if (c_associated(set))   call c_f_pointer(set, f_set)
   ! out: f_get 0D_NOT_type
+  nullify(f_get)
   if (c_associated(get))   call c_f_pointer(get, f_get)
   call output_direct(f_file_unit_ptr, f_print_and_capture_native_ptr, f_min_level_ptr, &
       f_max_level_ptr, f_set, f_get)
@@ -4829,6 +4855,7 @@ subroutine fortran_pointer_to_locations (string, array, num, ix_min, ix_max, nam
   call c_f_pointer(string, f_string_ptr, [huge(0)])
   call to_f_str(f_string_ptr, f_string)
   !! container general array (1D_ALLOC_integer)
+  nullify(f_array)
   if (c_associated(array))   call c_f_pointer(array, f_array)
   ! in: f_num 0D_NOT_integer
   f_num = num
@@ -4837,10 +4864,13 @@ subroutine fortran_pointer_to_locations (string, array, num, ix_min, ix_max, nam
   ! in: f_ix_max 0D_NOT_integer
   f_ix_max = ix_max
   !! container character array (1D_NOT_character)
+  nullify(f_names)
   if (c_associated(names))   call c_f_pointer(names, f_names)
-  if (c_associated(names) .and. allocated(f_names%data)) then
-    allocate(f_names_local, mold=f_names%data)
-    f_names_local = ''
+  if (associated(f_names)) then
+    if (allocated(f_names%data)) then
+      allocate(f_names_local, mold=f_names%data)
+      f_names_local = f_names%data
+    endif
   endif
   ! in: f_exact_case 0D_NOT_logical
   if (c_associated(exact_case)) then
@@ -4862,9 +4892,11 @@ subroutine fortran_pointer_to_locations (string, array, num, ix_min, ix_max, nam
       f_exact_case_native_ptr, f_print_err_native_ptr)
 
   !! copy allocatable character result into container
-  if (c_associated(names) .and. allocated(f_names_local)) then
-    if (allocated(f_names%data)) deallocate(f_names%data)
-    allocate(f_names%data, source=f_names_local)
+  if (associated(f_names)) then
+    if (allocated(f_names_local)) then
+      if (allocated(f_names%data)) deallocate(f_names%data)
+      allocate(f_names%data, source=f_names_local)
+    endif
   endif
 end subroutine
 subroutine fortran_pointer_to_ran_state (ran_state, ix_thread, ran_state_ptr) bind(c)
@@ -4883,6 +4915,7 @@ subroutine fortran_pointer_to_ran_state (ran_state, ix_thread, ran_state_ptr) bi
   type(random_state_struct), pointer :: f_ran_state_ptr
   ! ** End of parameters **
   ! in: f_ran_state 0D_NOT_type
+  nullify(f_ran_state)
   if (c_associated(ran_state))   call c_f_pointer(ran_state, f_ran_state)
   ! in: f_ix_thread 0D_NOT_integer
   if (c_associated(ix_thread)) then
@@ -4891,6 +4924,7 @@ subroutine fortran_pointer_to_ran_state (ran_state, ix_thread, ran_state_ptr) bi
     f_ix_thread_ptr => null()
   endif
   ! out: f_ran_state_ptr 0D_PTR_type
+  nullify(f_ran_state_ptr)
   if (c_associated(ran_state_ptr))   call c_f_pointer(ran_state_ptr, f_ran_state_ptr)
   f_ran_state_ptr => pointer_to_ran_state(f_ran_state, f_ix_thread_ptr)
 
@@ -5643,10 +5677,13 @@ subroutine fortran_quoten (str, delim, q_str) bind(c)
   character(200), allocatable :: f_str_local(:)
   ! ** End of parameters **
   !! container character array (1D_NOT_character)
+  nullify(f_str)
   if (c_associated(str))   call c_f_pointer(str, f_str)
-  if (c_associated(str) .and. allocated(f_str%data)) then
-    allocate(f_str_local, mold=f_str%data)
-    f_str_local = ''
+  if (associated(f_str)) then
+    if (allocated(f_str%data)) then
+      allocate(f_str_local, mold=f_str%data)
+      f_str_local = f_str%data
+    endif
   endif
   ! in: f_delim 0D_NOT_character
   if (c_associated(delim)) then
@@ -5659,9 +5696,11 @@ subroutine fortran_quoten (str, delim, q_str) bind(c)
   f_q_str = quoten(f_str_local, f_delim_call_ptr)
 
   !! copy allocatable character result into container
-  if (c_associated(str) .and. allocated(f_str_local)) then
-    if (allocated(f_str%data)) deallocate(f_str%data)
-    allocate(f_str%data, source=f_str_local)
+  if (associated(f_str)) then
+    if (allocated(f_str_local)) then
+      if (allocated(f_str%data)) deallocate(f_str%data)
+      allocate(f_str%data, source=f_str_local)
+    endif
   endif
   ! out: f_q_str 0D_ALLOC_character
   call c_f_pointer(q_str, f_q_str_ptr, [len_trim(f_q_str) + 1])
@@ -5680,8 +5719,10 @@ subroutine fortran_ran_default_state (set_state, get_state) bind(c)
   type(random_state_struct), pointer :: f_get_state
   ! ** End of parameters **
   ! in: f_set_state 0D_NOT_type
+  nullify(f_set_state)
   if (c_associated(set_state))   call c_f_pointer(set_state, f_set_state)
   ! out: f_get_state 0D_NOT_type
+  nullify(f_get_state)
   if (c_associated(get_state))   call c_f_pointer(get_state, f_get_state)
   call ran_default_state(f_set_state, f_get_state)
 
@@ -5722,6 +5763,7 @@ subroutine fortran_ran_engine (set, get, ran_state) bind(c)
     f_get_call_ptr => null()
   endif
   ! in: f_ran_state 0D_NOT_type
+  nullify(f_ran_state)
   if (c_associated(ran_state))   call c_f_pointer(ran_state, f_ran_state)
   call ran_engine(f_set_call_ptr, f_get_call_ptr, f_ran_state)
 
@@ -5779,6 +5821,7 @@ subroutine fortran_ran_gauss_converter (set, set_sigma_cut, get, get_sigma_cut, 
     f_get_sigma_cut_ptr => null()
   endif
   ! in: f_ran_state 0D_NOT_type
+  nullify(f_ran_state)
   if (c_associated(ran_state))   call c_f_pointer(ran_state, f_ran_state)
   call ran_gauss_converter(f_set_call_ptr, f_set_sigma_cut_ptr, f_get_call_ptr, &
       f_get_sigma_cut, f_ran_state)
@@ -5812,6 +5855,7 @@ subroutine fortran_ran_gauss_scalar (harvest, ran_state, sigma_cut, index_quasi)
   real(c_double), pointer :: f_harvest_ptr
   ! ** End of parameters **
   ! in: f_ran_state 0D_NOT_type
+  nullify(f_ran_state)
   if (c_associated(ran_state))   call c_f_pointer(ran_state, f_ran_state)
   ! in: f_sigma_cut 0D_NOT_real
   if (c_associated(sigma_cut)) then
@@ -5855,6 +5899,7 @@ subroutine fortran_ran_gauss_vector (harvest, ran_state, sigma_cut) bind(c)
     f_harvest => null()
   endif
   ! in: f_ran_state 0D_NOT_type
+  nullify(f_ran_state)
   if (c_associated(ran_state))   call c_f_pointer(ran_state, f_ran_state)
   ! in: f_sigma_cut 0D_NOT_real
   if (c_associated(sigma_cut)) then
@@ -5919,6 +5964,7 @@ subroutine fortran_ran_uniform_scalar (harvest, ran_state, index_quasi) bind(c)
   real(c_double), pointer :: f_harvest_ptr
   ! ** End of parameters **
   ! in: f_ran_state 0D_NOT_type
+  nullify(f_ran_state)
   if (c_associated(ran_state))   call c_f_pointer(ran_state, f_ran_state)
   ! in: f_index_quasi 0D_NOT_integer
   if (c_associated(index_quasi)) then
@@ -5953,6 +5999,7 @@ subroutine fortran_ran_uniform_vector (harvest, ran_state) bind(c)
     f_harvest => null()
   endif
   ! in: f_ran_state 0D_NOT_type
+  nullify(f_ran_state)
   if (c_associated(ran_state))   call c_f_pointer(ran_state, f_ran_state)
   call ran_uniform(f_harvest, f_ran_state)
 
@@ -6263,6 +6310,7 @@ subroutine fortran_reallocate_spline (spline, n, n_min, exact) bind(c)
   type(spline_struct_container_alloc), pointer :: f_spline
   ! ** End of parameters **
   !! container type array (1D_ALLOC_type)
+  nullify(f_spline)
   if (c_associated(spline))   call c_f_pointer(spline, f_spline)
   ! in: f_n 0D_NOT_integer
   f_n = n
@@ -6413,6 +6461,7 @@ subroutine fortran_rms_value (val_arr, good_val, ave_val, rms_val) bind(c)
     f_val_arr => null()
   endif
   !! container general array (1D_ALLOC_logical)
+  nullify(f_good_val)
   if (c_associated(good_val))   call c_f_pointer(good_val, f_good_val)
   ! out: f_ave_val 0D_NOT_real
   if (c_associated(ave_val)) then
@@ -8182,6 +8231,7 @@ subroutine fortran_super_sobseq (x, ran_state) bind(c)
     f_x => null()
   endif
   ! inout: f_ran_state 0D_NOT_type
+  nullify(f_ran_state)
   if (c_associated(ran_state))   call c_f_pointer(ran_state, f_ran_state)
   call super_sobseq(f_x, f_ran_state)
 

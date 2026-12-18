@@ -9,7 +9,7 @@
 
 extern "C" {
 void bmad_hook_register_time_runge_kutta_periodic_kick(
-    void (*)(void *, void *, void *, double *, int *)
+    void (*)(void *, void *, void *, double *, int)
 );
 void bmad_hook_register_track1_bunch(
     void (*)(void *, void *, int *, void *, int, int, std::size_t, void *, int *, void *)
@@ -34,7 +34,7 @@ void tao_hook_register_merit_data(void (*)(int, int, void *, int *));
 namespace Bmad {
 
 using TimeRungeKuttaHook =
-    std::function<void(CoordStruct &, EleStruct &, LatParamStruct &, double &, int &)>;
+    std::function<void(CoordStruct &, EleStruct &, LatParamStruct &, double &, int)>;
 void set_time_runge_kutta_periodic_kick_hook(TimeRungeKuttaHook fn);
 void clear_time_runge_kutta_periodic_kick_hook();
 

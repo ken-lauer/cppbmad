@@ -294,6 +294,7 @@ subroutine fortran_tao_add_to_normal_mode_h_array (h_str, h_array) bind(c)
   call c_f_pointer(h_str, f_h_str_ptr, [huge(0)])
   call to_f_str(f_h_str_ptr, f_h_str)
   !! container type array (1D_ALLOC_type)
+  nullify(f_h_array)
   if (c_associated(h_array))   call c_f_pointer(h_array, f_h_array)
   call tao_add_to_normal_mode_h_array(f_h_str, f_h_array%data)
 
@@ -504,6 +505,7 @@ subroutine fortran_tao_beam_track_endpoint (ele_id, lat, branch_str, where, u, e
   if (.not. c_associated(u)) return
   call c_f_pointer(u, f_u)
   ! out: f_ele 0D_PTR_type
+  nullify(f_ele)
   if (c_associated(ele))   call c_f_pointer(ele, f_ele)
   f_ele => tao_beam_track_endpoint(f_ele_id, f_lat, f_branch_str, f_where, f_u)
 
@@ -555,6 +557,7 @@ subroutine fortran_tao_calc_data_at_s_pts (tao_lat, curve, comp_sign, good) bind
   ! in: f_comp_sign 0D_NOT_real
   f_comp_sign = comp_sign
   !! container general array (1D_ALLOC_logical)
+  nullify(f_good)
   if (c_associated(good))   call c_f_pointer(good, f_good)
   call tao_calc_data_at_s_pts(f_tao_lat, f_curve, f_comp_sign, f_good%data)
 
@@ -576,17 +579,22 @@ subroutine fortran_tao_call_cmd (file_name, cmd_arg) bind(c)
   call c_f_pointer(file_name, f_file_name_ptr, [huge(0)])
   call to_f_str(f_file_name_ptr, f_file_name)
   !! container character array (1D_NOT_character)
+  nullify(f_cmd_arg)
   if (c_associated(cmd_arg))   call c_f_pointer(cmd_arg, f_cmd_arg)
-  if (c_associated(cmd_arg) .and. allocated(f_cmd_arg%data)) then
-    allocate(f_cmd_arg_local, mold=f_cmd_arg%data)
-    f_cmd_arg_local = ''
+  if (associated(f_cmd_arg)) then
+    if (allocated(f_cmd_arg%data)) then
+      allocate(f_cmd_arg_local, mold=f_cmd_arg%data)
+      f_cmd_arg_local = f_cmd_arg%data
+    endif
   endif
   call tao_call_cmd(f_file_name, f_cmd_arg_local)
 
   !! copy allocatable character result into container
-  if (c_associated(cmd_arg) .and. allocated(f_cmd_arg_local)) then
-    if (allocated(f_cmd_arg%data)) deallocate(f_cmd_arg%data)
-    allocate(f_cmd_arg%data, source=f_cmd_arg_local)
+  if (associated(f_cmd_arg)) then
+    if (allocated(f_cmd_arg_local)) then
+      if (allocated(f_cmd_arg%data)) deallocate(f_cmd_arg%data)
+      allocate(f_cmd_arg%data, source=f_cmd_arg_local)
+    endif
   endif
 end subroutine
 subroutine fortran_tao_cbar_wave_anal (plot) bind(c)
@@ -934,10 +942,13 @@ subroutine fortran_tao_cmd_split (cmd_line, n_word, cmd_word, extra_words_is_err
   ! in: f_n_word 0D_NOT_integer
   f_n_word = n_word
   !! container character array (1D_NOT_character)
+  nullify(f_cmd_word)
   if (c_associated(cmd_word))   call c_f_pointer(cmd_word, f_cmd_word)
-  if (c_associated(cmd_word) .and. allocated(f_cmd_word%data)) then
-    allocate(f_cmd_word_local, mold=f_cmd_word%data)
-    f_cmd_word_local = ''
+  if (associated(f_cmd_word)) then
+    if (allocated(f_cmd_word%data)) then
+      allocate(f_cmd_word_local, mold=f_cmd_word%data)
+      f_cmd_word_local = f_cmd_word%data
+    endif
   endif
   ! in: f_extra_words_is_error 0D_NOT_logical
   f_extra_words_is_error = extra_words_is_error
@@ -953,9 +964,11 @@ subroutine fortran_tao_cmd_split (cmd_line, n_word, cmd_word, extra_words_is_err
       f_separator_call_ptr)
 
   !! copy allocatable character result into container
-  if (c_associated(cmd_word) .and. allocated(f_cmd_word_local)) then
-    if (allocated(f_cmd_word%data)) deallocate(f_cmd_word%data)
-    allocate(f_cmd_word%data, source=f_cmd_word_local)
+  if (associated(f_cmd_word)) then
+    if (allocated(f_cmd_word_local)) then
+      if (allocated(f_cmd_word%data)) deallocate(f_cmd_word%data)
+      allocate(f_cmd_word%data, source=f_cmd_word_local)
+    endif
   endif
   ! out: f_err 0D_NOT_logical
   call c_f_pointer(err, f_err_ptr)
@@ -1024,6 +1037,7 @@ subroutine fortran_tao_complete (line, cursor, word_start, context, matches, com
   ! in: f_cursor 0D_NOT_integer
   f_cursor = cursor
   !! container character array (1D_ALLOC_character)
+  nullify(f_matches)
   if (c_associated(matches))   call c_f_pointer(matches, f_matches)
   ! out: f_common_prefix 0D_NOT_character
   if (c_associated(common_prefix)) then
@@ -1048,9 +1062,11 @@ subroutine fortran_tao_complete (line, cursor, word_start, context, matches, com
   call c_f_pointer(context, f_context_ptr, [len_trim(f_context) + 1])
   call to_c_str(f_context, f_context_ptr)
   !! copy allocatable character result into container
-  if (c_associated(matches) .and. allocated(f_matches_local)) then
-    if (allocated(f_matches%data)) deallocate(f_matches%data)
-    allocate(f_matches%data, source=f_matches_local)
+  if (associated(f_matches)) then
+    if (allocated(f_matches_local)) then
+      if (allocated(f_matches%data)) deallocate(f_matches%data)
+      allocate(f_matches%data, source=f_matches_local)
+    endif
   endif
   ! out: f_common_prefix 0D_NOT_character
   if (c_associated(common_prefix)) then
@@ -1099,6 +1115,7 @@ subroutine fortran_tao_control_tree_list (ele, tree) bind(c)
   if (.not. c_associated(ele)) return
   call c_f_pointer(ele, f_ele)
   !! container type array (1D_ALLOC_type)
+  nullify(f_tree)
   if (c_associated(tree))   call c_f_pointer(tree, f_tree)
   call tao_control_tree_list(f_ele, f_tree%data)
 
@@ -1228,6 +1245,7 @@ subroutine fortran_tao_curve_datum_calc (eles, plot, curve, who) bind(c)
   type(tao_curve_struct), pointer :: f_curve
   ! ** End of parameters **
   !! container type array (1D_ALLOC_type)
+  nullify(f_eles)
   if (c_associated(eles))   call c_f_pointer(eles, f_eles)
   ! in: f_plot 0D_NOT_type
   if (.not. c_associated(plot)) return
@@ -1483,6 +1501,7 @@ subroutine fortran_tao_data_sanity_check (datum, print_err, default_data_type, u
   call c_f_pointer(default_data_type, f_default_data_type_ptr, [huge(0)])
   call to_f_str(f_default_data_type_ptr, f_default_data_type)
   ! in: f_uni 0D_NOT_type
+  nullify(f_uni)
   if (c_associated(uni))   call c_f_pointer(uni, f_uni)
   f_is_valid = tao_data_sanity_check(f_datum, f_print_err, f_default_data_type, f_uni)
 
@@ -1510,6 +1529,7 @@ subroutine fortran_tao_data_show_use (d2_data, lines, nl) bind(c)
   if (.not. c_associated(d2_data)) return
   call c_f_pointer(d2_data, f_d2_data)
   !! container character array (1D_ALLOC_character)
+  nullify(f_lines)
   if (c_associated(lines))   call c_f_pointer(lines, f_lines)
   ! in: f_nl 0D_NOT_integer
   if (c_associated(nl)) then
@@ -1520,9 +1540,11 @@ subroutine fortran_tao_data_show_use (d2_data, lines, nl) bind(c)
   call tao_data_show_use(f_d2_data, f_lines_local, f_nl_ptr)
 
   !! copy allocatable character result into container
-  if (c_associated(lines) .and. allocated(f_lines_local)) then
-    if (allocated(f_lines%data)) deallocate(f_lines%data)
-    allocate(f_lines%data, source=f_lines_local)
+  if (associated(f_lines)) then
+    if (allocated(f_lines_local)) then
+      if (allocated(f_lines%data)) deallocate(f_lines%data)
+      allocate(f_lines%data, source=f_lines_local)
+    endif
   endif
 end subroutine
 subroutine fortran_tao_data_type_substitute (template_, str_out, curve, graph) bind(c)
@@ -1785,6 +1807,7 @@ subroutine fortran_tao_deallocate_plot_cache (plot_cache) bind(c)
   type(tao_plot_cache_struct_container_alloc), pointer :: f_plot_cache
   ! ** End of parameters **
   !! container type array (1D_ALLOC_type)
+  nullify(f_plot_cache)
   if (c_associated(plot_cache))   call c_f_pointer(plot_cache, f_plot_cache)
   call tao_deallocate_plot_cache(f_plot_cache%data)
 
@@ -2209,6 +2232,7 @@ subroutine fortran_tao_ele_shape_info (ix_uni, ele, ele_shapes, e_shape, label_n
     f_ele_shapes => null()
   endif
   ! out: f_e_shape 0D_PTR_type
+  nullify(f_e_shape)
   if (c_associated(e_shape))   call c_f_pointer(e_shape, f_e_shape)
   ! inout: f_ix_shape_min 0D_NOT_integer
   if (c_associated(ix_shape_min)) then
@@ -2331,10 +2355,13 @@ subroutine fortran_tao_enum_value_names (who, names, ix_names, ele, switch_attri
   call c_f_pointer(who, f_who_ptr, [huge(0)])
   call to_f_str(f_who_ptr, f_who)
   !! container character array (1D_ALLOC_character)
+  nullify(f_names)
   if (c_associated(names))   call c_f_pointer(names, f_names)
   !! container general array (1D_ALLOC_integer)
+  nullify(f_ix_names)
   if (c_associated(ix_names))   call c_f_pointer(ix_names, f_ix_names)
   ! in: f_ele 0D_NOT_type
+  nullify(f_ele)
   if (c_associated(ele))   call c_f_pointer(ele, f_ele)
   ! in: f_switch_attribs 0D_NOT_logical
   if (c_associated(switch_attribs)) then
@@ -2348,9 +2375,11 @@ subroutine fortran_tao_enum_value_names (who, names, ix_names, ele, switch_attri
       f_switch_attribs_native_ptr)
 
   !! copy allocatable character result into container
-  if (c_associated(names) .and. allocated(f_names_local)) then
-    if (allocated(f_names%data)) deallocate(f_names%data)
-    allocate(f_names%data, source=f_names_local)
+  if (associated(f_names)) then
+    if (allocated(f_names_local)) then
+      if (allocated(f_names%data)) deallocate(f_names%data)
+      allocate(f_names%data, source=f_names_local)
+    endif
   endif
 end subroutine
 subroutine fortran_tao_eval_floor_orbit (datum, ele, orbit, bunch_params, valid_value, &
@@ -2586,10 +2615,12 @@ subroutine fortran_tao_evaluate_element_parameters (err, param_name, values, pri
   call c_f_pointer(param_name, f_param_name_ptr, [huge(0)])
   call to_f_str(f_param_name_ptr, f_param_name)
   !! container general array (1D_ALLOC_real)
+  nullify(f_values)
   if (c_associated(values))   call c_f_pointer(values, f_values)
   ! in: f_print_err 0D_NOT_logical
   f_print_err = print_err
   ! in: f_dflt_ele 0D_PTR_type
+  nullify(f_dflt_ele)
   if (c_associated(dflt_ele))   call c_f_pointer(dflt_ele, f_dflt_ele)
   ! in: f_dflt_source 0D_NOT_character
   if (.not. c_associated(dflt_source)) return
@@ -2616,6 +2647,7 @@ subroutine fortran_tao_evaluate_element_parameters (err, param_name, values, pri
     f_eval_point_ptr => null()
   endif
   !! container type array (1D_ALLOC_type)
+  nullify(f_info)
   if (c_associated(info))   call c_f_pointer(info, f_info)
   call tao_evaluate_element_parameters(f_err, f_param_name, f_values%data, f_print_err, &
       f_dflt_ele, f_dflt_source, f_dflt_component_call_ptr, f_dflt_uni_ptr, f_eval_point_ptr, &
@@ -2702,6 +2734,7 @@ subroutine fortran_tao_evaluate_expression (expression, n_size, use_good_user, v
   ! in: f_use_good_user 0D_NOT_logical
   f_use_good_user = use_good_user
   !! container general array (1D_ALLOC_real)
+  nullify(f_value)
   if (c_associated(value))   call c_f_pointer(value, f_value)
   ! in: f_print_err 0D_NOT_logical
   if (c_associated(print_err)) then
@@ -2712,8 +2745,10 @@ subroutine fortran_tao_evaluate_expression (expression, n_size, use_good_user, v
     f_print_err_native_ptr => null()
   endif
   !! container type array (1D_ALLOC_type)
+  nullify(f_info)
   if (c_associated(info))   call c_f_pointer(info, f_info)
   !! container type array (1D_ALLOC_type)
+  nullify(f_stack)
   if (c_associated(stack))   call c_f_pointer(stack, f_stack)
   ! in: f_dflt_component 0D_NOT_character
   if (c_associated(dflt_component)) then
@@ -2732,10 +2767,13 @@ subroutine fortran_tao_evaluate_expression (expression, n_size, use_good_user, v
     f_dflt_source_call_ptr => null()
   endif
   ! in: f_dflt_ele_ref 0D_PTR_type
+  nullify(f_dflt_ele_ref)
   if (c_associated(dflt_ele_ref))   call c_f_pointer(dflt_ele_ref, f_dflt_ele_ref)
   ! in: f_dflt_ele_start 0D_PTR_type
+  nullify(f_dflt_ele_start)
   if (c_associated(dflt_ele_start))   call c_f_pointer(dflt_ele_start, f_dflt_ele_start)
   ! in: f_dflt_ele 0D_PTR_type
+  nullify(f_dflt_ele)
   if (c_associated(dflt_ele))   call c_f_pointer(dflt_ele, f_dflt_ele)
   ! in: f_dflt_dat_or_var_index 0D_NOT_character
   if (c_associated(dflt_dat_or_var_index)) then
@@ -2764,8 +2802,10 @@ subroutine fortran_tao_evaluate_expression (expression, n_size, use_good_user, v
     f_dflt_s_offset_ptr => null()
   endif
   ! in: f_dflt_orbit 0D_NOT_type
+  nullify(f_dflt_orbit)
   if (c_associated(dflt_orbit))   call c_f_pointer(dflt_orbit, f_dflt_orbit)
   ! in: f_datum 0D_NOT_type
+  nullify(f_datum)
   if (c_associated(datum))   call c_f_pointer(datum, f_datum)
   call tao_evaluate_expression(f_expression, f_n_size, f_use_good_user, f_value%data, &
       f_err_flag, f_print_err_native_ptr, f_info%data, f_stack%data, f_dflt_component_call_ptr, &
@@ -2854,6 +2894,7 @@ subroutine fortran_tao_evaluate_expression_new (expression, n_size, use_good_use
   ! in: f_use_good_user 0D_NOT_logical
   f_use_good_user = use_good_user
   !! container general array (1D_ALLOC_real)
+  nullify(f_value)
   if (c_associated(value))   call c_f_pointer(value, f_value)
   ! in: f_print_err 0D_NOT_logical
   if (c_associated(print_err)) then
@@ -2864,8 +2905,10 @@ subroutine fortran_tao_evaluate_expression_new (expression, n_size, use_good_use
     f_print_err_native_ptr => null()
   endif
   !! container type array (1D_ALLOC_type)
+  nullify(f_info)
   if (c_associated(info))   call c_f_pointer(info, f_info)
   !! container type array (1D_ALLOC_type)
+  nullify(f_stack)
   if (c_associated(stack))   call c_f_pointer(stack, f_stack)
   ! in: f_dflt_component 0D_NOT_character
   if (c_associated(dflt_component)) then
@@ -2884,10 +2927,13 @@ subroutine fortran_tao_evaluate_expression_new (expression, n_size, use_good_use
     f_dflt_source_call_ptr => null()
   endif
   ! in: f_dflt_ele_ref 0D_PTR_type
+  nullify(f_dflt_ele_ref)
   if (c_associated(dflt_ele_ref))   call c_f_pointer(dflt_ele_ref, f_dflt_ele_ref)
   ! in: f_dflt_ele_start 0D_PTR_type
+  nullify(f_dflt_ele_start)
   if (c_associated(dflt_ele_start))   call c_f_pointer(dflt_ele_start, f_dflt_ele_start)
   ! in: f_dflt_ele 0D_PTR_type
+  nullify(f_dflt_ele)
   if (c_associated(dflt_ele))   call c_f_pointer(dflt_ele, f_dflt_ele)
   ! in: f_dflt_dat_or_var_index 0D_NOT_character
   if (c_associated(dflt_dat_or_var_index)) then
@@ -2916,8 +2962,10 @@ subroutine fortran_tao_evaluate_expression_new (expression, n_size, use_good_use
     f_dflt_s_offset_ptr => null()
   endif
   ! in: f_dflt_orbit 0D_NOT_type
+  nullify(f_dflt_orbit)
   if (c_associated(dflt_orbit))   call c_f_pointer(dflt_orbit, f_dflt_orbit)
   ! in: f_datum 0D_NOT_type
+  nullify(f_datum)
   if (c_associated(datum))   call c_f_pointer(datum, f_datum)
   call tao_evaluate_expression_new(f_expression, f_n_size, f_use_good_user, f_value%data, &
       f_err_flag, f_print_err_native_ptr, f_info%data, f_stack%data, f_dflt_component_call_ptr, &
@@ -3006,6 +3054,7 @@ subroutine fortran_tao_evaluate_expression_old (expression, n_size, use_good_use
   ! in: f_use_good_user 0D_NOT_logical
   f_use_good_user = use_good_user
   !! container general array (1D_ALLOC_real)
+  nullify(f_value)
   if (c_associated(value))   call c_f_pointer(value, f_value)
   ! in: f_print_err 0D_NOT_logical
   if (c_associated(print_err)) then
@@ -3016,8 +3065,10 @@ subroutine fortran_tao_evaluate_expression_old (expression, n_size, use_good_use
     f_print_err_native_ptr => null()
   endif
   !! container type array (1D_ALLOC_type)
+  nullify(f_info)
   if (c_associated(info))   call c_f_pointer(info, f_info)
   !! container type array (1D_ALLOC_type)
+  nullify(f_stack)
   if (c_associated(stack))   call c_f_pointer(stack, f_stack)
   ! in: f_dflt_component 0D_NOT_character
   if (c_associated(dflt_component)) then
@@ -3036,10 +3087,13 @@ subroutine fortran_tao_evaluate_expression_old (expression, n_size, use_good_use
     f_dflt_source_call_ptr => null()
   endif
   ! in: f_dflt_ele_ref 0D_PTR_type
+  nullify(f_dflt_ele_ref)
   if (c_associated(dflt_ele_ref))   call c_f_pointer(dflt_ele_ref, f_dflt_ele_ref)
   ! in: f_dflt_ele_start 0D_PTR_type
+  nullify(f_dflt_ele_start)
   if (c_associated(dflt_ele_start))   call c_f_pointer(dflt_ele_start, f_dflt_ele_start)
   ! in: f_dflt_ele 0D_PTR_type
+  nullify(f_dflt_ele)
   if (c_associated(dflt_ele))   call c_f_pointer(dflt_ele, f_dflt_ele)
   ! in: f_dflt_dat_or_var_index 0D_NOT_character
   if (c_associated(dflt_dat_or_var_index)) then
@@ -3068,8 +3122,10 @@ subroutine fortran_tao_evaluate_expression_old (expression, n_size, use_good_use
     f_dflt_s_offset_ptr => null()
   endif
   ! in: f_dflt_orbit 0D_NOT_type
+  nullify(f_dflt_orbit)
   if (c_associated(dflt_orbit))   call c_f_pointer(dflt_orbit, f_dflt_orbit)
   ! in: f_datum 0D_NOT_type
+  nullify(f_datum)
   if (c_associated(datum))   call c_f_pointer(datum, f_datum)
   call tao_evaluate_expression_old(f_expression, f_n_size, f_use_good_user, f_value%data, &
       f_err_flag, f_print_err_native_ptr, f_info%data, f_stack%data, f_dflt_component_call_ptr, &
@@ -3128,6 +3184,7 @@ subroutine fortran_tao_evaluate_lat_or_beam_data (err, data_name, values, print_
   call c_f_pointer(data_name, f_data_name_ptr, [huge(0)])
   call to_f_str(f_data_name_ptr, f_data_name)
   !! container general array (1D_ALLOC_real)
+  nullify(f_values)
   if (c_associated(values))   call c_f_pointer(values, f_values)
   ! in: f_print_err 0D_NOT_logical
   f_print_err = print_err
@@ -3136,10 +3193,13 @@ subroutine fortran_tao_evaluate_lat_or_beam_data (err, data_name, values, print_
   call c_f_pointer(default_source, f_default_source_ptr, [huge(0)])
   call to_f_str(f_default_source_ptr, f_default_source)
   ! in: f_dflt_ele_ref 0D_PTR_type
+  nullify(f_dflt_ele_ref)
   if (c_associated(dflt_ele_ref))   call c_f_pointer(dflt_ele_ref, f_dflt_ele_ref)
   ! in: f_dflt_ele_start 0D_PTR_type
+  nullify(f_dflt_ele_start)
   if (c_associated(dflt_ele_start))   call c_f_pointer(dflt_ele_start, f_dflt_ele_start)
   ! in: f_dflt_ele 0D_PTR_type
+  nullify(f_dflt_ele)
   if (c_associated(dflt_ele))   call c_f_pointer(dflt_ele, f_dflt_ele)
   ! in: f_dflt_component 0D_NOT_character
   if (c_associated(dflt_component)) then
@@ -3216,6 +3276,7 @@ subroutine fortran_tao_evaluate_stack_old (stack, n_size_in, use_good_user, valu
   ! in: f_use_good_user 0D_NOT_logical
   f_use_good_user = use_good_user
   !! container general array (1D_ALLOC_real)
+  nullify(f_value)
   if (c_associated(value))   call c_f_pointer(value, f_value)
   ! in: f_print_err 0D_NOT_logical
   f_print_err = print_err
@@ -3228,6 +3289,7 @@ subroutine fortran_tao_evaluate_stack_old (stack, n_size_in, use_good_user, valu
   call c_f_pointer(expression, f_expression_ptr, [huge(0)])
   call to_f_str(f_expression_ptr, f_expression)
   !! container type array (1D_ALLOC_type)
+  nullify(f_info_in)
   if (c_associated(info_in))   call c_f_pointer(info_in, f_info_in)
   call tao_evaluate_stack_old(f_stack, f_n_size_in, f_use_good_user, f_value%data, f_err_flag, &
       f_print_err, f_expression, f_info_in%data)
@@ -3276,6 +3338,7 @@ subroutine fortran_tao_evaluate_tree (tao_tree, n_size, use_good_user, value, er
   ! in: f_use_good_user 0D_NOT_logical
   f_use_good_user = use_good_user
   !! container general array (1D_ALLOC_real)
+  nullify(f_value)
   if (c_associated(value))   call c_f_pointer(value, f_value)
   ! in: f_print_err 0D_NOT_logical
   f_print_err = print_err
@@ -3288,6 +3351,7 @@ subroutine fortran_tao_evaluate_tree (tao_tree, n_size, use_good_user, value, er
   call c_f_pointer(expression, f_expression_ptr, [huge(0)])
   call to_f_str(f_expression_ptr, f_expression)
   !! container type array (1D_ALLOC_type)
+  nullify(f_info_in)
   if (c_associated(info_in))   call c_f_pointer(info_in, f_info_in)
   call tao_evaluate_tree(f_tao_tree, f_n_size, f_use_good_user, f_value%data, f_err_flag, &
       f_print_err, f_expression, f_info_in%data)
@@ -3349,6 +3413,7 @@ subroutine fortran_tao_expression_hash_substitute (expression_in, expression_out
   call c_f_pointer(expression_in, f_expression_in_ptr, [huge(0)])
   call to_f_str(f_expression_in_ptr, f_expression_in)
   ! in: f_eval_ele 0D_PTR_type
+  nullify(f_eval_ele)
   if (c_associated(eval_ele))   call c_f_pointer(eval_ele, f_eval_ele)
   call tao_expression_hash_substitute(f_expression_in, f_expression_out, f_eval_ele)
 
@@ -3398,6 +3463,7 @@ subroutine fortran_tao_expression_tree_to_string (tree, include_root, n_node, pa
     f_n_node_ptr => null()
   endif
   ! in: f_parent 0D_NOT_type
+  nullify(f_parent)
   if (c_associated(parent))   call c_f_pointer(parent, f_parent)
   f_str_out = tao_expression_tree_to_string(f_tree, f_include_root_native_ptr, f_n_node_ptr, &
       f_parent)
@@ -3456,18 +3522,25 @@ subroutine fortran_tao_find_data (err, data_name, d2_array, d1_array, d_array, r
   call c_f_pointer(data_name, f_data_name_ptr, [huge(0)])
   call to_f_str(f_data_name_ptr, f_data_name)
   !! container type array (1D_ALLOC_type)
+  nullify(f_d2_array)
   if (c_associated(d2_array))   call c_f_pointer(d2_array, f_d2_array)
   !! container type array (1D_ALLOC_type)
+  nullify(f_d1_array)
   if (c_associated(d1_array))   call c_f_pointer(d1_array, f_d1_array)
   !! container type array (1D_ALLOC_type)
+  nullify(f_d_array)
   if (c_associated(d_array))   call c_f_pointer(d_array, f_d_array)
   !! container type array (1D_ALLOC_type)
+  nullify(f_re_array)
   if (c_associated(re_array))   call c_f_pointer(re_array, f_re_array)
   !! container type array (1D_ALLOC_type)
+  nullify(f_log_array)
   if (c_associated(log_array))   call c_f_pointer(log_array, f_log_array)
   !! container type array (1D_ALLOC_type)
+  nullify(f_str_array)
   if (c_associated(str_array))   call c_f_pointer(str_array, f_str_array)
   !! container type array (1D_ALLOC_type)
+  nullify(f_int_array)
   if (c_associated(int_array))   call c_f_pointer(int_array, f_int_array)
   ! in: f_ix_uni 0D_NOT_integer
   if (c_associated(ix_uni)) then
@@ -3537,6 +3610,7 @@ subroutine fortran_tao_find_plot_region (err, where, region, print_flag) bind(c)
   call c_f_pointer(where, f_where_ptr, [huge(0)])
   call to_f_str(f_where_ptr, f_where)
   ! out: f_region 0D_PTR_type
+  nullify(f_region)
   if (c_associated(region))   call c_f_pointer(region, f_region)
   ! in: f_print_flag 0D_NOT_logical
   if (c_associated(print_flag)) then
@@ -3602,10 +3676,13 @@ subroutine fortran_tao_find_plots (err, name, where, plot, graph, curve, print_f
   call c_f_pointer(where, f_where_ptr, [huge(0)])
   call to_f_str(f_where_ptr, f_where)
   !! container type array (1D_ALLOC_type)
+  nullify(f_plot)
   if (c_associated(plot))   call c_f_pointer(plot, f_plot)
   !! container type array (1D_ALLOC_type)
+  nullify(f_graph)
   if (c_associated(graph))   call c_f_pointer(graph, f_graph)
   !! container type array (1D_ALLOC_type)
+  nullify(f_curve)
   if (c_associated(curve))   call c_f_pointer(curve, f_curve)
   ! in: f_print_flag 0D_NOT_logical
   if (c_associated(print_flag)) then
@@ -3681,14 +3758,19 @@ subroutine fortran_tao_find_var (err, var_name, v1_array, v_array, re_array, log
   call c_f_pointer(var_name, f_var_name_ptr, [huge(0)])
   call to_f_str(f_var_name_ptr, f_var_name)
   !! container type array (1D_ALLOC_type)
+  nullify(f_v1_array)
   if (c_associated(v1_array))   call c_f_pointer(v1_array, f_v1_array)
   !! container type array (1D_ALLOC_type)
+  nullify(f_v_array)
   if (c_associated(v_array))   call c_f_pointer(v_array, f_v_array)
   !! container type array (1D_ALLOC_type)
+  nullify(f_re_array)
   if (c_associated(re_array))   call c_f_pointer(re_array, f_re_array)
   !! container type array (1D_ALLOC_type)
+  nullify(f_log_array)
   if (c_associated(log_array))   call c_f_pointer(log_array, f_log_array)
   !! container type array (1D_ALLOC_type)
+  nullify(f_str_array)
   if (c_associated(str_array))   call c_f_pointer(str_array, f_str_array)
   ! in: f_print_err 0D_NOT_logical
   if (c_associated(print_err)) then
@@ -3855,12 +3937,16 @@ subroutine fortran_tao_get_data (data_value, data_weight, data_meas_value, data_
   type(integer_container_alloc), pointer :: f_data_ix_dModel
   ! ** End of parameters **
   !! container general array (1D_ALLOC_real)
+  nullify(f_data_value)
   if (c_associated(data_value))   call c_f_pointer(data_value, f_data_value)
   !! container general array (1D_ALLOC_real)
+  nullify(f_data_weight)
   if (c_associated(data_weight))   call c_f_pointer(data_weight, f_data_weight)
   !! container general array (1D_ALLOC_real)
+  nullify(f_data_meas_value)
   if (c_associated(data_meas_value))   call c_f_pointer(data_meas_value, f_data_meas_value)
   !! container general array (1D_ALLOC_integer)
+  nullify(f_data_ix_dModel)
   if (c_associated(data_ix_dModel))   call c_f_pointer(data_ix_dModel, f_data_ix_dModel)
   call tao_get_data(f_data_value%data, f_data_weight%data, f_data_meas_value%data, &
       f_data_ix_dModel%data)
@@ -3890,14 +3976,19 @@ subroutine fortran_tao_get_opt_vars (var_value, var_step, var_delta, var_weight,
   logical(c_bool), pointer :: f_ignore_if_not_limited_ptr
   ! ** End of parameters **
   !! container general array (1D_ALLOC_real)
+  nullify(f_var_value)
   if (c_associated(var_value))   call c_f_pointer(var_value, f_var_value)
   !! container general array (1D_ALLOC_real)
+  nullify(f_var_step)
   if (c_associated(var_step))   call c_f_pointer(var_step, f_var_step)
   !! container general array (1D_ALLOC_real)
+  nullify(f_var_delta)
   if (c_associated(var_delta))   call c_f_pointer(var_delta, f_var_delta)
   !! container general array (1D_ALLOC_real)
+  nullify(f_var_weight)
   if (c_associated(var_weight))   call c_f_pointer(var_weight, f_var_weight)
   !! container general array (1D_ALLOC_integer)
+  nullify(f_var_ix)
   if (c_associated(var_ix))   call c_f_pointer(var_ix, f_var_ix)
   ! out: f_ignore_if_weight_is_zero 0D_NOT_logical
   if (c_associated(ignore_if_weight_is_zero)) then
@@ -4207,6 +4298,7 @@ subroutine fortran_tao_help (what1, what2, lines, n_lines) bind(c)
   call c_f_pointer(what2, f_what2_ptr, [huge(0)])
   call to_f_str(f_what2_ptr, f_what2)
   !! container character array (1D_ALLOC_character)
+  nullify(f_lines)
   if (c_associated(lines))   call c_f_pointer(lines, f_lines)
   ! out: f_n_lines 0D_NOT_integer
   if (c_associated(n_lines)) then
@@ -4217,9 +4309,11 @@ subroutine fortran_tao_help (what1, what2, lines, n_lines) bind(c)
   call tao_help(f_what1, f_what2, f_lines_local, f_n_lines)
 
   !! copy allocatable character result into container
-  if (c_associated(lines) .and. allocated(f_lines_local)) then
-    if (allocated(f_lines%data)) deallocate(f_lines%data)
-    allocate(f_lines%data, source=f_lines_local)
+  if (associated(f_lines)) then
+    if (allocated(f_lines_local)) then
+      if (allocated(f_lines%data)) deallocate(f_lines%data)
+      allocate(f_lines%data, source=f_lines_local)
+    endif
   endif
   ! out: f_n_lines 0D_NOT_integer
   call c_f_pointer(n_lines, f_n_lines_ptr)
@@ -4402,6 +4496,7 @@ subroutine fortran_tao_init_find_elements (u, search_string, eles, attribute, fo
   call c_f_pointer(search_string, f_search_string_ptr, [huge(0)])
   call to_f_str(f_search_string_ptr, f_search_string)
   !! container type array (1D_ALLOC_type)
+  nullify(f_eles)
   if (c_associated(eles))   call c_f_pointer(eles, f_eles)
   ! in: f_attribute 0D_NOT_character
   if (c_associated(attribute)) then
@@ -4983,6 +5078,7 @@ subroutine fortran_tao_load_this_datum (vec, ele_ref, ele_start, ele, datum_valu
     f_why_invalid_call_ptr => null()
   endif
   !! container general array (1D_ALLOC_logical)
+  nullify(f_good)
   if (c_associated(good))   call c_f_pointer(good, f_good)
   call tao_load_this_datum(f_vec(0:), f_ele_ref, f_ele_start, f_ele, f_datum_value, &
       f_valid_value, f_datum, f_branch, f_why_invalid_call_ptr, f_good%data)
@@ -5014,6 +5110,7 @@ subroutine fortran_tao_locate_all_elements (ele_list, eles, err, ignore_blank) b
   call c_f_pointer(ele_list, f_ele_list_ptr, [huge(0)])
   call to_f_str(f_ele_list_ptr, f_ele_list)
   !! container type array (1D_ALLOC_type)
+  nullify(f_eles)
   if (c_associated(eles))   call c_f_pointer(eles, f_eles)
   ! in: f_ignore_blank 0D_NOT_logical
   if (c_associated(ignore_blank)) then
@@ -5079,6 +5176,7 @@ subroutine fortran_tao_locate_elements (ele_list, ix_universe, eles, err, lat_ty
   ! in: f_ix_universe 0D_NOT_integer
   f_ix_universe = ix_universe
   !! container type array (1D_ALLOC_type)
+  nullify(f_eles)
   if (c_associated(eles))   call c_f_pointer(eles, f_eles)
   ! in: f_lat_type 0D_NOT_integer
   if (c_associated(lat_type)) then
@@ -5210,10 +5308,13 @@ subroutine fortran_tao_next_switch (line, switch_list, return_next_word, switch_
   call c_f_pointer(line, f_line_ptr, [huge(0)])
   call to_f_str(f_line_ptr, f_line)
   !! container character array (1D_NOT_character)
+  nullify(f_switch_list)
   if (c_associated(switch_list))   call c_f_pointer(switch_list, f_switch_list)
-  if (c_associated(switch_list) .and. allocated(f_switch_list%data)) then
-    allocate(f_switch_list_local, mold=f_switch_list%data)
-    f_switch_list_local = ''
+  if (associated(f_switch_list)) then
+    if (allocated(f_switch_list%data)) then
+      allocate(f_switch_list_local, mold=f_switch_list%data)
+      f_switch_list_local = f_switch_list%data
+    endif
   endif
   ! in: f_return_next_word 0D_NOT_logical
   f_return_next_word = return_next_word
@@ -5240,9 +5341,11 @@ subroutine fortran_tao_next_switch (line, switch_list, return_next_word, switch_
   call c_f_pointer(line, f_line_ptr, [len_trim(f_line) + 1])
   call to_c_str(f_line, f_line_ptr)
   !! copy allocatable character result into container
-  if (c_associated(switch_list) .and. allocated(f_switch_list_local)) then
-    if (allocated(f_switch_list%data)) deallocate(f_switch_list%data)
-    allocate(f_switch_list%data, source=f_switch_list_local)
+  if (associated(f_switch_list)) then
+    if (allocated(f_switch_list_local)) then
+      if (allocated(f_switch_list%data)) deallocate(f_switch_list%data)
+      allocate(f_switch_list%data, source=f_switch_list_local)
+    endif
   endif
   ! out: f_switch 0D_NOT_character
   call c_f_pointer(switch_, f_switch_ptr, [len_trim(f_switch) + 1])
@@ -5629,10 +5732,13 @@ subroutine fortran_tao_param_value_routine (str, use_good_user, saved_prefix, st
     f_dflt_source_call_ptr => null()
   endif
   ! inout: f_dflt_ele_ref 0D_PTR_type
+  nullify(f_dflt_ele_ref)
   if (c_associated(dflt_ele_ref))   call c_f_pointer(dflt_ele_ref, f_dflt_ele_ref)
   ! inout: f_dflt_ele_start 0D_PTR_type
+  nullify(f_dflt_ele_start)
   if (c_associated(dflt_ele_start))   call c_f_pointer(dflt_ele_start, f_dflt_ele_start)
   ! inout: f_dflt_ele 0D_PTR_type
+  nullify(f_dflt_ele)
   if (c_associated(dflt_ele))   call c_f_pointer(dflt_ele, f_dflt_ele)
   ! in: f_dflt_dat_or_var_index 0D_NOT_character
   if (c_associated(dflt_dat_or_var_index)) then
@@ -5661,8 +5767,10 @@ subroutine fortran_tao_param_value_routine (str, use_good_user, saved_prefix, st
     f_dflt_s_offset_ptr => null()
   endif
   ! inout: f_dflt_orbit 0D_NOT_type
+  nullify(f_dflt_orbit)
   if (c_associated(dflt_orbit))   call c_f_pointer(dflt_orbit, f_dflt_orbit)
   ! inout: f_datum 0D_NOT_type
+  nullify(f_datum)
   if (c_associated(datum))   call c_f_pointer(datum, f_datum)
   call tao_param_value_routine(f_str, f_use_good_user, f_saved_prefix, f_stack, f_err_flag, &
       f_print_err, f_dflt_component_call_ptr, f_dflt_source_call_ptr, f_dflt_ele_ref, &
@@ -5788,6 +5896,7 @@ subroutine fortran_tao_particle_data_value (data_type, p, value, err, ele, ix_bu
     f_p => null()
   endif
   !! container general array (1D_ALLOC_real)
+  nullify(f_value)
   if (c_associated(value))   call c_f_pointer(value, f_value)
   ! in: f_ele 0D_NOT_type
   if (.not. c_associated(ele)) return
@@ -5893,6 +6002,7 @@ subroutine fortran_tao_pick_universe (name_in, name_out, picked, err, ix_uni, ex
   call c_f_pointer(name_in, f_name_in_ptr, [huge(0)])
   call to_f_str(f_name_in_ptr, f_name_in)
   !! container general array (1D_ALLOC_logical)
+  nullify(f_picked)
   if (c_associated(picked))   call c_f_pointer(picked, f_picked)
   ! out: f_ix_uni 0D_NOT_integer
   if (c_associated(ix_uni)) then
@@ -6146,8 +6256,10 @@ subroutine fortran_tao_pointer_to_branches (branch_str, branches, unis, err) bin
   call c_f_pointer(branch_str, f_branch_str_ptr, [huge(0)])
   call to_f_str(f_branch_str_ptr, f_branch_str)
   !! container type array (1D_ALLOC_type)
+  nullify(f_branches)
   if (c_associated(branches))   call c_f_pointer(branches, f_branches)
   !! container type array (1D_ALLOC_type)
+  nullify(f_unis)
   if (c_associated(unis))   call c_f_pointer(unis, f_unis)
   call tao_pointer_to_branches(f_branch_str, f_branches%data, f_unis%data, f_err)
 
@@ -6173,6 +6285,7 @@ subroutine fortran_tao_pointer_to_building_wall_shape (wall_name, e_shape) bind(
   call c_f_pointer(wall_name, f_wall_name_ptr, [huge(0)])
   call to_f_str(f_wall_name_ptr, f_wall_name)
   ! out: f_e_shape 0D_PTR_type
+  nullify(f_e_shape)
   if (c_associated(e_shape))   call c_f_pointer(e_shape, f_e_shape)
   f_e_shape => tao_pointer_to_building_wall_shape(f_wall_name)
 
@@ -6202,6 +6315,7 @@ subroutine fortran_tao_pointer_to_datum (d1, ele_name, datum_ptr) bind(c)
   call c_f_pointer(ele_name, f_ele_name_ptr, [huge(0)])
   call to_f_str(f_ele_name_ptr, f_ele_name)
   ! out: f_datum_ptr 0D_PTR_type
+  nullify(f_datum_ptr)
   if (c_associated(datum_ptr))   call c_f_pointer(datum_ptr, f_datum_ptr)
   f_datum_ptr => tao_pointer_to_datum(f_d1, f_ele_name)
 
@@ -6269,6 +6383,7 @@ subroutine fortran_tao_pointer_to_datum_ele (lat, ele_name, ix_ele, datum, valid
     f_print_err_native_ptr => null()
   endif
   ! out: f_ele 0D_PTR_type
+  nullify(f_ele)
   if (c_associated(ele))   call c_f_pointer(ele, f_ele)
   f_ele => tao_pointer_to_datum_ele(f_lat, f_ele_name, f_ix_ele, f_datum, f_valid, &
       f_why_invalid_call_ptr, f_print_err_native_ptr)
@@ -6359,6 +6474,7 @@ subroutine fortran_tao_pointer_to_ele_shape (ix_uni, ele, ele_shape, dat_var_nam
     f_include_undrawn_native_ptr => null()
   endif
   ! out: f_e_shape 0D_PTR_type
+  nullify(f_e_shape)
   if (c_associated(e_shape))   call c_f_pointer(e_shape, f_e_shape)
   f_e_shape => tao_pointer_to_ele_shape(f_ix_uni, f_ele, f_ele_shape, f_dat_var_name_call_ptr, &
       f_dat_var_value, f_ix_shape_min_ptr, f_include_undrawn_native_ptr)
@@ -6401,6 +6517,7 @@ subroutine fortran_tao_pointer_to_tao_lat (u, lat_type, tao_lat) bind(c)
     f_lat_type_ptr => null()
   endif
   ! out: f_tao_lat 0D_PTR_type
+  nullify(f_tao_lat)
   if (c_associated(tao_lat))   call c_f_pointer(tao_lat, f_tao_lat)
   f_tao_lat => tao_pointer_to_tao_lat(f_u, f_lat_type_ptr)
 
@@ -6435,6 +6552,7 @@ subroutine fortran_tao_pointer_to_universe_int (ix_uni, neg2_to_default, u) bind
     f_neg2_to_default_native_ptr => null()
   endif
   ! out: f_u 0D_PTR_type
+  nullify(f_u)
   if (c_associated(u))   call c_f_pointer(u, f_u)
   f_u => tao_pointer_to_universe(f_ix_uni, f_neg2_to_default_native_ptr)
 
@@ -6473,6 +6591,7 @@ subroutine fortran_tao_pointer_to_universe_str (string, neg2_to_default, u) bind
     f_neg2_to_default_native_ptr => null()
   endif
   ! out: f_u 0D_PTR_type
+  nullify(f_u)
   if (c_associated(u))   call c_f_pointer(u, f_u)
   f_u => tao_pointer_to_universe(f_string, f_neg2_to_default_native_ptr)
 
@@ -6514,6 +6633,7 @@ subroutine fortran_tao_pointer_to_universes (name_in, unis, err, name_out, expli
   call c_f_pointer(name_in, f_name_in_ptr, [huge(0)])
   call to_f_str(f_name_in_ptr, f_name_in)
   !! container type array (1D_ALLOC_type)
+  nullify(f_unis)
   if (c_associated(unis))   call c_f_pointer(unis, f_unis)
   ! out: f_name_out 0D_NOT_character
   if (c_associated(name_out)) then
@@ -6782,6 +6902,7 @@ subroutine fortran_tao_re_allocate_expression_info (info, n, exact) bind(c)
   type(tao_expression_info_struct_container_alloc), pointer :: f_info
   ! ** End of parameters **
   !! container type array (1D_ALLOC_type)
+  nullify(f_info)
   if (c_associated(info))   call c_f_pointer(info, f_info)
   ! in: f_n 0D_NOT_integer
   f_n = n
@@ -7010,10 +7131,13 @@ subroutine fortran_tao_run_program (command, lines, err) bind(c)
   call c_f_pointer(command, f_command_ptr, [huge(0)])
   call to_f_str(f_command_ptr, f_command)
   !! container character array (1D_NOT_character)
+  nullify(f_lines)
   if (c_associated(lines))   call c_f_pointer(lines, f_lines)
-  if (c_associated(lines) .and. allocated(f_lines%data)) then
-    allocate(f_lines_local, mold=f_lines%data)
-    f_lines_local = ''
+  if (associated(f_lines)) then
+    if (allocated(f_lines%data)) then
+      allocate(f_lines_local, mold=f_lines%data)
+      f_lines_local = f_lines%data
+    endif
   endif
   ! out: f_err 0D_NOT_logical
   if (c_associated(err)) then
@@ -7024,9 +7148,11 @@ subroutine fortran_tao_run_program (command, lines, err) bind(c)
   call tao_run_program(f_command, f_lines_local, f_err)
 
   !! copy allocatable character result into container
-  if (c_associated(lines) .and. allocated(f_lines_local)) then
-    if (allocated(f_lines%data)) deallocate(f_lines%data)
-    allocate(f_lines%data, source=f_lines_local)
+  if (associated(f_lines)) then
+    if (allocated(f_lines_local)) then
+      if (allocated(f_lines%data)) deallocate(f_lines%data)
+      allocate(f_lines%data, source=f_lines_local)
+    endif
   endif
   ! out: f_err 0D_NOT_logical
   call c_f_pointer(err, f_err_ptr)
@@ -7053,10 +7179,13 @@ subroutine fortran_tao_run_python_script (script, lines, err) bind(c)
   call c_f_pointer(script, f_script_ptr, [huge(0)])
   call to_f_str(f_script_ptr, f_script)
   !! container character array (1D_NOT_character)
+  nullify(f_lines)
   if (c_associated(lines))   call c_f_pointer(lines, f_lines)
-  if (c_associated(lines) .and. allocated(f_lines%data)) then
-    allocate(f_lines_local, mold=f_lines%data)
-    f_lines_local = ''
+  if (associated(f_lines)) then
+    if (allocated(f_lines%data)) then
+      allocate(f_lines_local, mold=f_lines%data)
+      f_lines_local = f_lines%data
+    endif
   endif
   ! out: f_err 0D_NOT_logical
   if (c_associated(err)) then
@@ -7067,9 +7196,11 @@ subroutine fortran_tao_run_python_script (script, lines, err) bind(c)
   call tao_run_python_script(f_script, f_lines_local, f_err)
 
   !! copy allocatable character result into container
-  if (c_associated(lines) .and. allocated(f_lines_local)) then
-    if (allocated(f_lines%data)) deallocate(f_lines%data)
-    allocate(f_lines%data, source=f_lines_local)
+  if (associated(f_lines)) then
+    if (allocated(f_lines_local)) then
+      if (allocated(f_lines%data)) deallocate(f_lines%data)
+      allocate(f_lines%data, source=f_lines_local)
+    endif
   endif
   ! out: f_err 0D_NOT_logical
   call c_f_pointer(err, f_err_ptr)
@@ -7781,8 +7912,10 @@ subroutine fortran_tao_set_flags_for_changed_attribute (u, ele_name, ele_ptr, va
   call c_f_pointer(ele_name, f_ele_name_ptr, [huge(0)])
   call to_f_str(f_ele_name_ptr, f_ele_name)
   ! in: f_ele_ptr 0D_PTR_type
+  nullify(f_ele_ptr)
   if (c_associated(ele_ptr))   call c_f_pointer(ele_ptr, f_ele_ptr)
   ! in: f_val_ptr 0D_NOT_type
+  nullify(f_val_ptr)
   if (c_associated(val_ptr))   call c_f_pointer(val_ptr, f_val_ptr)
   ! in: f_who 0D_NOT_character
   if (c_associated(who)) then
@@ -8997,6 +9130,7 @@ subroutine fortran_tao_show_this (what, result_id, lines, nl) bind(c)
   call c_f_pointer(what, f_what_ptr, [huge(0)])
   call to_f_str(f_what_ptr, f_what)
   !! container character array (1D_ALLOC_character)
+  nullify(f_lines)
   if (c_associated(lines))   call c_f_pointer(lines, f_lines)
   call tao_show_this(f_what, f_result_id, f_lines_local, f_nl)
 
@@ -9004,9 +9138,11 @@ subroutine fortran_tao_show_this (what, result_id, lines, nl) bind(c)
   call c_f_pointer(result_id, f_result_id_ptr, [len_trim(f_result_id) + 1])
   call to_c_str(f_result_id, f_result_id_ptr)
   !! copy allocatable character result into container
-  if (c_associated(lines) .and. allocated(f_lines_local)) then
-    if (allocated(f_lines%data)) deallocate(f_lines%data)
-    allocate(f_lines%data, source=f_lines_local)
+  if (associated(f_lines)) then
+    if (allocated(f_lines_local)) then
+      if (allocated(f_lines%data)) deallocate(f_lines%data)
+      allocate(f_lines%data, source=f_lines_local)
+    endif
   endif
   ! out: f_nl 0D_NOT_integer
   call c_f_pointer(nl, f_nl_ptr)
@@ -9036,6 +9172,7 @@ subroutine fortran_tao_show_this_capture (what, result_id, lines, nl) bind(c)
   call c_f_pointer(what, f_what_ptr, [huge(0)])
   call to_f_str(f_what_ptr, f_what)
   !! container character array (1D_ALLOC_character)
+  nullify(f_lines)
   if (c_associated(lines))   call c_f_pointer(lines, f_lines)
   call tao_show_this_capture(f_what, f_result_id, f_lines_local, f_nl)
 
@@ -9043,9 +9180,11 @@ subroutine fortran_tao_show_this_capture (what, result_id, lines, nl) bind(c)
   call c_f_pointer(result_id, f_result_id_ptr, [len_trim(f_result_id) + 1])
   call to_c_str(f_result_id, f_result_id_ptr)
   !! copy allocatable character result into container
-  if (c_associated(lines) .and. allocated(f_lines_local)) then
-    if (allocated(f_lines%data)) deallocate(f_lines%data)
-    allocate(f_lines%data, source=f_lines_local)
+  if (associated(f_lines)) then
+    if (allocated(f_lines_local)) then
+      if (allocated(f_lines%data)) deallocate(f_lines%data)
+      allocate(f_lines%data, source=f_lines_local)
+    endif
   endif
   ! out: f_nl 0D_NOT_integer
   call c_f_pointer(nl, f_nl_ptr)
@@ -9165,6 +9304,7 @@ subroutine fortran_tao_split_component (comp_str, comp, err) bind(c)
   call c_f_pointer(comp_str, f_comp_str_ptr, [huge(0)])
   call to_f_str(f_comp_str_ptr, f_comp_str)
   !! container type array (1D_ALLOC_type)
+  nullify(f_comp)
   if (c_associated(comp))   call c_f_pointer(comp, f_comp)
   call tao_split_component(f_comp_str, f_comp%data, f_err)
 
@@ -9268,13 +9408,16 @@ subroutine fortran_tao_switches_for (context, switches) bind(c)
   call c_f_pointer(context, f_context_ptr, [huge(0)])
   call to_f_str(f_context_ptr, f_context)
   !! container character array (1D_ALLOC_character)
+  nullify(f_switches)
   if (c_associated(switches))   call c_f_pointer(switches, f_switches)
   f_switches_local = tao_switches_for(f_context)
 
   !! copy allocatable character result into container
-  if (c_associated(switches) .and. allocated(f_switches_local)) then
-    if (allocated(f_switches%data)) deallocate(f_switches%data)
-    allocate(f_switches%data, source=f_switches_local)
+  if (associated(f_switches)) then
+    if (allocated(f_switches_local)) then
+      if (allocated(f_switches%data)) deallocate(f_switches%data)
+      allocate(f_switches%data, source=f_switches_local)
+    endif
   endif
 end subroutine
 subroutine fortran_tao_symbol_import_from_lat (lat) bind(c)
@@ -9342,6 +9485,7 @@ subroutine fortran_tao_to_change_number (num_str, n_size, change_number, abs_or_
   ! in: f_n_size 0D_NOT_integer
   f_n_size = n_size
   !! container general array (1D_ALLOC_real)
+  nullify(f_change_number)
   if (c_associated(change_number))   call c_f_pointer(change_number, f_change_number)
   ! in: f_abs_or_rel 0D_NOT_character
   if (.not. c_associated(abs_or_rel)) return
@@ -9822,6 +9966,7 @@ subroutine fortran_tao_var_check (eles, attribute, silent) bind(c)
   logical :: f_silent
   ! ** End of parameters **
   !! container type array (1D_ALLOC_type)
+  nullify(f_eles)
   if (c_associated(eles))   call c_f_pointer(eles, f_eles)
   ! in: f_attribute 0D_NOT_character
   if (.not. c_associated(attribute)) return
@@ -9860,6 +10005,7 @@ subroutine fortran_tao_var_show_use (v1_var, lines, nl) bind(c)
   if (.not. c_associated(v1_var)) return
   call c_f_pointer(v1_var, f_v1_var)
   !! container character array (1D_ALLOC_character)
+  nullify(f_lines)
   if (c_associated(lines))   call c_f_pointer(lines, f_lines)
   ! in: f_nl 0D_NOT_integer
   if (c_associated(nl)) then
@@ -9870,9 +10016,11 @@ subroutine fortran_tao_var_show_use (v1_var, lines, nl) bind(c)
   call tao_var_show_use(f_v1_var, f_lines_local, f_nl_ptr)
 
   !! copy allocatable character result into container
-  if (c_associated(lines) .and. allocated(f_lines_local)) then
-    if (allocated(f_lines%data)) deallocate(f_lines%data)
-    allocate(f_lines%data, source=f_lines_local)
+  if (associated(f_lines)) then
+    if (allocated(f_lines_local)) then
+      if (allocated(f_lines%data)) deallocate(f_lines%data)
+      allocate(f_lines%data, source=f_lines_local)
+    endif
   endif
 end subroutine
 subroutine fortran_tao_var_target_calc () bind(c)
@@ -10114,17 +10262,22 @@ subroutine fortran_tao_write_lines (iunit, line) bind(c)
   ! in: f_iunit 0D_NOT_integer
   f_iunit = iunit
   !! container character array (1D_NOT_character)
+  nullify(f_line)
   if (c_associated(line))   call c_f_pointer(line, f_line)
-  if (c_associated(line) .and. allocated(f_line%data)) then
-    allocate(f_line_local, mold=f_line%data)
-    f_line_local = ''
+  if (associated(f_line)) then
+    if (allocated(f_line%data)) then
+      allocate(f_line_local, mold=f_line%data)
+      f_line_local = f_line%data
+    endif
   endif
   call tao_write_lines(f_iunit, f_line_local)
 
   !! copy allocatable character result into container
-  if (c_associated(line) .and. allocated(f_line_local)) then
-    if (allocated(f_line%data)) deallocate(f_line%data)
-    allocate(f_line%data, source=f_line_local)
+  if (associated(f_line)) then
+    if (allocated(f_line_local)) then
+      if (allocated(f_line%data)) deallocate(f_line%data)
+      allocate(f_line%data, source=f_line_local)
+    endif
   endif
 end subroutine
 subroutine fortran_tao_x_axis_cmd (where, what) bind(c)
