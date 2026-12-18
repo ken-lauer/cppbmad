@@ -667,9 +667,9 @@ class FortranRoutine:
 
     @property
     def fortran_forward_declaration(self):
-        return_type = "bool" if self.result_name else "void"
+        # The shim is always a subroutine; function results come back through an out argument.
         param_spec = ", ".join(self.fortran_param_spec)
-        return f'extern "C" {return_type} fortran_{self.name}({param_spec});'
+        return f'extern "C" void fortran_{self.name}({param_spec});'
 
 
 class FortranParser:
