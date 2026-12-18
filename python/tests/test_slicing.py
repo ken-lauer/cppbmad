@@ -58,3 +58,18 @@ def test_bool_slice_returns_list():
     sliced = b[1:3]
     assert isinstance(sliced, list)
     assert sliced == [False, True]
+
+
+def test_2d_type_array_slice_items_are_distinct_live_proxies():
+    aes = pybmad.AllEncompassingStruct()
+    arr = aes.type_2d
+    for i in range(3):
+        arr[i].sr.bbb = 10 + i
+
+    items = arr[0:3]
+    del arr, aes
+
+    assert [item.sr.bbb for item in items] == [10, 11, 12]
+    items[1].sr.bbb = 99
+    assert items[1].sr.bbb == 99
+    assert items[0].sr.bbb == 10

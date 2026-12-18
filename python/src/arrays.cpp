@@ -1,5 +1,10 @@
 #include "pybmad/arrays.hpp"
 
+#include <algorithm>
+#include <optional>
+#include <string>
+#include <vector>
+
 namespace Pybmad {
 
 inline int normalize_index(int i, int size) {
@@ -13,6 +18,26 @@ void bind_FCharAlloc1D(nb::module_ &m) {
   nb::class_<CharacterAlloc1D>(m, "CharacterAlloc1D")
       .def(nb::init<>())
       .def(nb::init<int, int>(), nb::arg("n"), nb::arg("str_len") = 200)
+      .def(
+          "__init__",
+          [](CharacterAlloc1D *self,
+             const std::vector<std::string> &values,
+             std::optional<int> str_len) {
+            int len = 200;
+            if (str_len) {
+              len = *str_len;
+            } else {
+              for (const auto &v : values)
+                len = std::max(len, static_cast<int>(v.size()));
+            }
+            new (self) CharacterAlloc1D(static_cast<int>(values.size()), len);
+            auto &view = self->view();
+            for (int i = 0; i < view.size(); ++i)
+              view[i] = values[i];
+          },
+          nb::arg("values"),
+          nb::arg("str_len") = nb::none()
+      )
       .def("resize", &CharacterAlloc1D::resize, nb::arg("n"), nb::arg("str_len"))
       .def("clear", &CharacterAlloc1D::clear)
       .def("__len__", &CharacterAlloc1D::size)
@@ -93,15 +118,14 @@ void bind_FCharArray1D(nb::module_ &m) {
       .def(nb::init<>())
       .def("is_valid", &FCharArray1D::is_valid)
       .def("__len__", &FCharArray1D::size)
-      // Return std::string directly for Python convenience
       .def(
           "__getitem__",
-          [](FCharArray1D &self, int i) {
+          [](FCharArray1D &self, int i) -> std::string {
             if (i < 0)
               i += self.size();
             if (i < 0 || i >= self.size())
               throw nb::index_error();
-            return self[i];
+            return self[i].str();
           }
       )
       .def(
@@ -117,15 +141,7 @@ void bind_FCharArray1D(nb::module_ &m) {
       )
       .def(
           "__iter__",
-          [](FCharArray1D &self) {
-            return nb::make_iterator(
-                nb::type<FCharArray1D>(),
-                "FCharArray1DIterator",
-                self.begin(),
-                self.end()
-            );
-          },
-          nb::keep_alive<0, 1>()
+          [](FCharArray1D &self) { return nb::cast(self.to_vector()).attr("__iter__")(); }
       )
       .def("to_list", &FCharArray1D::to_vector)
       .def("__str__", [](const FCharArray1D &t) { return Bmad::to_string(t); });

@@ -407,11 +407,8 @@ void bind_FTypeArrayND(nb::module_ &m, const std::string &name) {
 
             nb::list list;
             for (size_t i = 0; i < slice_length; ++i) {
-              auto item = self.at(start);
-
-              nb::object py_item =
-                  nb::cast(item, nb::rv_policy::reference_internal, nb::handle(self_py));
-
+              nb::object py_item = nb::cast(self.at(start), nb::rv_policy::move);
+              nb::detail::keep_alive(py_item.ptr(), self_py.ptr());
               list.append(py_item);
               start += step;
             }
