@@ -135,10 +135,11 @@ bool bsim::set_tune_3d(
   } else {
     _z_tune_set = nullptr;
   }
-  // Optional string array
-  std::vector<const char *> _group_knobs{group_knobs.has_value() ? group_knobs->size() : 0};
-  for (size_t i{0}; i < _group_knobs.size(); i++) {
-    _group_knobs.push_back(group_knobs->data()[i].data());
+  // Optional string array: one char* per element, none (=> nullptr) when absent
+  std::vector<const char *> _group_knobs;
+  if (group_knobs.has_value()) {
+    for (const auto &s : *group_knobs)
+      _group_knobs.push_back(s.c_str());
   }
 
   bool print_err_lvalue;

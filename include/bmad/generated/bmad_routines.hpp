@@ -65,12 +65,12 @@ extern "C" void fortran_absolute_photon_position(
     void *photon_orb /* 0D_NOT_type inout */
 );
 void absolute_photon_position(CoordStruct &e_orb, CoordStruct &photon_orb);
-extern "C" bool fortran_absolute_time_tracking(
+extern "C" void fortran_absolute_time_tracking(
     void *ele /* 0D_NOT_type in */,
     bool &is_abs_time /* 0D_NOT_logical out */
 );
 bool absolute_time_tracking(EleStruct &ele);
-extern "C" bool fortran_ac_kicker_amp(
+extern "C" void fortran_ac_kicker_amp(
     void *ele /* 0D_NOT_type in */,
     void *orbit /* 0D_NOT_type in */,
     double *true_time /* 0D_NOT_real in */,
@@ -217,7 +217,7 @@ void allocate_plat(ParserLatStruct &plat, int n_ele_max);
 
 // Skipped unusable routine aml_parser:
 // - Routine in configuration skip list
-extern "C" bool fortran_angle_between_polars(
+extern "C" void fortran_angle_between_polars(
     void *polar1 /* 0D_NOT_type in */,
     void *polar2 /* 0D_NOT_type in */,
     double &angle /* 0D_NOT_real out */
@@ -231,7 +231,7 @@ void angle_to_canonical_coords(
     CoordStruct &orbit,
     std::optional<std::string> coord_type = std::nullopt
 );
-extern "C" bool fortran_aperture_at_is_wall_transition(
+extern "C" void fortran_aperture_at_is_wall_transition(
     void *ele /* 0D_NOT_type in */,
     bool &is_wall_transition /* 0D_NOT_logical out */
 );
@@ -294,13 +294,13 @@ extern "C" void fortran_apply_rampers_to_slave(
     bool &err_flag /* 0D_NOT_logical out */
 );
 bool apply_rampers_to_slave(EleStruct &slave);
-extern "C" bool fortran_array_re_str(
+extern "C" void fortran_array_re_str(
     Bmad::array_descriptor_t &arr /* 1D_NOT_real inout */,
     const char *parens_in /* 0D_NOT_character in */,
     const char *str_out /* 0D_NOT_character out */
 );
 std::string array_re_str(FArray1D<Real> &arr, std::optional<std::string> parens_in = std::nullopt);
-extern "C" bool fortran_astra_max_field_reference(
+extern "C" void fortran_astra_max_field_reference(
     void *pt0 /* 0D_NOT_type inout */,
     void *ele /* 0D_NOT_type inout */,
     double &field_value /* 0D_NOT_real out */
@@ -309,7 +309,7 @@ double astra_max_field_reference(GridFieldPt1Struct &pt0, EleStruct &ele);
 
 // Skipped unusable routine at_slice_func:
 // - Routine module in configuration skip list
-extern "C" bool fortran_at_this_ele_end(
+extern "C" void fortran_at_this_ele_end(
     int &now_at /* 0D_NOT_integer in */,
     int &where_at /* 0D_NOT_integer in */,
     bool &is_at_this_end /* 0D_NOT_logical out */
@@ -320,7 +320,7 @@ extern "C" void fortran_attribute_bookkeeper(
     bool *force_bookkeeping /* 0D_NOT_logical in */
 );
 void attribute_bookkeeper(EleStruct &ele, std::optional<bool> force_bookkeeping = std::nullopt);
-extern "C" bool fortran_attribute_free1(
+extern "C" void fortran_attribute_free1(
     int &ix_ele /* 0D_NOT_integer in */,
     const char *attrib_name /* 0D_NOT_character in */,
     void *lat /* 0D_NOT_type in */,
@@ -342,7 +342,7 @@ Bmad::AttributeFree1 attribute_free(
     std::optional<bool> except_overlay = std::nullopt,
     std::optional<bool> dependent_attribs_free = std::nullopt
 );
-extern "C" bool fortran_attribute_free2(
+extern "C" void fortran_attribute_free2(
     void *ele /* 0D_NOT_type in */,
     const char *attrib_name /* 0D_NOT_character in */,
     bool *err_print_flag /* 0D_NOT_logical in */,
@@ -364,7 +364,7 @@ Bmad::AttributeFree2 attribute_free(
     std::optional<bool> dependent_attribs_free = std::nullopt,
     std::optional<int> ix_attrib = std::nullopt
 );
-extern "C" bool fortran_attribute_free3(
+extern "C" void fortran_attribute_free3(
     int &ix_ele /* 0D_NOT_integer in */,
     int &ix_branch /* 0D_NOT_integer in */,
     const char *attrib_name /* 0D_NOT_character in */,
@@ -388,7 +388,7 @@ Bmad::AttributeFree3 attribute_free(
     std::optional<bool> except_overlay = std::nullopt,
     std::optional<bool> dependent_attribs_free = std::nullopt
 );
-extern "C" bool fortran_attribute_index1(
+extern "C" void fortran_attribute_index1(
     void *ele /* 0D_NOT_type in */,
     const char *name /* 0D_NOT_character in */,
     const char *full_name /* 0D_NOT_character out */,
@@ -406,7 +406,7 @@ Bmad::AttributeIndex1 attribute_index(
     std::optional<bool> can_abbreviate = std::nullopt,
     std::optional<bool> print_error = std::nullopt
 );
-extern "C" bool fortran_attribute_index2(
+extern "C" void fortran_attribute_index2(
     int &key /* 0D_NOT_integer in */,
     const char *name /* 0D_NOT_character in */,
     const char *full_name /* 0D_NOT_character out */,
@@ -424,20 +424,20 @@ Bmad::AttributeIndex2 attribute_index(
     std::optional<bool> can_abbreviate = std::nullopt,
     std::optional<bool> print_error = std::nullopt
 );
-extern "C" bool fortran_attribute_info(
+extern "C" void fortran_attribute_info(
     void *ele /* 0D_NOT_type in */,
     int &ix_att /* 0D_NOT_integer in */,
     void *attrib_info /* 0D_NOT_type out */
 );
 EleAttributeStruct attribute_info(EleStruct &ele, int ix_att);
-extern "C" bool fortran_attribute_name1(
+extern "C" void fortran_attribute_name1(
     int &key /* 0D_NOT_integer in */,
     int &ix_att /* 0D_NOT_integer in */,
     bool *show_private /* 0D_NOT_logical in */,
     const char *attrib_name /* 0D_NOT_character out */
 );
 std::string attribute_name(int key, int ix_att, std::optional<bool> show_private = std::nullopt);
-extern "C" bool fortran_attribute_name2(
+extern "C" void fortran_attribute_name2(
     void *ele /* 0D_NOT_type in */,
     int &ix_att /* 0D_NOT_integer in */,
     bool *show_private /* 0D_NOT_logical in */,
@@ -457,13 +457,13 @@ void attribute_set_bookkeeping(
     bool err_flag,
     optional_ref<AllPointerStruct> attrib_ptr = std::nullopt
 );
-extern "C" bool fortran_attribute_type(
+extern "C" void fortran_attribute_type(
     const char *attrib_name /* 0D_NOT_character in */,
     void *ele /* 0D_NOT_type in */,
     int &attrib_type /* 0D_NOT_integer out */
 );
 int attribute_type(std::string attrib_name, optional_ref<EleStruct> ele = std::nullopt);
-extern "C" bool fortran_attribute_units(
+extern "C" void fortran_attribute_units(
     const char *attrib_name /* 0D_NOT_character in */,
     const char *unrecognized_units /* 0D_NOT_character in */,
     const char *attrib_units /* 0D_NOT_character out */
@@ -487,7 +487,7 @@ bool autoscale_phase_and_amp(
     std::optional<bool> scale_amp = std::nullopt,
     std::optional<bool> call_bookkeeper = std::nullopt
 );
-extern "C" bool fortran_average_twiss(
+extern "C" void fortran_average_twiss(
     double &frac1 /* 0D_NOT_real in */,
     void *twiss1 /* 0D_NOT_type in */,
     void *twiss2 /* 0D_NOT_type inout */,
@@ -545,7 +545,7 @@ FixedArray2D<Real, 6, 6> beam_envelope_ibs(
 extern "C" void
 fortran_beam_equal_beam(void *beam1 /* 0D_NOT_type inout */, void *beam2 /* 0D_NOT_type in */);
 void beam_equal_beam(BeamStruct &beam1, BeamStruct &beam2);
-extern "C" bool fortran_beam_init_setup(
+extern "C" void fortran_beam_init_setup(
     void *beam_init_in /* 0D_NOT_type in */,
     void *ele /* 0D_NOT_type in */,
     int &species /* 0D_NOT_integer in */,
@@ -617,24 +617,24 @@ EmFieldStruct bend_exact_multipole_field(
     std::optional<bool> calc_dfield = std::nullopt,
     std::optional<bool> calc_potential = std::nullopt
 );
-extern "C" bool fortran_bend_length_has_been_set(
+extern "C" void fortran_bend_length_has_been_set(
     void *ele /* 0D_NOT_type in */,
     bool &is_set /* 0D_NOT_logical out */
 );
 bool bend_length_has_been_set(EleStruct &ele);
-extern "C" bool fortran_bend_photon_e_rel_init(
+extern "C" void fortran_bend_photon_e_rel_init(
     double *r_in /* 0D_NOT_real in */,
     double &E_rel /* 0D_NOT_real out */
 );
 double bend_photon_e_rel_init(std::optional<double> r_in = std::nullopt);
-extern "C" bool fortran_bend_photon_energy_integ_prob(
+extern "C" void fortran_bend_photon_energy_integ_prob(
     double &E_photon /* 0D_NOT_real in */,
     double &g_bend /* 0D_NOT_real in */,
     double &gamma /* 0D_NOT_real in */,
     double &integ_prob /* 0D_NOT_real out */
 );
 double bend_photon_energy_integ_prob(double E_photon, double g_bend, double gamma);
-extern "C" bool fortran_bend_photon_energy_normalized_probability(
+extern "C" void fortran_bend_photon_energy_normalized_probability(
     double &E_rel /* 0D_NOT_real in */,
     double &prob /* 0D_NOT_real out */
 );
@@ -673,7 +673,7 @@ extern "C" void fortran_bend_photon_polarization_init(
 );
 CoordStruct
 bend_photon_polarization_init(double g_bend_x, double g_bend_y, double E_rel, double gamma_phi);
-extern "C" bool fortran_bend_photon_vert_angle_init(
+extern "C" void fortran_bend_photon_vert_angle_init(
     double &E_rel /* 0D_NOT_real in */,
     double &gamma /* 0D_NOT_real in */,
     double *r_in /* 0D_NOT_real in */,
@@ -686,7 +686,7 @@ double bend_photon_vert_angle_init(
     std::optional<double> r_in = std::nullopt,
     std::optional<bool> invert = std::nullopt
 );
-extern "C" bool fortran_bend_shift(
+extern "C" void fortran_bend_shift(
     void *position1 /* 0D_NOT_type in */,
     double &g /* 0D_NOT_real in */,
     double &delta_s /* 0D_NOT_real in */,
@@ -704,7 +704,7 @@ Bmad::BendShift bend_shift(
     double delta_s,
     std::optional<double> ref_tilt = std::nullopt
 );
-extern "C" bool fortran_bend_vert_angle_integ_prob(
+extern "C" void fortran_bend_vert_angle_integ_prob(
     double &vert_angle /* 0D_NOT_real in */,
     double &E_rel /* 0D_NOT_real in */,
     double &gamma /* 0D_NOT_real in */,
@@ -834,7 +834,7 @@ extern "C" void fortran_branch_equal_branch(
     void *branch2 /* 0D_NOT_type in */
 );
 void branch_equal_branch(BranchStruct &branch1, BranchStruct &branch2);
-extern "C" bool
+extern "C" void
 fortran_branch_name(void *branch /* 0D_NOT_type in */, const char *name /* 0D_NOT_character out */);
 std::string branch_name(BranchStruct &branch);
 extern "C" void fortran_branch_to_ptc_m_u(void *branch /* 0D_NOT_type inout */);
@@ -1167,7 +1167,7 @@ extern "C" void fortran_cimp1(
     double &lambda /* 0D_NOT_real in */
 );
 IbsStruct cimp1(EleStruct &ele, double coulomb_log, double lambda);
-extern "C" bool fortran_classical_radius(
+extern "C" void fortran_classical_radius(
     int &species /* 0D_NOT_integer in */,
     double &radius /* 0D_NOT_real out */
 );
@@ -1213,7 +1213,7 @@ Bmad::ClosedOrbitFromTracking closed_orbit_from_tracking(
     std::optional<FArray1D<Real>> eps_abs = std::nullopt,
     optional_ref<CoordStruct> init_guess = std::nullopt
 );
-extern "C" bool fortran_cmplx_re_str(
+extern "C" void fortran_cmplx_re_str(
     std::complex<double> &cmp /* 0D_NOT_complex in */,
     const char *str_out /* 0D_NOT_character out */
 );
@@ -1228,13 +1228,13 @@ extern "C" void fortran_combine_consecutive_elements(
 bool combine_consecutive_elements(LatStruct &lat);
 extern "C" void fortran_complex_taylor_clean(void *complex_taylor /* 0D_NOT_type inout */);
 void complex_taylor_clean(ComplexTaylorStruct &complex_taylor);
-extern "C" bool fortran_complex_taylor_coef1(
+extern "C" void fortran_complex_taylor_coef1(
     void *complex_taylor /* 0D_NOT_type in */,
     Bmad::array_descriptor_t &exp /* 1D_NOT_integer in */,
     std::complex<double> &coef /* 0D_NOT_complex out */
 );
 std::complex<double> complex_taylor_coef(ComplexTaylorStruct &complex_taylor, FArray1D<Int> &exp);
-extern "C" bool fortran_complex_taylor_coef2(
+extern "C" void fortran_complex_taylor_coef2(
     void *complex_taylor /* 0D_NOT_type in */,
     int *i1 /* 0D_NOT_integer in */,
     int *i2 /* 0D_NOT_integer in */,
@@ -1270,7 +1270,7 @@ void complex_taylor_equal_complex_taylor(
     ComplexTaylorStruct &complex_taylor1,
     ComplexTaylorStruct &complex_taylor2
 );
-extern "C" bool fortran_complex_taylor_exponent_index(
+extern "C" void fortran_complex_taylor_exponent_index(
     Bmad::array_descriptor_t &expn /* 1D_NOT_integer in */,
     int &index /* 0D_NOT_integer out */
 );
@@ -1524,13 +1524,13 @@ void converter_distribution_parser(
 extern "C" void
 fortran_coord_equal_coord(void *coord1 /* 0D_NOT_type out */, void *coord2 /* 0D_NOT_type in */);
 CoordStruct coord_equal_coord(CoordStruct &coord2);
-extern "C" bool fortran_coord_state_name(
+extern "C" void fortran_coord_state_name(
     int &coord_state /* 0D_NOT_integer in */,
     bool *one_word /* 0D_NOT_logical in */,
     const char *state_str /* 0D_NOT_character out */
 );
 std::string coord_state_name(int coord_state, std::optional<bool> one_word = std::nullopt);
-extern "C" bool fortran_coords_body_to_local(
+extern "C" void fortran_coords_body_to_local(
     void *body_position /* 0D_NOT_type in */,
     void *ele /* 0D_NOT_type in */,
     Bmad::array_descriptor_t &w_mat /* 2D_NOT_real out */,
@@ -1546,7 +1546,7 @@ Bmad::CoordsBodyToLocal coords_body_to_local(
     EleStruct &ele,
     std::optional<bool> calculate_angles = std::nullopt
 );
-extern "C" bool fortran_coords_body_to_rel_exit(
+extern "C" void fortran_coords_body_to_rel_exit(
     void *body_position /* 0D_NOT_type in */,
     void *ele /* 0D_NOT_type in */,
     Bmad::array_descriptor_t &w_mat /* 2D_NOT_real out */,
@@ -1562,7 +1562,7 @@ Bmad::CoordsBodyToRelExit coords_body_to_rel_exit(
     EleStruct &ele,
     std::optional<bool> calculate_angles = std::nullopt
 );
-extern "C" bool fortran_coords_curvilinear_to_floor(
+extern "C" void fortran_coords_curvilinear_to_floor(
     Bmad::array_descriptor_t &xys /* 1D_NOT_real in */,
     void *branch /* 0D_NOT_type in */,
     bool &err_flag /* 0D_NOT_logical out */,
@@ -1574,7 +1574,7 @@ struct CoordsCurvilinearToFloor {
 };
 Bmad::CoordsCurvilinearToFloor
 coords_curvilinear_to_floor(FixedArray1D<Real, 3> xys, BranchStruct &branch);
-extern "C" bool fortran_coords_floor_to_curvilinear(
+extern "C" void fortran_coords_floor_to_curvilinear(
     void *floor_coords /* 0D_NOT_type in */,
     void *ele0 /* 0D_NOT_type in */,
     void *ele1 /* 0D_PTR_type out */,
@@ -1590,7 +1590,7 @@ struct CoordsFloorToCurvilinear {
 };
 Bmad::CoordsFloorToCurvilinear
 coords_floor_to_curvilinear(FloorPositionStruct &floor_coords, EleStruct &ele0);
-extern "C" bool fortran_coords_floor_to_local_curvilinear(
+extern "C" void fortran_coords_floor_to_local_curvilinear(
     void *global_position /* 0D_NOT_type in */,
     void *ele /* 0D_NOT_type in */,
     int &status /* 0D_NOT_integer out */,
@@ -1608,7 +1608,7 @@ Bmad::CoordsFloorToLocalCurvilinear coords_floor_to_local_curvilinear(
     EleStruct &ele,
     std::optional<int> relative_to = std::nullopt
 );
-extern "C" bool fortran_coords_floor_to_relative(
+extern "C" void fortran_coords_floor_to_relative(
     void *floor0 /* 0D_NOT_type in */,
     void *global_position /* 0D_NOT_type in */,
     bool *calculate_angles /* 0D_NOT_logical in */,
@@ -1621,7 +1621,7 @@ FloorPositionStruct coords_floor_to_relative(
     std::optional<bool> calculate_angles = std::nullopt,
     std::optional<bool> is_delta_position = std::nullopt
 );
-extern "C" bool fortran_coords_local_curvilinear_to_body(
+extern "C" void fortran_coords_local_curvilinear_to_body(
     void *local_position /* 0D_NOT_type in */,
     void *ele /* 0D_NOT_type in */,
     Bmad::array_descriptor_t &w_mat /* 2D_NOT_real out */,
@@ -1637,7 +1637,7 @@ Bmad::CoordsLocalCurvilinearToBody coords_local_curvilinear_to_body(
     EleStruct &ele,
     std::optional<bool> calculate_angles = std::nullopt
 );
-extern "C" bool fortran_coords_local_curvilinear_to_floor(
+extern "C" void fortran_coords_local_curvilinear_to_floor(
     void *local_position /* 0D_NOT_type in */,
     void *ele /* 0D_NOT_type in */,
     bool *in_body_frame /* 0D_NOT_logical in */,
@@ -1659,7 +1659,7 @@ Bmad::CoordsLocalCurvilinearToFloor coords_local_curvilinear_to_floor(
     std::optional<int> end_origin = std::nullopt,
     std::optional<bool> downstream_dir_ref = std::nullopt
 );
-extern "C" bool fortran_coords_relative_to_floor(
+extern "C" void fortran_coords_relative_to_floor(
     void *floor0 /* 0D_NOT_type in */,
     Bmad::array_descriptor_t &dr /* 1D_NOT_real in */,
     double *theta /* 0D_NOT_real in */,
@@ -1674,7 +1674,7 @@ FloorPositionStruct coords_relative_to_floor(
     std::optional<double> phi = std::nullopt,
     std::optional<double> psi = std::nullopt
 );
-extern "C" bool fortran_cos_phi(
+extern "C" void fortran_cos_phi(
     double &sigma /* 0D_NOT_real in */,
     double &t /* 0D_NOT_real in */,
     double &phi /* 0D_NOT_real in */,
@@ -1682,7 +1682,7 @@ extern "C" bool fortran_cos_phi(
     double &cphi /* 0D_NOT_real out */
 );
 double cos_phi(double sigma, double t, double phi, DiffuseParamStruct &d_param);
-extern "C" bool fortran_coulombfun(
+extern "C" void fortran_coulombfun(
     double &u /* 0D_NOT_real in */,
     double &v /* 0D_NOT_real in */,
     double &w /* 0D_NOT_real in */,
@@ -1881,7 +1881,7 @@ struct Cumulr {
   double df;
 };
 Bmad::Cumulr cumulr(double phi, int status);
-extern "C" bool fortran_custom_attribute_ubound_index(
+extern "C" void fortran_custom_attribute_ubound_index(
     int &ele_class /* 0D_NOT_integer in */,
     int &ix_ubound /* 0D_NOT_integer out */
 );
@@ -1909,7 +1909,7 @@ Bmad::DIntegral d_integral(double x, int status);
 
 // Skipped unusable routine damap_equal_bmad_taylor:
 // - Untranslated type: damap (0D)
-extern "C" bool fortran_damping_matrix_d(
+extern "C" void fortran_damping_matrix_d(
     double &gamma /* 0D_NOT_real in */,
     double &g_tot /* 0D_NOT_real in */,
     double &B0 /* 0D_NOT_real in */,
@@ -1920,7 +1920,7 @@ extern "C" bool fortran_damping_matrix_d(
 );
 FixedArray2D<Real, 6, 6>
 damping_matrix_d(double gamma, double g_tot, double B0, double B1, double delta, int species);
-extern "C" bool fortran_ddz_calc_csr(
+extern "C" void fortran_ddz_calc_csr(
     double &s_chord_source /* 0D_NOT_real in */,
     int &status /* 0D_NOT_integer in */,
     double &ddz_this /* 0D_NOT_real out */
@@ -1945,7 +1945,7 @@ extern "C" void fortran_deallocate_expression_tree(void *tree /* 0D_NOT_type ino
 void deallocate_expression_tree(ExpressionTreeStruct &tree);
 extern "C" void fortran_deallocate_lat_pointers(void *lat /* 0D_NOT_type inout */);
 void deallocate_lat_pointers(LatStruct &lat);
-extern "C" bool fortran_default_tracking_species(
+extern "C" void fortran_default_tracking_species(
     void *param /* 0D_NOT_type in */,
     int &species /* 0D_NOT_integer out */
 );
@@ -1971,26 +1971,26 @@ Mesh3dStruct deposit_particles(
     std::optional<double> mesh_growth_factor = std::nullopt,
     std::optional<double> mesh_shrink_factor = std::nullopt
 );
-extern "C" bool fortran_detector_pixel_pt(
+extern "C" void fortran_detector_pixel_pt(
     void *orbit /* 0D_NOT_type in */,
     void *ele /* 0D_NOT_type in */,
     Bmad::array_descriptor_t &ix_pix /* 1D_NOT_integer out */
 );
 FixedArray1D<Int, 2> detector_pixel_pt(CoordStruct &orbit, EleStruct &ele);
-extern "C" bool fortran_diffraction_plate_or_mask_hit_spot(
+extern "C" void fortran_diffraction_plate_or_mask_hit_spot(
     void *ele /* 0D_NOT_type in */,
     void *orbit /* 0D_NOT_type in */,
     int &ix_section /* 0D_NOT_integer out */
 );
 int diffraction_plate_or_mask_hit_spot(EleStruct &ele, CoordStruct &orbit);
-extern "C" bool fortran_diffusion_matrix_b(
+extern "C" void fortran_diffusion_matrix_b(
     double &gamma /* 0D_NOT_real in */,
     double &g_tot /* 0D_NOT_real in */,
     int &species /* 0D_NOT_integer in */,
     Bmad::array_descriptor_t &mat /* 2D_NOT_real out */
 );
 FixedArray2D<Real, 6, 6> diffusion_matrix_b(double gamma, double g_tot, int species);
-extern "C" bool fortran_distance_to_aperture(
+extern "C" void fortran_distance_to_aperture(
     void *orbit /* 0D_NOT_type in */,
     int &particle_at /* 0D_NOT_integer in */,
     void *ele /* 0D_NOT_type in */,
@@ -2008,7 +2008,7 @@ Bmad::DistanceToAperture distance_to_aperture(CoordStruct &orbit, int particle_a
 extern "C" void
 fortran_do_mode_flip(void *ele /* 0D_NOT_type inout */, bool &err_flag /* 0D_NOT_logical out */);
 bool do_mode_flip(EleStruct &ele);
-extern "C" bool fortran_dpc_given_de(
+extern "C" void fortran_dpc_given_de(
     double &pc_old /* 0D_NOT_real in */,
     double &mass /* 0D_NOT_real in */,
     double &dE /* 0D_NOT_real in */,
@@ -2046,7 +2046,7 @@ extern "C" void fortran_drift_particle_to_t(
     void *branch /* 0D_NOT_type in */
 );
 void drift_particle_to_t(CoordStruct &p, double t, BranchStruct &branch);
-extern "C" bool fortran_dspline_len(
+extern "C" void fortran_dspline_len(
     double &s_chord0 /* 0D_NOT_real in */,
     double &s_chord1 /* 0D_NOT_real in */,
     void *spline /* 0D_NOT_type in */,
@@ -2097,7 +2097,7 @@ ApertureScanStructAlloc1D dynamic_aperture_scan(
 
 // Skipped unusable routine dz_tune_func:
 // - Routine module in configuration skip list
-extern "C" bool fortran_e_accel_field(
+extern "C" void fortran_e_accel_field(
     void *ele /* 0D_NOT_type in */,
     int &voltage_or_gradient /* 0D_NOT_integer in */,
     bool *bmad_standard_tracking /* 0D_NOT_logical in */,
@@ -2108,7 +2108,7 @@ double e_accel_field(
     int voltage_or_gradient,
     std::optional<bool> bmad_standard_tracking = std::nullopt
 );
-extern "C" bool fortran_e_crit_photon(
+extern "C" void fortran_e_crit_photon(
     double &gamma /* 0D_NOT_real in */,
     double &g_bend /* 0D_NOT_real in */,
     double &E_crit /* 0D_NOT_real out */
@@ -2161,7 +2161,7 @@ extern "C" void fortran_ele_equals_ele(
 EleStruct ele_equals_ele(EleStruct &ele_in, bool update_nametable);
 extern "C" void fortran_ele_finalizer(void *ele /* 0D_NOT_type inout */);
 void ele_finalizer(EleStruct &ele);
-extern "C" bool fortran_ele_full_name(
+extern "C" void fortran_ele_full_name(
     void *ele /* 0D_NOT_type in */,
     const char *template_ /* 0D_NOT_character in */,
     const char *str /* 0D_ALLOC_character out */
@@ -2183,37 +2183,37 @@ FloorPositionStruct ele_geometry(
 
 // Skipped unusable routine ele_geometry_hook_def:
 // - Routine in configuration skip list
-extern "C" bool fortran_ele_geometry_with_misalignments(
+extern "C" void fortran_ele_geometry_with_misalignments(
     void *ele /* 0D_NOT_type in */,
     double *len_scale /* 0D_NOT_real in */,
     void *floor /* 0D_NOT_type out */
 );
 FloorPositionStruct
 ele_geometry_with_misalignments(EleStruct &ele, std::optional<double> len_scale = std::nullopt);
-extern "C" bool fortran_ele_has_constant_ds_dt_ref(
+extern "C" void fortran_ele_has_constant_ds_dt_ref(
     void *ele /* 0D_NOT_type in */,
     bool &is_const /* 0D_NOT_logical out */
 );
 bool ele_has_constant_ds_dt_ref(EleStruct &ele);
-extern "C" bool fortran_ele_has_nonzero_kick(
+extern "C" void fortran_ele_has_nonzero_kick(
     void *ele /* 0D_NOT_type inout */,
     bool &has_kick /* 0D_NOT_logical out */
 );
 bool ele_has_nonzero_kick(EleStruct &ele);
-extern "C" bool fortran_ele_has_nonzero_offset(
+extern "C" void fortran_ele_has_nonzero_offset(
     void *ele /* 0D_NOT_type in */,
     bool &has_offset /* 0D_NOT_logical out */
 );
 bool ele_has_nonzero_offset(EleStruct &ele);
-extern "C" bool fortran_ele_is_monitor(
+extern "C" void fortran_ele_is_monitor(
     void *ele /* 0D_NOT_type in */,
     bool *print_warning /* 0D_NOT_logical in */,
     bool &is_monitor /* 0D_NOT_logical out */
 );
 bool ele_is_monitor(EleStruct &ele, std::optional<bool> print_warning = std::nullopt);
-extern "C" bool fortran_ele_loc(void *ele /* 0D_NOT_type in */, void *loc /* 0D_NOT_type out */);
+extern "C" void fortran_ele_loc(void *ele /* 0D_NOT_type in */, void *loc /* 0D_NOT_type out */);
 LatEleLocStruct ele_loc(EleStruct &ele);
-extern "C" bool fortran_ele_loc_name(
+extern "C" void fortran_ele_loc_name(
     void *ele /* 0D_NOT_type in */,
     bool *show_branch0 /* 0D_NOT_logical in */,
     const char *parens /* 0D_NOT_character in */,
@@ -2234,7 +2234,7 @@ struct EleMisalignmentLSCalc {
   FixedArray2D<Real, 3, 3> S_mis;
 };
 Bmad::EleMisalignmentLSCalc ele_misalignment_l_s_calc(EleStruct &ele);
-extern "C" bool
+extern "C" void
 fortran_ele_nametable_index(void *ele /* 0D_NOT_type in */, int &ix_nt /* 0D_NOT_integer out */);
 int ele_nametable_index(EleStruct &ele);
 extern "C" void
@@ -2254,7 +2254,7 @@ void ele_reference_energy_correction(
     std::optional<FixedArray2D<Real, 6, 6>> mat6 = std::nullopt,
     std::optional<bool> make_matrix = std::nullopt
 );
-extern "C" bool fortran_ele_rf_step_index(
+extern "C" void fortran_ele_rf_step_index(
     double &E_ref /* 0D_NOT_real in */,
     double &s_rel /* 0D_NOT_real in */,
     void *ele /* 0D_NOT_type in */,
@@ -2323,13 +2323,13 @@ Bmad::EleToTaylor ele_to_taylor(
     std::optional<bool> taylor_map_includes_offsets = std::nullopt,
     std::optional<bool> include_damping = std::nullopt
 );
-extern "C" bool fortran_ele_unique_name(
+extern "C" void fortran_ele_unique_name(
     void *ele /* 0D_NOT_type in */,
     void *order /* 0D_NOT_type in */,
     const char *unique_name /* 0D_NOT_character out */
 );
 std::string ele_unique_name(EleStruct &ele, LatEleOrderStruct &order);
-extern "C" bool fortran_ele_value_has_changed(
+extern "C" void fortran_ele_value_has_changed(
     void *ele /* 0D_NOT_type inout */,
     Bmad::array_descriptor_t &list /* 1D_NOT_integer in */,
     Bmad::array_descriptor_t &abs_tol /* 1D_NOT_real in */,
@@ -2364,7 +2364,7 @@ struct ElecMultipoleField {
   bool compute_dE;
 };
 Bmad::ElecMultipoleField elec_multipole_field(double a, double b, int n, CoordStruct &coord);
-extern "C" bool fortran_element_at_s_branch(
+extern "C" void fortran_element_at_s_branch(
     void *branch /* 0D_NOT_type in */,
     double &s /* 0D_NOT_real in */,
     bool &choose_max /* 0D_NOT_logical in */,
@@ -2386,7 +2386,7 @@ Bmad::ElementAtSBranch element_at_s(
     bool choose_max,
     std::optional<bool> print_err = std::nullopt
 );
-extern "C" bool fortran_element_at_s_lat(
+extern "C" void fortran_element_at_s_lat(
     void *lat /* 0D_NOT_type in */,
     double &s /* 0D_NOT_real in */,
     bool &choose_max /* 0D_NOT_logical in */,
@@ -2507,7 +2507,7 @@ FixedArray1D<Real, 10> em_field_kick_vector_time(
     std::optional<bool> print_err = std::nullopt,
     optional_ref<EmFieldStruct> extra_field = std::nullopt
 );
-extern "C" bool fortran_em_field_plus_em_field(
+extern "C" void fortran_em_field_plus_em_field(
     void *field1 /* 0D_NOT_type in */,
     void *field2 /* 0D_NOT_type in */,
     void *field_tot /* 0D_NOT_type out */
@@ -2531,13 +2531,13 @@ Bmad::Emit6d emit_6d(
     bool include_opening_angle,
     std::optional<CoordStructArray1D> closed_orbit = std::nullopt
 );
-extern "C" bool fortran_energy_func(
+extern "C" void fortran_energy_func(
     double &integ_prob /* 0D_NOT_real in */,
     int &status /* 0D_NOT_integer in */,
     double &dE /* 0D_NOT_real out */
 );
 double energy_func(double integ_prob, int status);
-extern "C" bool fortran_entering_element(
+extern "C" void fortran_entering_element(
     void *orbit /* 0D_NOT_type in */,
     int &particle_at /* 0D_NOT_integer in */,
     bool &is_entering /* 0D_NOT_logical out */
@@ -2583,571 +2583,571 @@ Bmad::EnvelopeRadintsIbs envelope_radints_ibs(
     double npart,
     int species
 );
-extern "C" bool fortran_eq_ac_kicker(
+extern "C" void fortran_eq_ac_kicker(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_ac_kicker(AcKickerStruct &f1, AcKickerStruct &f2);
-extern "C" bool fortran_eq_ac_kicker_freq(
+extern "C" void fortran_eq_ac_kicker_freq(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_ac_kicker_freq(AcKickerFreqStruct &f1, AcKickerFreqStruct &f2);
-extern "C" bool fortran_eq_ac_kicker_time(
+extern "C" void fortran_eq_ac_kicker_time(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_ac_kicker_time(AcKickerTimeStruct &f1, AcKickerTimeStruct &f2);
-extern "C" bool fortran_eq_anormal_mode(
+extern "C" void fortran_eq_anormal_mode(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_anormal_mode(AnormalModeStruct &f1, AnormalModeStruct &f2);
-extern "C" bool fortran_eq_aperture_param(
+extern "C" void fortran_eq_aperture_param(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_aperture_param(ApertureParamStruct &f1, ApertureParamStruct &f2);
-extern "C" bool fortran_eq_aperture_point(
+extern "C" void fortran_eq_aperture_point(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_aperture_point(AperturePointStruct &f1, AperturePointStruct &f2);
-extern "C" bool fortran_eq_aperture_scan(
+extern "C" void fortran_eq_aperture_scan(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_aperture_scan(ApertureScanStruct &f1, ApertureScanStruct &f2);
-extern "C" bool fortran_eq_beam(
+extern "C" void fortran_eq_beam(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_beam(BeamStruct &f1, BeamStruct &f2);
-extern "C" bool fortran_eq_beam_init(
+extern "C" void fortran_eq_beam_init(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_beam_init(BeamInitStruct &f1, BeamInitStruct &f2);
-extern "C" bool fortran_eq_bmad_common(
+extern "C" void fortran_eq_bmad_common(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_bmad_common(BmadCommonStruct &f1, BmadCommonStruct &f2);
-extern "C" bool fortran_eq_bookkeeping_state(
+extern "C" void fortran_eq_bookkeeping_state(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_bookkeeping_state(BookkeepingStateStruct &f1, BookkeepingStateStruct &f2);
-extern "C" bool fortran_eq_bpm_phase_coupling(
+extern "C" void fortran_eq_bpm_phase_coupling(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_bpm_phase_coupling(BpmPhaseCouplingStruct &f1, BpmPhaseCouplingStruct &f2);
-extern "C" bool fortran_eq_branch(
+extern "C" void fortran_eq_branch(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_branch(BranchStruct &f1, BranchStruct &f2);
-extern "C" bool fortran_eq_bunch(
+extern "C" void fortran_eq_bunch(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_bunch(BunchStruct &f1, BunchStruct &f2);
-extern "C" bool fortran_eq_bunch_params(
+extern "C" void fortran_eq_bunch_params(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_bunch_params(BunchParamsStruct &f1, BunchParamsStruct &f2);
-extern "C" bool fortran_eq_cartesian_map(
+extern "C" void fortran_eq_cartesian_map(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_cartesian_map(CartesianMapStruct &f1, CartesianMapStruct &f2);
-extern "C" bool fortran_eq_cartesian_map_term(
+extern "C" void fortran_eq_cartesian_map_term(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_cartesian_map_term(CartesianMapTermStruct &f1, CartesianMapTermStruct &f2);
-extern "C" bool fortran_eq_cartesian_map_term1(
+extern "C" void fortran_eq_cartesian_map_term1(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_cartesian_map_term1(CartesianMapTerm1Struct &f1, CartesianMapTerm1Struct &f2);
-extern "C" bool fortran_eq_complex_taylor(
+extern "C" void fortran_eq_complex_taylor(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_complex_taylor(ComplexTaylorStruct &f1, ComplexTaylorStruct &f2);
-extern "C" bool fortran_eq_complex_taylor_term(
+extern "C" void fortran_eq_complex_taylor_term(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_complex_taylor_term(ComplexTaylorTermStruct &f1, ComplexTaylorTermStruct &f2);
-extern "C" bool fortran_eq_control(
+extern "C" void fortran_eq_control(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_control(ControlStruct &f1, ControlStruct &f2);
-extern "C" bool fortran_eq_control_ramp1(
+extern "C" void fortran_eq_control_ramp1(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_control_ramp1(ControlRamp1Struct &f1, ControlRamp1Struct &f2);
-extern "C" bool fortran_eq_control_var1(
+extern "C" void fortran_eq_control_var1(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_control_var1(ControlVar1Struct &f1, ControlVar1Struct &f2);
-extern "C" bool fortran_eq_controller(
+extern "C" void fortran_eq_controller(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_controller(ControllerStruct &f1, ControllerStruct &f2);
-extern "C" bool fortran_eq_coord(
+extern "C" void fortran_eq_coord(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_coord(CoordStruct &f1, CoordStruct &f2);
-extern "C" bool fortran_eq_coord_array(
+extern "C" void fortran_eq_coord_array(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_coord_array(CoordArrayStruct &f1, CoordArrayStruct &f2);
-extern "C" bool fortran_eq_cylindrical_map(
+extern "C" void fortran_eq_cylindrical_map(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_cylindrical_map(CylindricalMapStruct &f1, CylindricalMapStruct &f2);
-extern "C" bool fortran_eq_cylindrical_map_term(
+extern "C" void fortran_eq_cylindrical_map_term(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_cylindrical_map_term(CylindricalMapTermStruct &f1, CylindricalMapTermStruct &f2);
-extern "C" bool fortran_eq_cylindrical_map_term1(
+extern "C" void fortran_eq_cylindrical_map_term1(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_cylindrical_map_term1(CylindricalMapTerm1Struct &f1, CylindricalMapTerm1Struct &f2);
-extern "C" bool fortran_eq_ele(
+extern "C" void fortran_eq_ele(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_ele(EleStruct &f1, EleStruct &f2);
-extern "C" bool fortran_eq_ellipse_beam_init(
+extern "C" void fortran_eq_ellipse_beam_init(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_ellipse_beam_init(EllipseBeamInitStruct &f1, EllipseBeamInitStruct &f2);
-extern "C" bool fortran_eq_em_field(
+extern "C" void fortran_eq_em_field(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_em_field(EmFieldStruct &f1, EmFieldStruct &f2);
-extern "C" bool fortran_eq_expression_atom(
+extern "C" void fortran_eq_expression_atom(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_expression_atom(ExpressionAtomStruct &f1, ExpressionAtomStruct &f2);
-extern "C" bool fortran_eq_floor_position(
+extern "C" void fortran_eq_floor_position(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_floor_position(FloorPositionStruct &f1, FloorPositionStruct &f2);
-extern "C" bool fortran_eq_gen_grad_curve(
+extern "C" void fortran_eq_gen_grad_curve(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_gen_grad_curve(GenGradCurveStruct &f1, GenGradCurveStruct &f2);
-extern "C" bool fortran_eq_gen_gradients(
+extern "C" void fortran_eq_gen_gradients(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_gen_gradients(GenGradientsStruct &f1, GenGradientsStruct &f2);
-extern "C" bool fortran_eq_gg_taylor(
+extern "C" void fortran_eq_gg_taylor(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_gg_taylor(GgTaylorStruct &f1, GgTaylorStruct &f2);
-extern "C" bool fortran_eq_gg_taylor_term(
+extern "C" void fortran_eq_gg_taylor_term(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_gg_taylor_term(GgTaylorTermStruct &f1, GgTaylorTermStruct &f2);
-extern "C" bool fortran_eq_grid_beam_init(
+extern "C" void fortran_eq_grid_beam_init(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_grid_beam_init(GridBeamInitStruct &f1, GridBeamInitStruct &f2);
-extern "C" bool fortran_eq_grid_field(
+extern "C" void fortran_eq_grid_field(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_grid_field(GridFieldStruct &f1, GridFieldStruct &f2);
-extern "C" bool fortran_eq_grid_field_pt(
+extern "C" void fortran_eq_grid_field_pt(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_grid_field_pt(GridFieldPtStruct &f1, GridFieldPtStruct &f2);
-extern "C" bool fortran_eq_grid_field_pt1(
+extern "C" void fortran_eq_grid_field_pt1(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_grid_field_pt1(GridFieldPt1Struct &f1, GridFieldPt1Struct &f2);
-extern "C" bool fortran_eq_high_energy_space_charge(
+extern "C" void fortran_eq_high_energy_space_charge(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_high_energy_space_charge(HighEnergySpaceChargeStruct &f1, HighEnergySpaceChargeStruct &f2);
-extern "C" bool fortran_eq_interval1_coef(
+extern "C" void fortran_eq_interval1_coef(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_interval1_coef(Interval1CoefStruct &f1, Interval1CoefStruct &f2);
-extern "C" bool fortran_eq_kv_beam_init(
+extern "C" void fortran_eq_kv_beam_init(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_kv_beam_init(KvBeamInitStruct &f1, KvBeamInitStruct &f2);
-extern "C" bool fortran_eq_lat(
+extern "C" void fortran_eq_lat(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_lat(LatStruct &f1, LatStruct &f2);
-extern "C" bool fortran_eq_lat_ele_loc(
+extern "C" void fortran_eq_lat_ele_loc(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_lat_ele_loc(LatEleLocStruct &f1, LatEleLocStruct &f2);
-extern "C" bool fortran_eq_lat_param(
+extern "C" void fortran_eq_lat_param(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_lat_param(LatParamStruct &f1, LatParamStruct &f2);
-extern "C" bool fortran_eq_linac_normal_mode(
+extern "C" void fortran_eq_linac_normal_mode(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_linac_normal_mode(LinacNormalModeStruct &f1, LinacNormalModeStruct &f2);
-extern "C" bool fortran_eq_mode3(
+extern "C" void fortran_eq_mode3(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_mode3(Mode3Struct &f1, Mode3Struct &f2);
-extern "C" bool fortran_eq_mode_info(
+extern "C" void fortran_eq_mode_info(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_mode_info(ModeInfoStruct &f1, ModeInfoStruct &f2);
-extern "C" bool fortran_eq_normal_modes(
+extern "C" void fortran_eq_normal_modes(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_normal_modes(NormalModesStruct &f1, NormalModesStruct &f2);
-extern "C" bool fortran_eq_photon_element(
+extern "C" void fortran_eq_photon_element(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_photon_element(PhotonElementStruct &f1, PhotonElementStruct &f2);
-extern "C" bool fortran_eq_photon_material(
+extern "C" void fortran_eq_photon_material(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_photon_material(PhotonMaterialStruct &f1, PhotonMaterialStruct &f2);
-extern "C" bool fortran_eq_photon_reflect_surface(
+extern "C" void fortran_eq_photon_reflect_surface(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_photon_reflect_surface(PhotonReflectSurfaceStruct &f1, PhotonReflectSurfaceStruct &f2);
-extern "C" bool fortran_eq_photon_reflect_table(
+extern "C" void fortran_eq_photon_reflect_table(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_photon_reflect_table(PhotonReflectTableStruct &f1, PhotonReflectTableStruct &f2);
-extern "C" bool fortran_eq_photon_target(
+extern "C" void fortran_eq_photon_target(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_photon_target(PhotonTargetStruct &f1, PhotonTargetStruct &f2);
-extern "C" bool fortran_eq_pixel_detec(
+extern "C" void fortran_eq_pixel_detec(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_pixel_detec(PixelDetecStruct &f1, PixelDetecStruct &f2);
-extern "C" bool fortran_eq_pixel_pt(
+extern "C" void fortran_eq_pixel_pt(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_pixel_pt(PixelPtStruct &f1, PixelPtStruct &f2);
-extern "C" bool fortran_eq_pre_tracker(
+extern "C" void fortran_eq_pre_tracker(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_pre_tracker(PreTrackerStruct &f1, PreTrackerStruct &f2);
-extern "C" bool fortran_eq_rad_int1(
+extern "C" void fortran_eq_rad_int1(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_rad_int1(RadInt1Struct &f1, RadInt1Struct &f2);
-extern "C" bool fortran_eq_rad_int_all_ele(
+extern "C" void fortran_eq_rad_int_all_ele(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_rad_int_all_ele(RadIntAllEleStruct &f1, RadIntAllEleStruct &f2);
-extern "C" bool fortran_eq_rad_int_branch(
+extern "C" void fortran_eq_rad_int_branch(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_rad_int_branch(RadIntBranchStruct &f1, RadIntBranchStruct &f2);
-extern "C" bool fortran_eq_rad_map(
+extern "C" void fortran_eq_rad_map(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_rad_map(RadMapStruct &f1, RadMapStruct &f2);
-extern "C" bool fortran_eq_rad_map_ele(
+extern "C" void fortran_eq_rad_map_ele(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_rad_map_ele(RadMapEleStruct &f1, RadMapEleStruct &f2);
-extern "C" bool fortran_eq_ramper_lord(
+extern "C" void fortran_eq_ramper_lord(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_ramper_lord(RamperLordStruct &f1, RamperLordStruct &f2);
-extern "C" bool fortran_eq_space_charge_common(
+extern "C" void fortran_eq_space_charge_common(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_space_charge_common(SpaceChargeCommonStruct &f1, SpaceChargeCommonStruct &f2);
-extern "C" bool fortran_eq_spin_polar(
+extern "C" void fortran_eq_spin_polar(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_spin_polar(SpinPolarStruct &f1, SpinPolarStruct &f2);
-extern "C" bool fortran_eq_spline(
+extern "C" void fortran_eq_spline(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_spline(SplineStruct &f1, SplineStruct &f2);
-extern "C" bool fortran_eq_strong_beam(
+extern "C" void fortran_eq_strong_beam(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_strong_beam(StrongBeamStruct &f1, StrongBeamStruct &f2);
-extern "C" bool fortran_eq_surface_curvature(
+extern "C" void fortran_eq_surface_curvature(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_surface_curvature(SurfaceCurvatureStruct &f1, SurfaceCurvatureStruct &f2);
-extern "C" bool fortran_eq_surface_displacement(
+extern "C" void fortran_eq_surface_displacement(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_surface_displacement(SurfaceDisplacementStruct &f1, SurfaceDisplacementStruct &f2);
-extern "C" bool fortran_eq_surface_displacement_pt(
+extern "C" void fortran_eq_surface_displacement_pt(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_surface_displacement_pt(SurfaceDisplacementPtStruct &f1, SurfaceDisplacementPtStruct &f2);
-extern "C" bool fortran_eq_surface_h_misalign(
+extern "C" void fortran_eq_surface_h_misalign(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_surface_h_misalign(SurfaceHMisalignStruct &f1, SurfaceHMisalignStruct &f2);
-extern "C" bool fortran_eq_surface_h_misalign_pt(
+extern "C" void fortran_eq_surface_h_misalign_pt(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_surface_h_misalign_pt(SurfaceHMisalignPtStruct &f1, SurfaceHMisalignPtStruct &f2);
-extern "C" bool fortran_eq_surface_segmented(
+extern "C" void fortran_eq_surface_segmented(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_surface_segmented(SurfaceSegmentedStruct &f1, SurfaceSegmentedStruct &f2);
-extern "C" bool fortran_eq_surface_segmented_pt(
+extern "C" void fortran_eq_surface_segmented_pt(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_surface_segmented_pt(SurfaceSegmentedPtStruct &f1, SurfaceSegmentedPtStruct &f2);
-extern "C" bool fortran_eq_target_point(
+extern "C" void fortran_eq_target_point(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_target_point(TargetPointStruct &f1, TargetPointStruct &f2);
-extern "C" bool fortran_eq_taylor(
+extern "C" void fortran_eq_taylor(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_taylor(TaylorStruct &f1, TaylorStruct &f2);
-extern "C" bool fortran_eq_taylor_term(
+extern "C" void fortran_eq_taylor_term(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_taylor_term(TaylorTermStruct &f1, TaylorTermStruct &f2);
-extern "C" bool fortran_eq_track(
+extern "C" void fortran_eq_track(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_track(TrackStruct &f1, TrackStruct &f2);
-extern "C" bool fortran_eq_track_point(
+extern "C" void fortran_eq_track_point(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_track_point(TrackPointStruct &f1, TrackPointStruct &f2);
-extern "C" bool fortran_eq_twiss(
+extern "C" void fortran_eq_twiss(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_twiss(TwissStruct &f1, TwissStruct &f2);
-extern "C" bool fortran_eq_wake(
+extern "C" void fortran_eq_wake(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_wake(WakeStruct &f1, WakeStruct &f2);
-extern "C" bool fortran_eq_wake_lr(
+extern "C" void fortran_eq_wake_lr(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_wake_lr(WakeLrStruct &f1, WakeLrStruct &f2);
-extern "C" bool fortran_eq_wake_lr_mode(
+extern "C" void fortran_eq_wake_lr_mode(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_wake_lr_mode(WakeLrModeStruct &f1, WakeLrModeStruct &f2);
-extern "C" bool fortran_eq_wake_sr(
+extern "C" void fortran_eq_wake_sr(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_wake_sr(WakeSrStruct &f1, WakeSrStruct &f2);
-extern "C" bool fortran_eq_wake_sr_mode(
+extern "C" void fortran_eq_wake_sr_mode(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_wake_sr_mode(WakeSrModeStruct &f1, WakeSrModeStruct &f2);
-extern "C" bool fortran_eq_wake_sr_z_long(
+extern "C" void fortran_eq_wake_sr_z_long(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_wake_sr_z_long(WakeSrZLongStruct &f1, WakeSrZLongStruct &f2);
-extern "C" bool fortran_eq_wall3d(
+extern "C" void fortran_eq_wall3d(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_wall3d(Wall3dStruct &f1, Wall3dStruct &f2);
-extern "C" bool fortran_eq_wall3d_section(
+extern "C" void fortran_eq_wall3d_section(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_wall3d_section(Wall3dSectionStruct &f1, Wall3dSectionStruct &f2);
-extern "C" bool fortran_eq_wall3d_vertex(
+extern "C" void fortran_eq_wall3d_vertex(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_wall3d_vertex(Wall3dVertexStruct &f1, Wall3dVertexStruct &f2);
-extern "C" bool fortran_eq_xy_disp(
+extern "C" void fortran_eq_xy_disp(
     void *f1 /* 0D_NOT_type in */,
     void *f2 /* 0D_NOT_type in */,
     bool &is_eq /* 0D_NOT_logical out */
 );
 bool eq_xy_disp(XyDispStruct &f1, XyDispStruct &f2);
-extern "C" bool fortran_equal_sign_here(
+extern "C" void fortran_equal_sign_here(
     void *ele /* 0D_NOT_type inout */,
     const char *delim /* 0D_NOT_character in */,
     bool &is_here /* 0D_NOT_logical out */
 );
 bool equal_sign_here(EleStruct &ele, std::string delim);
-extern "C" bool fortran_equivalent_taylor_attributes(
+extern "C" void fortran_equivalent_taylor_attributes(
     void *ele_taylor /* 0D_NOT_type in */,
     void *ele2 /* 0D_NOT_type in */,
     bool &equiv /* 0D_NOT_logical out */
@@ -3180,7 +3180,7 @@ void etdiv(double A, double B, double C, double D, double E, double F);
 // - Array bounds handling: "Enum 'IGH' found in bounds 'IGH' but not in provided map."
 // - Array bounds handling: "Enum 'NM' found in bounds 'NM' but not in provided map."
 // - Translated arg count mismatch (unsupported?)
-extern "C" bool fortran_evaluate_array_index(
+extern "C" void fortran_evaluate_array_index(
     bool &err_flag /* 0D_NOT_logical out */,
     const char *delim_list1 /* 0D_NOT_character in */,
     const char *word2 /* 0D_NOT_character out */,
@@ -3195,7 +3195,7 @@ struct EvaluateArrayIndex {
   int this_index;
 };
 Bmad::EvaluateArrayIndex evaluate_array_index(std::string delim_list1, std::string delim_list2);
-extern "C" bool fortran_evaluate_logical(
+extern "C" void fortran_evaluate_logical(
     const char *word /* 0D_NOT_character in */,
     int &iostat /* 0D_NOT_integer out */,
     bool &this_logic /* 0D_NOT_logical out */
@@ -3237,14 +3237,14 @@ void exact_bend_edge_kick_ptc(
     std::optional<FixedArray2D<Real, 6, 6>> mat6 = std::nullopt,
     std::optional<bool> make_matrix = std::nullopt
 );
-extern "C" bool fortran_exp_bessi0(
+extern "C" void fortran_exp_bessi0(
     double &t /* 0D_NOT_real in */,
     double &B1 /* 0D_NOT_real in */,
     double &B2 /* 0D_NOT_real in */,
     double &func_retval__ /* 0D_NOT_real out */
 );
 double exp_bessi0(double t, double B1, double B2);
-extern "C" bool fortran_expect_one_of(
+extern "C" void fortran_expect_one_of(
     const char *delim_list /* 0D_NOT_character in */,
     bool &check_input_delim /* 0D_NOT_logical in */,
     const char *ele_name /* 0D_NOT_character in */,
@@ -3259,7 +3259,7 @@ bool expect_one_of(
     std::string &delim,
     bool delim_found
 );
-extern "C" bool fortran_expect_this(
+extern "C" void fortran_expect_this(
     const char *expecting /* 0D_NOT_character in */,
     bool &check_delim /* 0D_NOT_logical in */,
     bool &call_check /* 0D_NOT_logical in */,
@@ -3281,7 +3281,7 @@ Bmad::ExpectThis expect_this(
     std::string err_str,
     EleStruct &ele
 );
-extern "C" bool fortran_expression_stack_to_string(
+extern "C" void fortran_expression_stack_to_string(
     Bmad::array_descriptor_t &stack /* 1D_NOT_type in */,
     bool *polish /* 0D_NOT_logical in */,
     const char *str /* 0D_ALLOC_character out */
@@ -3290,7 +3290,7 @@ std::string expression_stack_to_string(
     ExpressionAtomStructArray1D stack,
     std::optional<bool> polish = std::nullopt
 );
-extern "C" bool fortran_expression_stack_value(
+extern "C" void fortran_expression_stack_value(
     Bmad::array_descriptor_t &stack /* 1D_NOT_type in */,
     bool &err_flag /* 0D_NOT_logical out */,
     const char *err_str /* 0D_NOT_character out */,
@@ -3334,7 +3334,7 @@ struct ExpressionStringToTree {
 };
 Bmad::ExpressionStringToTree
 expression_string_to_tree(std::string string, ExpressionTreeStruct &root_tree);
-extern "C" bool fortran_expression_tree_to_string(
+extern "C" void fortran_expression_tree_to_string(
     void *tree /* 0D_NOT_type in */,
     bool *include_root /* 0D_NOT_logical in */,
     int *n_node /* 0D_NOT_integer in */,
@@ -3347,7 +3347,7 @@ std::string expression_tree_to_string(
     std::optional<int> n_node = std::nullopt,
     optional_ref<ExpressionTreeStruct> parent = std::nullopt
 );
-extern "C" bool fortran_expression_value(
+extern "C" void fortran_expression_value(
     const char *expression /* 0D_NOT_character in */,
     bool &err_flag /* 0D_NOT_logical out */,
     const char *err_str /* 0D_NOT_character out */,
@@ -3395,7 +3395,7 @@ bool fibre_to_ele(
     int &ix_ele,
     std::optional<bool> from_mad = std::nullopt
 );
-extern "C" bool fortran_field_attribute_free(
+extern "C" void fortran_field_attribute_free(
     void *ele /* 0D_NOT_type in */,
     const char *attrib_name /* 0D_NOT_character in */,
     bool &free /* 0D_NOT_logical out */
@@ -3500,14 +3500,14 @@ Bmad::FormDigestedBmadFileName form_digested_bmad_file_name(
     std::string lat_file,
     std::optional<std::string> use_line = std::nullopt
 );
-extern "C" bool fortran_fringe_here(
+extern "C" void fortran_fringe_here(
     void *ele /* 0D_NOT_type in */,
     void *orbit /* 0D_NOT_type in */,
     int &particle_at /* 0D_NOT_integer in */,
     bool &is_here /* 0D_NOT_logical out */
 );
 bool fringe_here(EleStruct &ele, CoordStruct &orbit, int particle_at);
-extern "C" bool fortran_g_bend_from_em_field(
+extern "C" void fortran_g_bend_from_em_field(
     Bmad::array_descriptor_t &b /* 1D_NOT_real in */,
     Bmad::array_descriptor_t &e /* 1D_NOT_real in */,
     void *orbit /* 0D_NOT_type in */,
@@ -3537,7 +3537,7 @@ Bmad::GBendingStrengthFromEmField g_bending_strength_from_em_field(
 );
 extern "C" void fortran_g_integrals_calc(void *lat /* 0D_NOT_type inout */);
 void g_integrals_calc(LatStruct &lat);
-extern "C" bool
+extern "C" void
 fortran_gamma_ref(void *ele /* 0D_NOT_type in */, double &gamma /* 0D_NOT_real out */);
 double gamma_ref(EleStruct &ele);
 extern "C" void fortran_gen_grad_at_s_to_gg_a_taylor(
@@ -3810,7 +3810,7 @@ extern "C" void fortran_gpt_field_grid_scaling(
     double &ref_time /* 0D_NOT_real in */
 );
 void gpt_field_grid_scaling(EleStruct &ele, int dimensions, double field_scale, double ref_time);
-extern "C" bool fortran_gpt_max_field_reference(
+extern "C" void fortran_gpt_max_field_reference(
     void *pt0 /* 0D_NOT_type inout */,
     void *ele /* 0D_NOT_type inout */,
     double &field_value /* 0D_NOT_real out */
@@ -3827,7 +3827,7 @@ struct GptToParticleBunch {
   bool err_flag;
 };
 Bmad::GptToParticleBunch gpt_to_particle_bunch(std::string gpt_file, EleStruct &ele);
-extern "C" bool fortran_gradient_shift_sr_wake(
+extern "C" void fortran_gradient_shift_sr_wake(
     void *ele /* 0D_NOT_type in */,
     void *param /* 0D_NOT_type in */,
     double &grad_shift /* 0D_NOT_real out */
@@ -3872,16 +3872,16 @@ void hard_multipole_edge_kick(
     std::optional<FixedArray2D<Real, 6, 6>> mat6 = std::nullopt,
     std::optional<bool> make_matrix = std::nullopt
 );
-extern "C" bool fortran_has_attribute(
+extern "C" void fortran_has_attribute(
     void *ele /* 0D_NOT_type inout */,
     const char *attrib /* 0D_NOT_character in */,
     bool &has_it /* 0D_NOT_logical out */
 );
 bool has_attribute(EleStruct &ele, std::string attrib);
-extern "C" bool
+extern "C" void
 fortran_has_curvature(void *phot_ele /* 0D_NOT_type in */, bool &curved /* 0D_NOT_logical out */);
 bool has_curvature(PhotonElementStruct &phot_ele);
-extern "C" bool fortran_has_orientation_attributes(
+extern "C" void fortran_has_orientation_attributes(
     void *ele /* 0D_NOT_type in */,
     bool &has_attribs /* 0D_NOT_logical out */
 );
@@ -4054,7 +4054,7 @@ IbsLifetimeStruct ibs_lifetime(
     IbsMaxratioStruct &maxratio,
     double granularity
 );
-extern "C" bool fortran_ibs_matrix_c(
+extern "C" void fortran_ibs_matrix_c(
     Bmad::array_descriptor_t &sigma_mat /* 2D_NOT_real inout */,
     bool &tail_cut /* 0D_NOT_logical in */,
     double &tau /* 0D_NOT_real in */,
@@ -4078,7 +4078,7 @@ extern "C" void fortran_ibs_rates1turn(
     double &granularity /* 0D_NOT_real in */
 );
 IbsStruct ibs_rates1turn(LatStruct &lat, IbsSimParamStruct &ibs_sim_params, double granularity);
-extern "C" bool fortran_igfcoulombfun(
+extern "C" void fortran_igfcoulombfun(
     double &u /* 0D_NOT_real in */,
     double &v /* 0D_NOT_real in */,
     double &w /* 0D_NOT_real in */,
@@ -4089,7 +4089,7 @@ extern "C" bool fortran_igfcoulombfun(
     double &res /* 0D_NOT_real out */
 );
 double igfcoulombfun(double u, double v, double w, double gam, double dx, double dy, double dz);
-extern "C" bool fortran_igfexfun(
+extern "C" void fortran_igfexfun(
     double &u /* 0D_NOT_real in */,
     double &v /* 0D_NOT_real in */,
     double &w /* 0D_NOT_real in */,
@@ -4100,7 +4100,7 @@ extern "C" bool fortran_igfexfun(
     double &res /* 0D_NOT_real out */
 );
 double igfexfun(double u, double v, double w, double gam, double dx, double dy, double dz);
-extern "C" bool fortran_igfeyfun(
+extern "C" void fortran_igfeyfun(
     double &u /* 0D_NOT_real in */,
     double &v /* 0D_NOT_real in */,
     double &w /* 0D_NOT_real in */,
@@ -4111,7 +4111,7 @@ extern "C" bool fortran_igfeyfun(
     double &res /* 0D_NOT_real out */
 );
 double igfeyfun(double u, double v, double w, double gam, double dx, double dy, double dz);
-extern "C" bool fortran_igfezfun(
+extern "C" void fortran_igfezfun(
     double &u /* 0D_NOT_real in */,
     double &v /* 0D_NOT_real in */,
     double &w /* 0D_NOT_real in */,
@@ -4352,7 +4352,7 @@ void init_photon_from_a_photon_init_ele(
     CoordStruct &orbit,
     std::optional<bool> random_on = std::nullopt
 );
-extern "C" bool fortran_init_photon_integ_prob(
+extern "C" void fortran_init_photon_integ_prob(
     double &gamma /* 0D_NOT_real in */,
     double &g /* 0D_NOT_real in */,
     double &E_min /* 0D_NOT_real in */,
@@ -4432,7 +4432,7 @@ void insert_element(
 
 // Skipped unusable routine integrand:
 // - Untranslated type: c_ptr (0D)
-extern "C" bool fortran_integrand_base(
+extern "C" void fortran_integrand_base(
     double &t /* 0D_NOT_real in */,
     Bmad::array_descriptor_t &args /* 1D_NOT_real inout */,
     double &func_retval__ /* 0D_NOT_real out */
@@ -4531,7 +4531,7 @@ FixedArray1D<Real, 3> ion_kick(
     TwissStruct &b_twiss,
     double sig_ee
 );
-extern "C" bool fortran_is_attribute(
+extern "C" void fortran_is_attribute(
     int &ix_attrib /* 0D_NOT_integer in */,
     int &which /* 0D_NOT_integer in */,
     bool &is_attrib /* 0D_NOT_logical out */
@@ -4543,7 +4543,7 @@ bool is_attribute(int ix_attrib, int which);
 // - Untranslated type: c_ptr (0D)
 // - Untranslated type: c_ptr (0D)
 // - Untranslated type: c_ptr (0D)
-extern "C" bool fortran_key_name_to_key_index(
+extern "C" void fortran_key_name_to_key_index(
     const char *key_str /* 0D_NOT_character in */,
     bool *abbrev_allowed /* 0D_NOT_logical in */,
     int &key_index /* 0D_NOT_integer out */
@@ -4576,12 +4576,12 @@ extern "C" void fortran_kill_ptc_layouts(void *lat /* 0D_NOT_type in */);
 void kill_ptc_layouts(LatStruct &lat);
 extern "C" void fortran_kill_taylor(Bmad::array_descriptor_t &bmad_taylor /* 1D_NOT_type inout */);
 void kill_taylor(TaylorStructArray1D bmad_taylor);
-extern "C" bool fortran_kind_name(
+extern "C" void fortran_kind_name(
     int *this_kind /* 0D_PTR_integer in */,
     const char *kind_str /* 0D_NOT_character out */
 );
 std::string kind_name(int this_kind);
-extern "C" bool fortran_knot_interpolate(
+extern "C" void fortran_knot_interpolate(
     Bmad::array_descriptor_t &x_knot /* 1D_NOT_real in */,
     Bmad::array_descriptor_t &y_knot /* 1D_NOT_real in */,
     double &x_pt /* 0D_NOT_real in */,
@@ -4595,7 +4595,7 @@ struct KnotInterpolate {
 };
 Bmad::KnotInterpolate
 knot_interpolate(FArray1D<Real> &x_knot, FArray1D<Real> &y_knot, double x_pt, int interpolation);
-extern "C" bool fortran_knots_to_string(
+extern "C" void fortran_knots_to_string(
     Bmad::array_descriptor_t &x_knot /* 1D_NOT_real inout */,
     Bmad::array_descriptor_t &y_knot /* 1D_NOT_real inout */,
     const char *str /* 0D_ALLOC_character out */
@@ -4604,7 +4604,7 @@ std::string knots_to_string(FArray1D<Real> &x_knot, FArray1D<Real> &y_knot);
 
 // Skipped unusable routine kubo_integrand:
 // - Untranslated type: c_ptr (0D)
-extern "C" bool fortran_lafun(
+extern "C" void fortran_lafun(
     double &x /* 0D_NOT_real in */,
     double &y /* 0D_NOT_real in */,
     double &z /* 0D_NOT_real in */,
@@ -4691,7 +4691,7 @@ void linear_bend_edge_kick(
     std::optional<FixedArray2D<Real, 6, 6>> mat6 = std::nullopt,
     std::optional<bool> make_matrix = std::nullopt
 );
-extern "C" bool fortran_linear_coef(
+extern "C" void fortran_linear_coef(
     Bmad::array_descriptor_t &stack /* 1D_NOT_type in */,
     bool &err_flag /* 0D_NOT_logical out */,
     double &coef /* 0D_NOT_real out */
@@ -4717,14 +4717,14 @@ struct LoadParseLine {
   bool err_flag;
 };
 Bmad::LoadParseLine load_parse_line(std::string action, int ix_start);
-extern "C" bool fortran_lord_edge_aligned(
+extern "C" void fortran_lord_edge_aligned(
     void *slave /* 0D_NOT_type in */,
     int &slave_edge /* 0D_NOT_integer in */,
     void *lord /* 0D_NOT_type in */,
     bool &is_aligned /* 0D_NOT_logical out */
 );
 bool lord_edge_aligned(EleStruct &slave, int slave_edge, EleStruct &lord);
-extern "C" bool fortran_low_energy_z_correction(
+extern "C" void fortran_low_energy_z_correction(
     void *orbit /* 0D_NOT_type in */,
     void *ele /* 0D_NOT_type in */,
     double &ds /* 0D_NOT_real in */,
@@ -5109,12 +5109,12 @@ bool makeup_super_slave1(
     bool include_upstream_end,
     bool include_downstream_end
 );
-extern "C" bool
+extern "C" void
 fortran_map1_inverse(void *map1 /* 0D_NOT_type in */, void *inv_map1 /* 0D_NOT_type out */);
 SpinOrbitMap1Struct map1_inverse(SpinOrbitMap1Struct &map1);
 extern "C" void fortran_map1_make_unit(void *map1 /* 0D_NOT_type out */);
 SpinOrbitMap1Struct map1_make_unit();
-extern "C" bool fortran_map1_times_map1(
+extern "C" void fortran_map1_times_map1(
     void *map2 /* 0D_NOT_type in */,
     void *map1 /* 0D_NOT_type in */,
     void *map_out /* 0D_NOT_type out */
@@ -5130,7 +5130,7 @@ extern "C" void fortran_map_to_angle_coords(
 TaylorStructArray1D map_to_angle_coords(TaylorStructArray1D t_canon);
 extern "C" void fortran_mark_patch_regions(void *branch /* 0D_NOT_type inout */);
 void mark_patch_regions(BranchStruct &branch);
-extern "C" bool fortran_master_parameter_value(
+extern "C" void fortran_master_parameter_value(
     int &master_parameter /* 0D_NOT_integer in */,
     void *ele /* 0D_NOT_type in */,
     double &value /* 0D_NOT_real out */
@@ -5217,7 +5217,7 @@ Bmad::MatchEleToMat6 match_ele_to_mat6(
 
 // Skipped unusable routine mccfft1d:
 // - Routine module in configuration skip list
-extern "C" bool fortran_mexp(
+extern "C" void fortran_mexp(
     double &x /* 0D_NOT_real in */,
     int &m /* 0D_NOT_integer in */,
     double &this_exp /* 0D_NOT_real out */
@@ -5239,7 +5239,7 @@ extern "C" void fortran_misalign_ptc_fibre(
     bool &for_layout /* 0D_NOT_logical in */
 );
 std::optional<Fibre> misalign_ptc_fibre(EleStruct &ele, bool use_offsets, bool for_layout);
-extern "C" bool fortran_momentum_compaction(
+extern "C" void fortran_momentum_compaction(
     void *branch /* 0D_NOT_type in */,
     double &mom_comp /* 0D_NOT_real out */
 );
@@ -5484,13 +5484,13 @@ extern "C" void fortran_multipole_spin_tracking(
     void *orbit /* 0D_NOT_type inout */
 );
 void multipole_spin_tracking(EleStruct &ele, LatParamStruct &param, CoordStruct &orbit);
-extern "C" bool fortran_mytan(
+extern "C" void fortran_mytan(
     double &y /* 0D_NOT_real in */,
     double &x /* 0D_NOT_real in */,
     double &arg /* 0D_NOT_real out */
 );
 double mytan(double y, double x);
-extern "C" bool fortran_n_attrib_string_max_len(int &max_len /* 0D_NOT_integer out */);
+extern "C" void fortran_n_attrib_string_max_len(int &max_len /* 0D_NOT_integer out */);
 int n_attrib_string_max_len();
 extern "C" void fortran_new_control(
     void *lat /* 0D_NOT_type in */,
@@ -5498,7 +5498,7 @@ extern "C" void fortran_new_control(
     const char *ele_name /* 0D_NOT_character in */
 );
 int new_control(LatStruct &lat, std::optional<std::string> ele_name = std::nullopt);
-extern "C" bool
+extern "C" void
 fortran_nint_chk(double &re_val /* 0D_NOT_real in */, int &int_val /* 0D_NOT_integer out */);
 int nint_chk(double re_val);
 extern "C" void fortran_normal_form_complex_taylors(
@@ -5563,10 +5563,10 @@ extern "C" void fortran_normalize_evecs(
     bool &err_flag /* 0D_NOT_logical out */
 );
 bool normalize_evecs(FixedArray2D<Complex, 6, 6> evec);
-extern "C" bool
+extern "C" void
 fortran_num_field_eles(void *ele /* 0D_NOT_type in */, int &n_field_ele /* 0D_NOT_integer out */);
 int num_field_eles(EleStruct &ele);
-extern "C" bool fortran_num_lords(
+extern "C" void fortran_num_lords(
     void *slave /* 0D_NOT_type in */,
     int &lord_type /* 0D_NOT_integer in */,
     int &num /* 0D_NOT_integer out */
@@ -5675,7 +5675,7 @@ extern "C" void fortran_one_turn_mat_at_ele(
     Bmad::array_descriptor_t &mat4 /* 2D_NOT_real out */
 );
 FixedArray2D<Real, 4, 4> one_turn_mat_at_ele(EleStruct &ele, double phi_a, double phi_b);
-extern "C" bool fortran_open_binary_file(
+extern "C" void fortran_open_binary_file(
     const char *file_name /* 0D_NOT_character in */,
     const char *action /* 0D_NOT_character in */,
     int &iu /* 0D_NOT_integer out */,
@@ -5717,13 +5717,13 @@ void orbit_reference_energy_correction(
     std::optional<FixedArray2D<Real, 6, 6>> mat6 = std::nullopt,
     std::optional<bool> make_matrix = std::nullopt
 );
-extern "C" bool fortran_orbit_to_floor_phase_space(
+extern "C" void fortran_orbit_to_floor_phase_space(
     void *orbit /* 0D_NOT_type in */,
     void *ele /* 0D_NOT_type in */,
     Bmad::array_descriptor_t &floor_phase_space /* 1D_NOT_real out */
 );
 FixedArray1D<Real, 6> orbit_to_floor_phase_space(CoordStruct &orbit, EleStruct &ele);
-extern "C" bool fortran_orbit_to_local_curvilinear(
+extern "C" void fortran_orbit_to_local_curvilinear(
     void *orbit /* 0D_NOT_type in */,
     void *ele /* 0D_NOT_type in */,
     int *z_direction /* 0D_NOT_integer in */,
@@ -5736,7 +5736,7 @@ FloorPositionStruct orbit_to_local_curvilinear(
     std::optional<int> z_direction = std::nullopt,
     std::optional<int> relative_to = std::nullopt
 );
-extern "C" bool fortran_orbit_too_large(
+extern "C" void fortran_orbit_too_large(
     void *orbit /* 0D_NOT_type inout */,
     void *param /* 0D_NOT_type out */,
     bool *check_momentum /* 0D_NOT_logical in */,
@@ -5906,7 +5906,7 @@ void osc_write_rectpipe_grn(
 
 // Skipped unusable routine p2_norm_func:
 // - Routine module in configuration skip list
-extern "C" bool
+extern "C" void
 fortran_p_func(double &E_in /* 0D_NOT_real in */, double &rr1 /* 0D_NOT_real out */);
 double p_func(double E_in);
 extern "C" void fortran_parse_cartesian_map(
@@ -5973,7 +5973,7 @@ void parse_grid_field(
     bool delim_found,
     bool err_flag
 );
-extern "C" bool fortran_parse_integer_list(
+extern "C" void fortran_parse_integer_list(
     const char *err_str /* 0D_NOT_character in */,
     void *lat /* 0D_NOT_type inout */,
     Bmad::array_descriptor_t &int_array /* 1D_NOT_integer inout */,
@@ -5998,7 +5998,7 @@ bool parse_integer_list(
     std::optional<std::string> close_delim = std::nullopt,
     std::optional<int> default_value = std::nullopt
 );
-extern "C" bool fortran_parse_integer_list2(
+extern "C" void fortran_parse_integer_list2(
     const char *err_str /* 0D_NOT_character in */,
     void *lat /* 0D_NOT_type in */,
     void *int_array /* 1D_ALLOC_integer inout */,
@@ -6035,7 +6035,7 @@ extern "C" void fortran_parse_line_or_list(
     bool &top_level /* 0D_NOT_logical in */
 );
 void parse_line_or_list(SeqStructAlloc1D sequence, int iseq_tot, LatStruct &lat, bool top_level);
-extern "C" bool fortran_parse_real_list(
+extern "C" void fortran_parse_real_list(
     void *lat /* 0D_NOT_type in */,
     const char *err_str /* 0D_NOT_character in */,
     Bmad::array_descriptor_t &real_array /* 1D_NOT_real inout */,
@@ -6065,7 +6065,7 @@ Bmad::ParseRealList parse_real_list(
     std::optional<std::string> close_delim = std::nullopt,
     std::optional<double> default_value = std::nullopt
 );
-extern "C" bool fortran_parse_real_list2(
+extern "C" void fortran_parse_real_list2(
     void *lat /* 0D_NOT_type in */,
     const char *err_str /* 0D_NOT_character in */,
     void *real_array /* 1D_ALLOC_real inout */,
@@ -6257,7 +6257,7 @@ Bmad::ParserExpandLine parser_expand_line(
     optional_ref<LatStruct> lat = std::nullopt,
     optional_ref<LatStruct> in_lat = std::nullopt
 );
-extern "C" bool fortran_parser_fast_complex_read(
+extern "C" void fortran_parser_fast_complex_read(
     Bmad::array_descriptor_t &cmplx_vec /* 1D_NOT_complex inout */,
     void *ele /* 0D_NOT_type in */,
     const char *delim /* 0D_NOT_character out */,
@@ -6270,7 +6270,7 @@ struct ParserFastComplexRead {
 };
 Bmad::ParserFastComplexRead
 parser_fast_complex_read(FArray1D<Complex> &cmplx_vec, EleStruct &ele, std::string err_str);
-extern "C" bool fortran_parser_fast_integer_read(
+extern "C" void fortran_parser_fast_integer_read(
     Bmad::array_descriptor_t &int_vec /* 1D_NOT_integer inout */,
     void *ele /* 0D_NOT_type inout */,
     const char *delim_wanted /* 0D_NOT_character in */,
@@ -6283,7 +6283,7 @@ bool parser_fast_integer_read(
     std::string delim_wanted,
     std::string err_str
 );
-extern "C" bool fortran_parser_fast_real_read(
+extern "C" void fortran_parser_fast_real_read(
     Bmad::array_descriptor_t &real_vec /* 1D_NOT_real inout */,
     void *ele /* 0D_NOT_type in */,
     const char *end_delims /* 0D_NOT_character in */,
@@ -6421,7 +6421,7 @@ extern "C" void fortran_parser_transfer_control_struct(
     int &ix_var /* 0D_NOT_integer in */
 );
 ControlStruct parser_transfer_control_struct(ControlStruct &con_in, EleStruct &lord, int ix_var);
-extern "C" bool fortran_particle_in_global_frame(
+extern "C" void fortran_particle_in_global_frame(
     void *orb /* 0D_NOT_type in */,
     void *branch /* 0D_NOT_type in */,
     bool *in_time_coordinates /* 0D_NOT_logical in */,
@@ -6436,18 +6436,18 @@ CoordStruct particle_in_global_frame(
     std::optional<bool> in_body_frame = std::nullopt,
     std::optional<FixedArray2D<Real, 3, 3>> w_mat_out = std::nullopt
 );
-extern "C" bool fortran_particle_is_moving_backwards(
+extern "C" void fortran_particle_is_moving_backwards(
     void *orbit /* 0D_NOT_type in */,
     bool &is_moving_backwards /* 0D_NOT_logical out */
 );
 bool particle_is_moving_backwards(CoordStruct &orbit);
-extern "C" bool fortran_particle_is_moving_forward(
+extern "C" void fortran_particle_is_moving_forward(
     void *orbit /* 0D_NOT_type in */,
     int *dir /* 0D_NOT_integer in */,
     bool &is_moving_forward /* 0D_NOT_logical out */
 );
 bool particle_is_moving_forward(CoordStruct &orbit, std::optional<int> dir = std::nullopt);
-extern "C" bool fortran_particle_rf_time(
+extern "C" void fortran_particle_rf_time(
     void *orbit /* 0D_NOT_type in */,
     void *ele /* 0D_NOT_type in */,
     bool *reference_active_edge /* 0D_NOT_logical in */,
@@ -6466,13 +6466,13 @@ long double particle_rf_time(
     std::optional<double> rf_freq = std::nullopt,
     std::optional<bool> abs_time = std::nullopt
 );
-extern "C" bool fortran_patch_flips_propagation_direction(
+extern "C" void fortran_patch_flips_propagation_direction(
     double &x_pitch /* 0D_NOT_real in */,
     double &y_pitch /* 0D_NOT_real in */,
     bool &is_flip /* 0D_NOT_logical out */
 );
 bool patch_flips_propagation_direction(double x_pitch, double y_pitch);
-extern "C" bool fortran_patch_length(
+extern "C" void fortran_patch_length(
     void *patch /* 0D_NOT_type in */,
     int *ref_coords /* 0D_NOT_integer in */,
     double &length /* 0D_NOT_real out */
@@ -6534,7 +6534,7 @@ Bmad::PhotonDiffuseScattering photon_diffuse_scattering(
     double energy,
     PhotonReflectSurfaceStruct &surface
 );
-extern "C" bool fortran_photon_hit_func(
+extern "C" void fortran_photon_hit_func(
     double &track_len /* 0D_NOT_real in */,
     int &status /* 0D_NOT_integer out */,
     double &d_radius /* 0D_NOT_real out */
@@ -6594,10 +6594,10 @@ TargetPointStruct photon_target_corner_calc(
 );
 extern "C" void fortran_photon_target_setup(void *ele /* 0D_NOT_type inout */);
 void photon_target_setup(EleStruct &ele);
-extern "C" bool
+extern "C" void
 fortran_photon_type(void *ele /* 0D_NOT_type in */, int &e_type /* 0D_NOT_integer out */);
 int photon_type(EleStruct &ele);
-extern "C" bool fortran_physical_ele_end(
+extern "C" void fortran_physical_ele_end(
     int &track_end /* 0D_NOT_integer in */,
     void *orbit /* 0D_NOT_type in */,
     int &ele_orientation /* 0D_NOT_integer in */,
@@ -6648,12 +6648,12 @@ Bmad::PointerToAttribute pointer_to_attribute(
     std::optional<bool> err_print_flag = std::nullopt,
     std::optional<bool> do_unlink = std::nullopt
 );
-extern "C" bool fortran_pointer_to_branch_given_ele(
+extern "C" void fortran_pointer_to_branch_given_ele(
     void *ele /* 0D_NOT_type in */,
     void *branch_ptr /* 0D_PTR_type out */
 );
 std::optional<BranchStruct> pointer_to_branch(EleStruct &ele);
-extern "C" bool fortran_pointer_to_branch_given_name(
+extern "C" void fortran_pointer_to_branch_given_name(
     const char *branch_name /* 0D_NOT_character in */,
     void *lat /* 0D_NOT_type in */,
     bool *parameter_is_branch0 /* 0D_NOT_logical in */,
@@ -6666,7 +6666,7 @@ std::optional<BranchStruct> pointer_to_branch(
     std::optional<bool> parameter_is_branch0 = std::nullopt,
     std::optional<int> blank_branch = std::nullopt
 );
-extern "C" bool fortran_pointer_to_ele1(
+extern "C" void fortran_pointer_to_ele1(
     void *lat /* 0D_NOT_type in */,
     int &ix_ele /* 0D_NOT_integer in */,
     int *ix_branch /* 0D_NOT_integer in */,
@@ -6674,19 +6674,19 @@ extern "C" bool fortran_pointer_to_ele1(
 );
 std::optional<EleStruct>
 pointer_to_ele(LatStruct &lat, int ix_ele, std::optional<int> ix_branch = std::nullopt);
-extern "C" bool fortran_pointer_to_ele2(
+extern "C" void fortran_pointer_to_ele2(
     void *lat /* 0D_NOT_type in */,
     void *ele_loc /* 0D_NOT_type in */,
     void *ele_ptr /* 0D_PTR_type out */
 );
 std::optional<EleStruct> pointer_to_ele(LatStruct &lat, LatEleLocStruct &ele_loc);
-extern "C" bool fortran_pointer_to_ele3(
+extern "C" void fortran_pointer_to_ele3(
     void *lat /* 0D_NOT_type in */,
     const char *ele_name /* 0D_NOT_character in */,
     void *ele_ptr /* 0D_PTR_type out */
 );
 std::optional<EleStruct> pointer_to_ele(LatStruct &lat, std::string ele_name);
-extern "C" bool fortran_pointer_to_ele4(
+extern "C" void fortran_pointer_to_ele4(
     void *lat /* 0D_NOT_type in */,
     void *foreign_ele /* 0D_NOT_type in */,
     void *ele_ptr /* 0D_PTR_type out */
@@ -6695,7 +6695,7 @@ std::optional<EleStruct> pointer_to_ele(LatStruct &lat, EleStruct &foreign_ele);
 
 // Skipped unusable routine pointer_to_ele_multipole:
 // - Routine in configuration skip list
-extern "C" bool fortran_pointer_to_element_at_s(
+extern "C" void fortran_pointer_to_element_at_s(
     void *branch /* 0D_NOT_type in */,
     double &s /* 0D_NOT_real in */,
     bool &choose_max /* 0D_NOT_logical in */,
@@ -6717,10 +6717,10 @@ Bmad::PointerToElementAtS pointer_to_element_at_s(
     bool choose_max,
     std::optional<bool> print_err = std::nullopt
 );
-extern "C" bool
+extern "C" void
 fortran_pointer_to_fibre(void *ele /* 0D_NOT_type in */, void *assoc_fibre /* 0D_PTR_type out */);
 std::optional<Fibre> pointer_to_fibre(EleStruct &ele);
-extern "C" bool fortran_pointer_to_field_ele(
+extern "C" void fortran_pointer_to_field_ele(
     void *ele /* 0D_NOT_type in */,
     int &ix_field_ele /* 0D_NOT_integer in */,
     double &dz_offset /* 0D_NOT_real out */,
@@ -6731,7 +6731,7 @@ struct PointerToFieldEle {
   std::optional<EleStruct> field_ele;
 };
 Bmad::PointerToFieldEle pointer_to_field_ele(EleStruct &ele, int ix_field_ele);
-extern "C" bool fortran_pointer_to_girder(
+extern "C" void fortran_pointer_to_girder(
     void *ele /* 0D_NOT_type in */,
     int &ix_slave_back /* 0D_NOT_integer out */,
     void *girder /* 0D_PTR_type out */
@@ -6759,7 +6759,7 @@ Bmad::PointerToIndexedAttribute pointer_to_indexed_attribute(
     bool do_allocation,
     std::optional<bool> err_print_flag = std::nullopt
 );
-extern "C" bool fortran_pointer_to_lord(
+extern "C" void fortran_pointer_to_lord(
     void *slave /* 0D_NOT_type in */,
     int &ix_lord /* 0D_NOT_integer in */,
     void *control /* 0D_PTR_type out */,
@@ -6778,7 +6778,7 @@ struct PointerToLord {
 };
 Bmad::PointerToLord
 pointer_to_lord(EleStruct &slave, int ix_lord, std::optional<int> lord_type = std::nullopt);
-extern "C" bool fortran_pointer_to_multipass_lord(
+extern "C" void fortran_pointer_to_multipass_lord(
     void *ele /* 0D_NOT_type in */,
     int &ix_pass /* 0D_NOT_integer out */,
     void *super_lord /* 0D_PTR_type out */,
@@ -6790,7 +6790,7 @@ struct PointerToMultipassLord {
   std::optional<EleStruct> multi_lord;
 };
 Bmad::PointerToMultipassLord pointer_to_multipass_lord(EleStruct &ele);
-extern "C" bool fortran_pointer_to_next_ele(
+extern "C" void fortran_pointer_to_next_ele(
     void *this_ele /* 0D_NOT_type in */,
     int *offset /* 0D_NOT_integer in */,
     bool *skip_beginning /* 0D_NOT_logical in */,
@@ -6805,7 +6805,7 @@ std::optional<EleStruct> pointer_to_next_ele(
     std::optional<bool> follow_fork = std::nullopt,
     std::optional<int> ix_multipass = std::nullopt
 );
-extern "C" bool fortran_pointer_to_slave(
+extern "C" void fortran_pointer_to_slave(
     void *lord /* 0D_NOT_type in */,
     int &ix_slave /* 0D_NOT_integer in */,
     void *control /* 0D_PTR_type out */,
@@ -6824,7 +6824,7 @@ struct PointerToSlave {
 };
 Bmad::PointerToSlave
 pointer_to_slave(EleStruct &lord, int ix_slave, std::optional<int> slave_type = std::nullopt);
-extern "C" bool fortran_pointer_to_super_lord(
+extern "C" void fortran_pointer_to_super_lord(
     void *slave /* 0D_NOT_type in */,
     void *control /* 0D_PTR_type out */,
     int &ix_slave_back /* 0D_NOT_integer out */,
@@ -6842,7 +6842,7 @@ struct PointerToSuperLord {
 };
 Bmad::PointerToSuperLord
 pointer_to_super_lord(EleStruct &slave, std::optional<int> lord_type = std::nullopt);
-extern "C" bool fortran_pointer_to_surface_displacement_pt(
+extern "C" void fortran_pointer_to_surface_displacement_pt(
     void *ele /* 0D_NOT_type in */,
     bool &nearest /* 0D_NOT_logical in */,
     double &x /* 0D_NOT_real in */,
@@ -6868,7 +6868,7 @@ Bmad::PointerToSurfaceDisplacementPt pointer_to_surface_displacement_pt(
     double y,
     std::optional<bool> extend_grid = std::nullopt
 );
-extern "C" bool fortran_pointer_to_surface_segmented_pt(
+extern "C" void fortran_pointer_to_surface_segmented_pt(
     void *ele /* 0D_NOT_type in */,
     bool &nearest /* 0D_NOT_logical in */,
     double &x /* 0D_NOT_real in */,
@@ -6894,7 +6894,7 @@ Bmad::PointerToSurfaceSegmentedPt pointer_to_surface_segmented_pt(
     double y,
     std::optional<bool> extend_grid = std::nullopt
 );
-extern "C" bool fortran_pointer_to_wake_ele(
+extern "C" void fortran_pointer_to_wake_ele(
     void *ele /* 0D_NOT_type in */,
     double &delta_s /* 0D_NOT_real out */,
     void *wake_ele /* 0D_PTR_type out */
@@ -6904,7 +6904,7 @@ struct PointerToWakeEle {
   std::optional<EleStruct> wake_ele;
 };
 Bmad::PointerToWakeEle pointer_to_wake_ele(EleStruct &ele);
-extern "C" bool fortran_pointer_to_wall3d(
+extern "C" void fortran_pointer_to_wall3d(
     void *ele /* 0D_NOT_type in */,
     int *ix_wall /* 0D_NOT_integer in */,
     double &ds_offset /* 0D_NOT_real out */,
@@ -6943,19 +6943,19 @@ Bmad::PointersToAttribute pointers_to_attribute(
     std::optional<bool> err_print_flag = std::nullopt,
     std::optional<bool> do_unlink = std::nullopt
 );
-extern "C" bool fortran_polar_to_spinor(
+extern "C" void fortran_polar_to_spinor(
     void *polar /* 0D_NOT_type in */,
     Bmad::array_descriptor_t &spinor /* 1D_NOT_complex out */
 );
 FixedArray1D<Complex, 2> polar_to_spinor(SpinPolarStruct &polar);
-extern "C" bool fortran_polar_to_vec(
+extern "C" void fortran_polar_to_vec(
     void *polar /* 0D_NOT_type in */,
     Bmad::array_descriptor_t &vec /* 1D_NOT_real out */
 );
 FixedArray1D<Real, 3> polar_to_vec(SpinPolarStruct &polar);
 extern "C" void fortran_print_mesh3d(void *mesh3d /* 0D_NOT_type inout */);
 void print_mesh3d(Mesh3dStruct &mesh3d);
-extern "C" bool fortran_prob_x_diffuse(
+extern "C" void fortran_prob_x_diffuse(
     double &x /* 0D_NOT_real in */,
     void *d_param /* 0D_NOT_type inout */,
     void *surface /* 0D_NOT_type inout */,
@@ -7234,7 +7234,7 @@ void ptc_write_map_with_radiation(
     std::optional<std::string> file_name = std::nullopt,
     std::optional<int> file_unit = std::nullopt
 );
-extern "C" bool fortran_ptwo(
+extern "C" void fortran_ptwo(
     double &sigma /* 0D_NOT_real in */,
     double &t /* 0D_NOT_real in */,
     double &phi /* 0D_NOT_real in */,
@@ -7242,7 +7242,7 @@ extern "C" bool fortran_ptwo(
     double &p_two /* 0D_NOT_real out */
 );
 double ptwo(double sigma, double t, double phi, DiffuseParamStruct &d_param);
-extern "C" bool fortran_pwd_mat(
+extern "C" void fortran_pwd_mat(
     void *lat /* 0D_NOT_type in */,
     Bmad::array_descriptor_t &t6 /* 2D_NOT_real in */,
     double &inductance /* 0D_NOT_real in */,
@@ -7374,7 +7374,7 @@ extern "C" void fortran_ramper_slave_setup(
     bool *force_setup /* 0D_NOT_logical in */
 );
 void ramper_slave_setup(LatStruct &lat, std::optional<bool> force_setup = std::nullopt);
-extern "C" bool fortran_ramper_value(
+extern "C" void fortran_ramper_value(
     void *ramper /* 0D_NOT_type in */,
     void *r1 /* 0D_NOT_type in */,
     bool &err_flag /* 0D_NOT_logical out */,
@@ -7393,7 +7393,7 @@ bool randomize_lr_wake_frequencies(EleStruct &ele);
 
 // Skipped unusable routine rb_field:
 // - Array bounds handling: Calls in array bounds are not supported
-extern "C" bool fortran_rchomp(
+extern "C" void fortran_rchomp(
     double &rel /* 0D_NOT_real in */,
     int &plc /* 0D_NOT_integer in */,
     const char *out /* 0D_NOT_character out */
@@ -7440,12 +7440,12 @@ void re_associate_node_array(
     int n,
     std::optional<bool> exact = std::nullopt
 );
-extern "C" bool fortran_re_str_qp(
+extern "C" void fortran_re_str_qp(
     long double &rel /* 0D_NOT_real16 in */,
     const char *str_out /* 0D_NOT_character out */
 );
 std::string re_str(long double rel);
-extern "C" bool
+extern "C" void
 fortran_re_str_rp(double &rel /* 0D_NOT_real in */, const char *str_out /* 0D_NOT_character out */);
 std::string re_str(double rel);
 extern "C" void fortran_read_beam_ascii(
@@ -7597,13 +7597,13 @@ void reallocate_sequence(SeqStructAlloc1D sequence, int n_seq);
 
 // Skipped unusable routine reals_8_equal_bmad_taylors:
 // - Untranslated type: real_8 (1D)
-extern "C" bool fortran_rel_tracking_charge_to_mass(
+extern "C" void fortran_rel_tracking_charge_to_mass(
     void *orbit /* 0D_NOT_type in */,
     int &ref_species /* 0D_NOT_integer in */,
     double &rel_charge /* 0D_NOT_real out */
 );
 double rel_tracking_charge_to_mass(CoordStruct &orbit, int ref_species);
-extern "C" bool fortran_relative_mode_flip(
+extern "C" void fortran_relative_mode_flip(
     void *ele1 /* 0D_NOT_type in */,
     void *ele2 /* 0D_NOT_type in */,
     bool &func_retval__ /* 0D_NOT_logical out */
@@ -7638,7 +7638,7 @@ extern "C" void fortran_remove_lord_slave_link(
     void *slave /* 0D_NOT_type inout */
 );
 void remove_lord_slave_link(EleStruct &lord, EleStruct &slave);
-extern "C" bool fortran_residual_pwd_sig_z(
+extern "C" void fortran_residual_pwd_sig_z(
     double &zz /* 0D_NOT_real in */,
     int *status /* 0D_NOT_integer in */,
     double &func_retval__ /* 0D_NOT_real out */
@@ -7668,7 +7668,7 @@ void rf_coupler_kick(
     std::optional<FixedArray2D<Real, 6, 6>> mat6 = std::nullopt,
     std::optional<bool> make_matrix = std::nullopt
 );
-extern "C" bool fortran_rf_is_on(
+extern "C" void fortran_rf_is_on(
     void *branch /* 0D_NOT_type in */,
     int *ix_ele1 /* 0D_NOT_integer in */,
     int *ix_ele2 /* 0D_NOT_integer in */,
@@ -7679,13 +7679,13 @@ bool rf_is_on(
     std::optional<int> ix_ele1 = std::nullopt,
     std::optional<int> ix_ele2 = std::nullopt
 );
-extern "C" bool fortran_rf_ref_time_offset(
+extern "C" void fortran_rf_ref_time_offset(
     void *ele /* 0D_NOT_type in */,
     double *ds /* 0D_NOT_real in */,
     double &time /* 0D_NOT_real out */
 );
 double rf_ref_time_offset(EleStruct &ele, std::optional<double> ds = std::nullopt);
-extern "C" bool fortran_rfun(
+extern "C" void fortran_rfun(
     double &u /* 0D_NOT_real in */,
     double &v /* 0D_NOT_real in */,
     double &w /* 0D_NOT_real in */,
@@ -7747,7 +7747,7 @@ FixedArray1D<Real, 10> rk_time_step1(
     std::optional<bool> print_err = std::nullopt,
     optional_ref<EmFieldStruct> extra_field = std::nullopt
 );
-extern "C" bool fortran_rotate3(
+extern "C" void fortran_rotate3(
     Bmad::array_descriptor_t &vec /* 1D_NOT_real inout */,
     double &angle /* 0D_NOT_real in */,
     Bmad::array_descriptor_t &rvec /* 1D_NOT_real out */
@@ -7809,7 +7809,7 @@ void rotate_spin_given_field(
     std::optional<FixedArray1D<Real, 3>> EL = std::nullopt,
     std::optional<FixedArray1D<Real, 4>> qrot = std::nullopt
 );
-extern "C" bool fortran_s_body_calc(
+extern "C" void fortran_s_body_calc(
     void *orbit /* 0D_NOT_type in */,
     void *ele /* 0D_NOT_type in */,
     double &s_body /* 0D_NOT_real out */
@@ -7817,13 +7817,13 @@ extern "C" bool fortran_s_body_calc(
 double s_body_calc(CoordStruct &orbit, EleStruct &ele);
 extern "C" void fortran_s_calc(void *lat /* 0D_NOT_type inout */);
 void s_calc(LatStruct &lat);
-extern "C" bool fortran_s_ref_to_s_chord(
+extern "C" void fortran_s_ref_to_s_chord(
     double &s_ref /* 0D_NOT_real in */,
     void *eleinfo /* 0D_NOT_type in */,
     double &s_chord /* 0D_NOT_real out */
 );
 double s_ref_to_s_chord(double s_ref, CsrEleInfoStruct &eleinfo);
-extern "C" bool fortran_s_source_calc(
+extern "C" void fortran_s_source_calc(
     void *kick1 /* 0D_NOT_type inout */,
     void *csr /* 0D_NOT_type in */,
     bool &err_flag /* 0D_NOT_logical out */,
@@ -8203,7 +8203,7 @@ extern "C" void fortran_set_status_flags(
     int &stat /* 0D_NOT_integer in */
 );
 BookkeepingStateStruct set_status_flags(int stat);
-extern "C" bool fortran_set_tune(
+extern "C" void fortran_set_tune(
     double &phi_a_set /* 0D_NOT_real in */,
     double &phi_b_set /* 0D_NOT_real in */,
     Bmad::array_descriptor_t &dk1 /* 1D_NOT_real in */,
@@ -8222,7 +8222,7 @@ bool set_tune(
     CoordStructAlloc1D orb,
     std::optional<bool> print_err = std::nullopt
 );
-extern "C" bool fortran_set_tune_via_group_knobs(
+extern "C" void fortran_set_tune_via_group_knobs(
     Bmad::array_descriptor_t &phi_set /* 1D_NOT_real in */,
     void *branch /* 0D_NOT_type inout */,
     const char **group_knobs /* 1D_NOT_character in */,
@@ -8288,7 +8288,7 @@ extern "C" void fortran_sigma_mat_ptc_to_bmad(
 );
 FixedArray2D<Real, 6, 6>
 sigma_mat_ptc_to_bmad(FixedArray2D<Real, 6, 6> sigma_mat_ptc, double beta0);
-extern "C" bool fortran_significant_difference(
+extern "C" void fortran_significant_difference(
     double &value1 /* 0D_NOT_real in */,
     double &value2 /* 0D_NOT_real in */,
     double *abs_tol /* 0D_NOT_real in */,
@@ -8301,7 +8301,7 @@ bool significant_difference(
     std::optional<double> abs_tol = std::nullopt,
     std::optional<double> rel_tol = std::nullopt
 );
-extern "C" bool
+extern "C" void
 fortran_skip_ele_blender(void *ele /* 0D_NOT_type inout */, bool &skip /* 0D_NOT_logical out */);
 bool skip_ele_blender(EleStruct &ele);
 extern "C" void fortran_slice_lattice(
@@ -8451,7 +8451,7 @@ Bmad::SpinConcatLinearMaps spin_concat_linear_maps(
     std::optional<CoordStructArray1D> orbit = std::nullopt,
     std::optional<FixedArray1D<string, 3>> excite_zero = std::nullopt
 );
-extern "C" bool fortran_spin_depolarization_rate(
+extern "C" void fortran_spin_depolarization_rate(
     void *branch /* 0D_NOT_type in */,
     Bmad::array_descriptor_t &match_info /* 1D_NOT_type in */,
     void *rad_int_by_ele /* 0D_NOT_type in */,
@@ -8462,7 +8462,7 @@ double spin_depolarization_rate(
     SpinMatchingStructArray1D match_info,
     RadIntAllEleStruct &rad_int_by_ele
 );
-extern "C" bool fortran_spin_dn_dpz_from_mat8(
+extern "C" void fortran_spin_dn_dpz_from_mat8(
     Bmad::array_descriptor_t &mat_1turn /* 2D_NOT_real in */,
     Bmad::array_descriptor_t &dn_dpz_partial /* 2D_NOT_real in */,
     bool &error /* 0D_NOT_logical out */,
@@ -8476,7 +8476,7 @@ Bmad::SpinDnDpzFromMat8 spin_dn_dpz_from_mat8(
     FixedArray2D<Real, 8, 8> mat_1turn,
     std::optional<FixedArray2D<Real, 3, 3>> dn_dpz_partial = std::nullopt
 );
-extern "C" bool fortran_spin_dn_dpz_from_qmap(
+extern "C" void fortran_spin_dn_dpz_from_qmap(
     Bmad::array_descriptor_t &orb_mat /* 2D_NOT_real in */,
     Bmad::array_descriptor_t &q_map /* 2D_NOT_real in */,
     Bmad::array_descriptor_t &dn_dpz_partial /* 2D_NOT_real in */,
@@ -8529,7 +8529,7 @@ struct SpinMatToEigen {
 };
 Bmad::SpinMatToEigen
 spin_mat_to_eigen(FixedArray2D<Real, 6, 6> orb_mat, FixedArray2D<Real, 4, 7> spin_map);
-extern "C" bool fortran_spin_omega(
+extern "C" void fortran_spin_omega(
     void *field /* 0D_NOT_type inout */,
     void *orbit /* 0D_NOT_type inout */,
     int &sign_z_vel /* 0D_NOT_integer in */,
@@ -8554,7 +8554,7 @@ struct SpinQuatResonanceStrengths {
 };
 Bmad::SpinQuatResonanceStrengths
 spin_quat_resonance_strengths(FixedArray1D<Complex, 6> orb_evec, FixedArray2D<Real, 4, 7> spin_q);
-extern "C" bool fortran_spin_taylor_to_linear(
+extern "C" void fortran_spin_taylor_to_linear(
     Bmad::array_descriptor_t &spin_taylor /* 1D_NOT_type in */,
     bool &normalize /* 0D_NOT_logical in */,
     Bmad::array_descriptor_t &dref_orb /* 1D_NOT_real in */,
@@ -8567,12 +8567,12 @@ FixedArray2D<Real, 4, 7> spin_taylor_to_linear(
     FixedArray1D<Real, 6> dref_orb,
     bool is_on
 );
-extern "C" bool fortran_spinor_to_polar(
+extern "C" void fortran_spinor_to_polar(
     Bmad::array_descriptor_t &spinor /* 1D_NOT_complex in */,
     void *polar /* 0D_NOT_type out */
 );
 SpinPolarStruct spinor_to_polar(FixedArray1D<Complex, 2> spinor);
-extern "C" bool fortran_spinor_to_vec(
+extern "C" void fortran_spinor_to_vec(
     Bmad::array_descriptor_t &spinor /* 1D_NOT_complex in */,
     Bmad::array_descriptor_t &vec /* 1D_NOT_real out */
 );
@@ -8699,7 +8699,7 @@ extern "C" void fortran_start_branch_at(
     bool &error /* 0D_NOT_logical out */
 );
 bool start_branch_at(LatStruct &lat, std::string ele_start, bool move_end_marker);
-extern "C" bool fortran_stream_ele_end(
+extern "C" void fortran_stream_ele_end(
     int &physical_end /* 0D_NOT_integer in */,
     int &ele_orientation /* 0D_NOT_integer in */,
     int &stream_end /* 0D_NOT_integer out */
@@ -8724,7 +8724,7 @@ struct StrongBeamSigmaCalc {
   FixedArray1D<Real, 2> dsigma_ds;
 };
 Bmad::StrongBeamSigmaCalc strong_beam_sigma_calc(EleStruct &ele, double s_pos);
-extern "C" bool fortran_strong_beam_strength(
+extern "C" void fortran_strong_beam_strength(
     void *ele /* 0D_NOT_type in */,
     double &strength /* 0D_NOT_real out */
 );
@@ -8749,7 +8749,7 @@ Bmad::SurfaceGridDisplacement surface_grid_displacement(
     double y,
     std::optional<bool> extend_grid = std::nullopt
 );
-extern "C" bool fortran_switch_attrib_value_name(
+extern "C" void fortran_switch_attrib_value_name(
     const char *attrib_name /* 0D_NOT_character in */,
     double &attrib_value /* 0D_NOT_real in */,
     void *ele /* 0D_NOT_type in */,
@@ -8992,7 +8992,7 @@ struct ToPhaseAndCouplingReading {
   bool err;
 };
 Bmad::ToPhaseAndCouplingReading to_phase_and_coupling_reading(EleStruct &ele, bool add_noise);
-extern "C" bool fortran_to_photon_angle_coords(
+extern "C" void fortran_to_photon_angle_coords(
     void *orb_in /* 0D_NOT_type in */,
     void *ele /* 0D_NOT_type in */,
     void *orb_out /* 0D_NOT_type out */
@@ -9832,7 +9832,7 @@ Bmad::TrackFromSToS track_from_s_to_s(
     std::optional<int> ix_ele_end = std::nullopt,
     std::optional<bool> one_turn = std::nullopt
 );
-extern "C" bool fortran_track_func(
+extern "C" void fortran_track_func(
     double &s_target /* 0D_NOT_real in */,
     int &status /* 0D_NOT_integer in */,
     double &dt /* 0D_NOT_real out */
@@ -9931,7 +9931,7 @@ extern "C" void fortran_transfer_fieldmap(
     int &who /* 0D_NOT_integer in */
 );
 EleStruct transfer_fieldmap(EleStruct &ele_in, int who);
-extern "C" bool fortran_transfer_fixer_params(
+extern "C" void fortran_transfer_fixer_params(
     void *fixer /* 0D_NOT_type in */,
     bool &to_stored /* 0D_NOT_logical in */,
     void *orbit /* 0D_NOT_type inout */,
@@ -10453,39 +10453,39 @@ void update_floor_angles(
     FloorPositionStruct &floor,
     optional_ref<FloorPositionStruct> floor0 = std::nullopt
 );
-extern "C" bool fortran_valid_field_calc(
+extern "C" void fortran_valid_field_calc(
     void *ele /* 0D_NOT_type in */,
     int &field_calc /* 0D_NOT_integer in */,
     bool &is_valid /* 0D_NOT_logical out */
 );
 bool valid_field_calc(EleStruct &ele, int field_calc);
-extern "C" bool fortran_valid_fringe_type(
+extern "C" void fortran_valid_fringe_type(
     void *ele /* 0D_NOT_type in */,
     int &fringe_type /* 0D_NOT_integer in */,
     bool &is_valid /* 0D_NOT_logical out */
 );
 bool valid_fringe_type(EleStruct &ele, int fringe_type);
-extern "C" bool fortran_valid_mat6_calc_method(
+extern "C" void fortran_valid_mat6_calc_method(
     void *ele /* 0D_NOT_type in */,
     int &species /* 0D_NOT_integer in */,
     int &mat6_calc_method /* 0D_NOT_integer in */,
     bool &is_valid /* 0D_NOT_logical out */
 );
 bool valid_mat6_calc_method(EleStruct &ele, int species, int mat6_calc_method);
-extern "C" bool fortran_valid_spin_tracking_method(
+extern "C" void fortran_valid_spin_tracking_method(
     void *ele /* 0D_NOT_type in */,
     int &spin_tracking_method /* 0D_NOT_integer in */,
     bool &is_valid /* 0D_NOT_logical out */
 );
 bool valid_spin_tracking_method(EleStruct &ele, int spin_tracking_method);
-extern "C" bool fortran_valid_tracking_method(
+extern "C" void fortran_valid_tracking_method(
     void *ele /* 0D_NOT_type in */,
     int &species /* 0D_NOT_integer in */,
     int &tracking_method /* 0D_NOT_integer in */,
     bool &is_valid /* 0D_NOT_logical out */
 );
 bool valid_tracking_method(EleStruct &ele, int species, int tracking_method);
-extern "C" bool fortran_value_of_attribute(
+extern "C" void fortran_value_of_attribute(
     void *ele /* 0D_NOT_type in */,
     const char *attrib_name /* 0D_NOT_character in */,
     bool &err_flag /* 0D_NOT_logical out */,
@@ -10519,20 +10519,20 @@ void value_to_line(
     std::optional<bool> ignore_if_zero = std::nullopt,
     std::optional<bool> use_comma = std::nullopt
 );
-extern "C" bool fortran_vec_to_polar(
+extern "C" void fortran_vec_to_polar(
     Bmad::array_descriptor_t &vec /* 1D_NOT_real in */,
     double *phase /* 0D_NOT_real in */,
     void *polar /* 0D_NOT_type out */
 );
 SpinPolarStruct vec_to_polar(FixedArray1D<Real, 3> vec, std::optional<double> phase = std::nullopt);
-extern "C" bool fortran_vec_to_spinor(
+extern "C" void fortran_vec_to_spinor(
     Bmad::array_descriptor_t &vec /* 1D_NOT_real in */,
     double *phase /* 0D_NOT_real in */,
     Bmad::array_descriptor_t &spinor /* 1D_NOT_complex out */
 );
 FixedArray1D<Complex, 2>
 vec_to_spinor(FixedArray1D<Real, 3> vec, std::optional<double> phase = std::nullopt);
-extern "C" bool fortran_verify_valid_name(
+extern "C" void fortran_verify_valid_name(
     const char *name /* 0D_NOT_character in */,
     int &ix_name /* 0D_NOT_integer in */,
     bool *pure_name /* 0D_NOT_logical in */,
@@ -10545,13 +10545,13 @@ bool verify_valid_name(
     std::optional<bool> pure_name = std::nullopt,
     std::optional<bool> include_wild = std::nullopt
 );
-extern "C" bool fortran_vert_angle_func(
+extern "C" void fortran_vert_angle_func(
     double &integ_prob /* 0D_NOT_real in */,
     int &status /* 0D_NOT_integer in */,
     double &d_angle /* 0D_NOT_real out */
 );
 double vert_angle_func(double integ_prob, int status);
-extern "C" bool fortran_w_mat_for_bend_angle(
+extern "C" void fortran_w_mat_for_bend_angle(
     double &angle /* 0D_NOT_real in */,
     double &ref_tilt /* 0D_NOT_real in */,
     Bmad::array_descriptor_t &r_vec /* 1D_NOT_real inout */,
@@ -10562,28 +10562,28 @@ FixedArray2D<Real, 3, 3> w_mat_for_bend_angle(
     double ref_tilt,
     std::optional<FixedArray1D<Real, 3>> r_vec = std::nullopt
 );
-extern "C" bool fortran_w_mat_for_tilt(
+extern "C" void fortran_w_mat_for_tilt(
     double &tilt /* 0D_NOT_real in */,
     bool *return_inverse /* 0D_NOT_logical in */,
     Bmad::array_descriptor_t &w_mat /* 2D_NOT_real out */
 );
 FixedArray2D<Real, 3, 3>
 w_mat_for_tilt(double tilt, std::optional<bool> return_inverse = std::nullopt);
-extern "C" bool fortran_w_mat_for_x_pitch(
+extern "C" void fortran_w_mat_for_x_pitch(
     double &x_pitch /* 0D_NOT_real in */,
     bool *return_inverse /* 0D_NOT_logical in */,
     Bmad::array_descriptor_t &w_mat /* 2D_NOT_real out */
 );
 FixedArray2D<Real, 3, 3>
 w_mat_for_x_pitch(double x_pitch, std::optional<bool> return_inverse = std::nullopt);
-extern "C" bool fortran_w_mat_for_y_pitch(
+extern "C" void fortran_w_mat_for_y_pitch(
     double &y_pitch /* 0D_NOT_real in */,
     bool *return_inverse /* 0D_NOT_logical in */,
     Bmad::array_descriptor_t &w_mat /* 2D_NOT_real out */
 );
 FixedArray2D<Real, 3, 3>
 w_mat_for_y_pitch(double y_pitch, std::optional<bool> return_inverse = std::nullopt);
-extern "C" bool fortran_wall3d_d_radius(
+extern "C" void fortran_wall3d_d_radius(
     Bmad::array_descriptor_t &position /* 1D_NOT_real in */,
     void *ele /* 0D_NOT_type in */,
     int *ix_wall /* 0D_NOT_integer in */,
@@ -10614,7 +10614,7 @@ extern "C" void fortran_wall3d_initializer(
     bool &err /* 0D_NOT_logical out */
 );
 bool wall3d_initializer(Wall3dStruct &wall3d);
-extern "C" bool fortran_wall3d_section_index(
+extern "C" void fortran_wall3d_section_index(
     double &s /* 0D_NOT_real in */,
     void *wall3d /* 0D_NOT_type in */,
     int *ix0 /* 0D_NOT_integer in */,
@@ -10626,7 +10626,7 @@ extern "C" void fortran_wall3d_section_initializer(
     bool &err /* 0D_NOT_logical out */
 );
 bool wall3d_section_initializer(Wall3dSectionStruct &section);
-extern "C" bool fortran_wall3d_to_position(
+extern "C" void fortran_wall3d_to_position(
     void *orbit /* 0D_NOT_type in */,
     void *ele /* 0D_NOT_type in */,
     Bmad::array_descriptor_t &position /* 1D_NOT_real out */
@@ -11068,14 +11068,14 @@ bool write_time_particle_distribution(
     optional_ref<BranchStruct> branch = std::nullopt,
     std::optional<std::string> format = std::nullopt
 );
-extern "C" bool fortran_xlafun(
+extern "C" void fortran_xlafun(
     double &x /* 0D_NOT_real in */,
     double &y /* 0D_NOT_real in */,
     double &z /* 0D_NOT_real in */,
     double &res /* 0D_NOT_real out */
 );
 double xlafun(double x, double y, double z);
-extern "C" bool fortran_xraylib_nist_compound(
+extern "C" void fortran_xraylib_nist_compound(
     const char *name /* 0D_NOT_character in */,
     int &indx /* 0D_NOT_integer out */
 );
@@ -11086,14 +11086,14 @@ int xraylib_nist_compound(std::string name);
 
 // Skipped unusable routine xyz_to_action:
 // - Untranslated type: * (0D)
-extern "C" bool fortran_ylafun(
+extern "C" void fortran_ylafun(
     double &x /* 0D_NOT_real in */,
     double &y /* 0D_NOT_real in */,
     double &z /* 0D_NOT_real in */,
     double &res /* 0D_NOT_real out */
 );
 double ylafun(double x, double y, double z);
-extern "C" bool fortran_z_at_surface(
+extern "C" void fortran_z_at_surface(
     void *ele /* 0D_NOT_type in */,
     double &x /* 0D_NOT_real in */,
     double &y /* 0D_NOT_real in */,
@@ -11115,7 +11115,7 @@ extern "C" void fortran_zero_ele_offsets(void *ele /* 0D_NOT_type inout */);
 void zero_ele_offsets(EleStruct &ele);
 extern "C" void fortran_zero_lr_wakes_in_lat(void *lat /* 0D_NOT_type inout */);
 void zero_lr_wakes_in_lat(LatStruct &lat);
-extern "C" bool fortran_zlafun(
+extern "C" void fortran_zlafun(
     double &x /* 0D_NOT_real in */,
     double &y /* 0D_NOT_real in */,
     double &z /* 0D_NOT_real in */,

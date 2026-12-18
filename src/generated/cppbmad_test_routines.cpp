@@ -14,6 +14,45 @@
 using namespace Bmad;
 
 using json = nlohmann::json;
+CppBmadTest::TestArgOrder CppBmadTest::test_arg_order(
+    int a,
+    int c,
+    std::optional<int> b_opt,
+    std::optional<double> d_opt,
+    std::optional<bool> e_opt
+) {
+  int b_opt_lvalue;
+  auto *_b_opt{&b_opt_lvalue};
+  if (b_opt.has_value()) {
+    b_opt_lvalue = b_opt.value();
+  } else {
+    _b_opt = nullptr;
+  }
+  double d_opt_lvalue;
+  auto *_d_opt{&d_opt_lvalue};
+  if (d_opt.has_value()) {
+    d_opt_lvalue = d_opt.value();
+  } else {
+    _d_opt = nullptr;
+  }
+  bool e_opt_lvalue;
+  auto *_e_opt{&e_opt_lvalue};
+  if (e_opt.has_value()) {
+    e_opt_lvalue = e_opt.value();
+  } else {
+    _e_opt = nullptr;
+  }
+  int _total{};
+  int _presence{};
+  fortran_test_arg_order(/* int& */ a,
+                         /* int* */ _b_opt,
+                         /* int& */ c,
+                         /* double* */ _d_opt,
+                         /* bool* */ _e_opt,
+                         /* int& */ _total,
+                         /* int& */ _presence);
+  return TestArgOrder{_total, _presence};
+}
 CppBmadTest::TestBunchStructArray CppBmadTest::test_bunch_struct_array(
     BunchStructArray1D arr_in,
     BunchStructArray1D arr_inout,
@@ -124,6 +163,36 @@ CppBmadTest::TestCharacterArray CppBmadTest::test_character_array(
                                /* void* */ _arr_in_opt,
                                /* void* */ _arr_inout_opt);
   return TestCharacterArray{std::move(arr_out), _opt_status};
+}
+CppBmadTest::TestCharacterFixedArray CppBmadTest::test_character_fixed_array(
+    FixedArray1D<string, 3> names,
+    std::optional<FixedArray1D<string, 2>> names_opt
+) {
+  // String array: one char* per element
+  std::vector<const char *> _names;
+  for (const auto &s : names)
+    _names.push_back(s.c_str());
+
+  char _joined[4097];
+  // opt_status: out NOT (CppWrapperGeneralArgumentArray) (['1'])
+  Bmad::array_descriptor_t _opt_status_desc;
+  _opt_status_desc.rank = 1;
+  FixedArray1D<Int, 1> _opt_status;
+  _opt_status_desc.data_ptr = _opt_status.data();
+  _opt_status_desc.dims[0] = _opt_status.size();
+  // Optional string array: one char* per element, none (=> nullptr) when absent
+  std::vector<const char *> _names_opt;
+  if (names_opt.has_value()) {
+    for (const auto &s : *names_opt)
+      _names_opt.push_back(s.c_str());
+  }
+
+  fortran_test_character_fixed_array(/* const char** */ _names.data(),
+                                     /* const char* */ _joined,
+                                     /* Bmad::array_descriptor_t& */ _opt_status_desc,
+                                     /* const char** */ _names_opt.size() ? _names_opt.data()
+                                                                          : nullptr);
+  return TestCharacterFixedArray{_joined, _opt_status};
 }
 CppBmadTest::TestCharacterScalar CppBmadTest::test_character_scalar(
     std::string val_in,
@@ -236,6 +305,53 @@ CppBmadTest::TestComplexScalar CppBmadTest::test_complex_scalar(
                               /* std::complex<double>* */ _val_in_opt,
                               /* std::complex<double>* */ _val_inout_opt);
   return TestComplexScalar{_val_out, _opt_status};
+}
+int CppBmadTest::test_dirty_stack() {
+  int _checksum{};
+  fortran_test_dirty_stack(/* int& */ _checksum);
+  return _checksum;
+}
+std::complex<double> CppBmadTest::test_fn_complex(std::complex<double> x) {
+  std::complex<double> _y{};
+  fortran_test_fn_complex(/* std::complex<double>& */ x, /* std::complex<double>& */ _y);
+  return _y;
+}
+int CppBmadTest::test_fn_integer(int x) {
+  int _y{};
+  fortran_test_fn_integer(/* int& */ x, /* int& */ _y);
+  return _y;
+}
+int64_t CppBmadTest::test_fn_integer8(int64_t x) {
+  int64_t _y{};
+  fortran_test_fn_integer8(/* int64_t& */ x, /* int64_t& */ _y);
+  return _y;
+}
+bool CppBmadTest::test_fn_logical(bool x) {
+  bool _y{};
+  fortran_test_fn_logical(/* bool& */ x, /* bool& */ _y);
+  return _y;
+}
+double CppBmadTest::test_fn_optional(double x, std::optional<double> scale) {
+  double scale_lvalue;
+  auto *_scale{&scale_lvalue};
+  if (scale.has_value()) {
+    scale_lvalue = scale.value();
+  } else {
+    _scale = nullptr;
+  }
+  double _y{};
+  fortran_test_fn_optional(/* double& */ x, /* double* */ _scale, /* double& */ _y);
+  return _y;
+}
+double CppBmadTest::test_fn_real(double x) {
+  double _y{};
+  fortran_test_fn_real(/* double& */ x, /* double& */ _y);
+  return _y;
+}
+long double CppBmadTest::test_fn_real16(long double x) {
+  long double _y{};
+  fortran_test_fn_real16(/* long double& */ x, /* long double& */ _y);
+  return _y;
 }
 CppBmadTest::TestInteger8Array CppBmadTest::test_integer8_array(
     FArray1D<Int8> &arr_in,
@@ -401,6 +517,49 @@ CppBmadTest::TestIntegerScalar CppBmadTest::test_integer_scalar(
                               /* int* */ _val_inout_opt);
   return TestIntegerScalar{_val_out, _opt_status};
 }
+FixedArray1D<Int, 6> CppBmadTest::test_kinds_inout(
+    int &i4,
+    int64_t &i8_,
+    double &r_rp,
+    double &r_dp,
+    long double &r_qp,
+    std::complex<double> &z_rp,
+    bool &flag,
+    optional_ref<int> i4_opt,
+    optional_ref<int64_t> i8_opt,
+    optional_ref<double> r_rp_opt,
+    optional_ref<double> r_dp_opt,
+    optional_ref<std::complex<double>> z_rp_opt,
+    optional_ref<bool> flag_opt
+) {
+  // opt_status: out NOT (CppWrapperGeneralArgumentArray) (['6'])
+  Bmad::array_descriptor_t _opt_status_desc;
+  _opt_status_desc.rank = 1;
+  FixedArray1D<Int, 6> _opt_status;
+  _opt_status_desc.data_ptr = _opt_status.data();
+  _opt_status_desc.dims[0] = _opt_status.size();
+  auto *_i4_opt = i4_opt.has_value() ? &i4_opt->get() : nullptr; // inout, optional
+  auto *_i8_opt = i8_opt.has_value() ? &i8_opt->get() : nullptr; // inout, optional
+  auto *_r_rp_opt = r_rp_opt.has_value() ? &r_rp_opt->get() : nullptr; // inout, optional
+  auto *_r_dp_opt = r_dp_opt.has_value() ? &r_dp_opt->get() : nullptr; // inout, optional
+  auto *_z_rp_opt = z_rp_opt.has_value() ? &z_rp_opt->get() : nullptr; // inout, optional
+  auto *_flag_opt = flag_opt.has_value() ? &flag_opt->get() : nullptr; // inout, optional
+  fortran_test_kinds_inout(/* int& */ i4,
+                           /* int64_t& */ i8_,
+                           /* double& */ r_rp,
+                           /* double& */ r_dp,
+                           /* long double& */ r_qp,
+                           /* std::complex<double>& */ z_rp,
+                           /* bool& */ flag,
+                           /* Bmad::array_descriptor_t& */ _opt_status_desc,
+                           /* int* */ _i4_opt,
+                           /* int64_t* */ _i8_opt,
+                           /* double* */ _r_rp_opt,
+                           /* double* */ _r_dp_opt,
+                           /* std::complex<double>* */ _z_rp_opt,
+                           /* bool* */ _flag_opt);
+  return _opt_status;
+}
 CppBmadTest::TestLogicalArray CppBmadTest::test_logical_array(
     BoolAlloc1D &arr_in,
     BoolAlloc1D &arr_inout,
@@ -460,6 +619,24 @@ CppBmadTest::TestLogicalScalar CppBmadTest::test_logical_scalar(
                               /* bool* */ _val_in_opt,
                               /* bool* */ _val_inout_opt);
   return TestLogicalScalar{_val_out, _opt_status};
+}
+CppBmadTest::TestOutOpt CppBmadTest::test_out_opt() {
+  // opt_status: out NOT (CppWrapperGeneralArgumentArray) (['4'])
+  Bmad::array_descriptor_t _opt_status_desc;
+  _opt_status_desc.rank = 1;
+  FixedArray1D<Int, 4> _opt_status;
+  _opt_status_desc.data_ptr = _opt_status.data();
+  _opt_status_desc.dims[0] = _opt_status.size();
+  int _i_out{};
+  double _r_out{};
+  bool _l_out{};
+  char _s_out[4097];
+  fortran_test_out_opt(/* Bmad::array_descriptor_t& */ _opt_status_desc,
+                       /* int& */ _i_out,
+                       /* double& */ _r_out,
+                       /* bool& */ _l_out,
+                       /* const char* */ _s_out);
+  return TestOutOpt{_opt_status, _i_out, _r_out, _l_out, _s_out};
 }
 CppBmadTest::TestReal16Scalar CppBmadTest::test_real16_scalar(
     long double val_in,
@@ -572,4 +749,9 @@ CppBmadTest::TestRealScalar CppBmadTest::test_real_scalar(
                            /* double* */ _val_in_opt,
                            /* double* */ _val_inout_opt);
   return TestRealScalar{_val_out, _opt_status};
+}
+int CppBmadTest::test_unset_out(bool set) {
+  int _val_out{};
+  fortran_test_unset_out(/* bool& */ set, /* int& */ _val_out);
+  return _val_out;
 }

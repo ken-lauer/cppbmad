@@ -10,7 +10,7 @@
 using namespace Bmad;
 
 namespace CppBmadExtra {
-extern "C" bool fortran_set_ele_misalignments(
+extern "C" void fortran_set_ele_misalignments(
     void *ele /* 0D_NOT_type inout */,
     double &x_offset /* 0D_NOT_real in */,
     double &y_offset /* 0D_NOT_real in */,

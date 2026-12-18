@@ -97,7 +97,7 @@ extern "C" void fortran_tao_allocate_var_array(
     bool &default_good_user /* 0D_NOT_logical in */
 );
 void tao_allocate_var_array(int n_var, bool default_good_user);
-extern "C" bool fortran_tao_beam_emit_calc(
+extern "C" void fortran_tao_beam_emit_calc(
     int &plane /* 0D_NOT_integer in */,
     int &emit_type /* 0D_NOT_integer in */,
     void *ele /* 0D_NOT_type in */,
@@ -119,7 +119,7 @@ bool tao_beam_track(
     int ix_branch,
     BeamStruct &beam
 );
-extern "C" bool fortran_tao_beam_track_endpoint(
+extern "C" void fortran_tao_beam_track_endpoint(
     const char *ele_id /* 0D_NOT_character in */,
     void *lat /* 0D_NOT_type in */,
     const char *branch_str /* 0D_NOT_character in */,
@@ -134,7 +134,7 @@ std::optional<EleStruct> tao_beam_track_endpoint(
     std::string where,
     TaoUniverseStruct &u
 );
-extern "C" bool fortran_tao_branch_index(
+extern "C" void fortran_tao_branch_index(
     int &ix_branch /* 0D_NOT_integer in */,
     int &ix_this /* 0D_NOT_integer out */
 );
@@ -199,7 +199,7 @@ extern "C" void fortran_tao_change_z_tune(
     bool &err_flag /* 0D_NOT_logical out */
 );
 bool tao_change_z_tune(std::string branch_str, std::string dq_str);
-extern "C" bool fortran_tao_chrom_calc_needed(
+extern "C" void fortran_tao_chrom_calc_needed(
     const char *data_type /* 0D_NOT_character in */,
     const char *data_source /* 0D_NOT_character in */,
     bool &do_chrom /* 0D_NOT_logical out */
@@ -259,7 +259,7 @@ struct TaoComplete {
   bool no_append;
 };
 Tao::TaoComplete tao_complete(std::string line, int cursor);
-extern "C" bool fortran_tao_constraint_type_name(
+extern "C" void fortran_tao_constraint_type_name(
     void *datum /* 0D_NOT_type in */,
     const char *datum_name /* 0D_NOT_character out */
 );
@@ -277,7 +277,7 @@ extern "C" void fortran_tao_create_plot_window();
 void tao_create_plot_window();
 extern "C" void fortran_tao_curve_beam_ellipse_setup(void *curve /* 0D_NOT_type inout */);
 void tao_curve_beam_ellipse_setup(TaoCurveStruct &curve);
-extern "C" bool fortran_tao_curve_check_universe(
+extern "C" void fortran_tao_curve_check_universe(
     void *curve /* 0D_NOT_type inout */,
     void *uni /* 0D_PTR_type in */,
     bool &is_ok /* 0D_NOT_logical out */
@@ -301,16 +301,16 @@ void tao_curve_datum_calc(
     TaoCurveStruct &curve,
     std::string who
 );
-extern "C" bool fortran_tao_curve_ele_ref(
+extern "C" void fortran_tao_curve_ele_ref(
     void *curve /* 0D_NOT_type in */,
     bool &point_to_ele_ref /* 0D_NOT_logical in */,
     void *ele_track /* 0D_PTR_type out */
 );
 std::optional<EleStruct> tao_curve_ele_ref(TaoCurveStruct &curve, bool point_to_ele_ref);
-extern "C" bool
+extern "C" void
 fortran_tao_curve_ix_uni(void *curve /* 0D_NOT_type in */, int &ix_uni /* 0D_NOT_integer out */);
 int tao_curve_ix_uni(TaoCurveStruct &curve);
-extern "C" bool fortran_tao_curve_name(
+extern "C" void fortran_tao_curve_name(
     void *curve /* 0D_NOT_type in */,
     bool *use_region /* 0D_NOT_logical in */,
     const char *curve_name /* 0D_NOT_character out */
@@ -327,7 +327,7 @@ struct TaoCurveRmsCalc {
   double mean;
 };
 Tao::TaoCurveRmsCalc tao_curve_rms_calc(TaoCurveStruct &curve, std::string who);
-extern "C" bool fortran_tao_d2_d1_name(
+extern "C" void fortran_tao_d2_d1_name(
     void *d1 /* 0D_NOT_type in */,
     bool *show_universe /* 0D_NOT_logical in */,
     const char *d2_d1_name /* 0D_NOT_character out */
@@ -343,7 +343,7 @@ extern "C" void fortran_tao_data_check(bool &err /* 0D_NOT_logical in */);
 void tao_data_check(bool err);
 extern "C" void fortran_tao_data_coupling_init(void *branch /* 0D_NOT_type in */);
 void tao_data_coupling_init(BranchStruct &branch);
-extern "C" bool fortran_tao_data_sanity_check(
+extern "C" void fortran_tao_data_sanity_check(
     void *datum /* 0D_NOT_type in */,
     bool &print_err /* 0D_NOT_logical in */,
     const char *default_data_type /* 0D_NOT_character in */,
@@ -387,7 +387,7 @@ std::string tao_data_useit_plot_calc(
     TaoDataStructArray1D data,
     bool check_s_position
 );
-extern "C" bool fortran_tao_datum_has_associated_ele(
+extern "C" void fortran_tao_datum_has_associated_ele(
     const char *data_type /* 0D_NOT_character in */,
     int *branch_geometry /* 0D_NOT_integer in */,
     int &has_associated_ele /* 0D_NOT_integer out */
@@ -396,7 +396,7 @@ int tao_datum_has_associated_ele(
     std::string data_type,
     std::optional<int> branch_geometry = std::nullopt
 );
-extern "C" bool fortran_tao_datum_integrate(
+extern "C" void fortran_tao_datum_integrate(
     void *datum /* 0D_NOT_type in */,
     void *branch /* 0D_NOT_type in */,
     Bmad::array_descriptor_t &s_pos /* 1D_NOT_real in */,
@@ -416,13 +416,13 @@ Tao::TaoDatumIntegrate tao_datum_integrate(
     FArray1D<Real> &s_pos,
     FArray1D<Real> &values
 );
-extern "C" bool fortran_tao_datum_name(
+extern "C" void fortran_tao_datum_name(
     void *datum /* 0D_NOT_type in */,
     bool *show_universe /* 0D_NOT_logical in */,
     const char *datum_name /* 0D_NOT_character out */
 );
 std::string tao_datum_name(TaoDataStruct &datum, std::optional<bool> show_universe = std::nullopt);
-extern "C" bool fortran_tao_datum_s_position(
+extern "C" void fortran_tao_datum_s_position(
     void *datum /* 0D_NOT_type in */,
     void *ele /* 0D_NOT_type in */,
     double &s_pos /* 0D_NOT_real out */
@@ -443,7 +443,7 @@ extern "C" void fortran_tao_dmodel_dvar_calc(
     bool &err_flag /* 0D_NOT_logical out */
 );
 bool tao_dmodel_dvar_calc(bool force_calc);
-extern "C" bool fortran_tao_do_wire_scan(
+extern "C" void fortran_tao_do_wire_scan(
     void *ele /* 0D_NOT_type in */,
     double &theta /* 0D_NOT_real in */,
     void *beam /* 0D_NOT_type in */,
@@ -510,7 +510,7 @@ fortran_tao_draw_lat_layout(void *plot /* 0D_NOT_type in */, void *graph /* 0D_N
 void tao_draw_lat_layout(TaoPlotStruct &plot, TaoGraphStruct &graph);
 extern "C" void fortran_tao_draw_plots(bool *do_clear /* 0D_NOT_logical in */);
 void tao_draw_plots(std::optional<bool> do_clear = std::nullopt);
-extern "C" bool fortran_tao_ele_geometry_with_misalignments(
+extern "C" void fortran_tao_ele_geometry_with_misalignments(
     void *datum /* 0D_NOT_type in */,
     void *ele /* 0D_NOT_type in */,
     bool &valid_value /* 0D_NOT_logical out */,
@@ -548,7 +548,7 @@ Tao::TaoEleShapeInfo tao_ele_shape_info(
     optional_ref<int> ix_shape_min = std::nullopt,
     std::optional<bool> include_undrawn = std::nullopt
 );
-extern "C" bool fortran_tao_ele_shape_input_to_struct(
+extern "C" void fortran_tao_ele_shape_input_to_struct(
     void *shape_input /* 0D_NOT_type inout */,
     const char *namelist_name /* 0D_NOT_character in */,
     void *shape_struct /* 0D_NOT_type out */
@@ -557,7 +557,7 @@ TaoEleShapeStruct tao_ele_shape_input_to_struct(
     TaoEleShapeInput &shape_input,
     std::optional<std::string> namelist_name = std::nullopt
 );
-extern "C" bool fortran_tao_ele_shape_struct_to_input(
+extern "C" void fortran_tao_ele_shape_struct_to_input(
     void *shape_struct /* 0D_NOT_type in */,
     void *shape_input /* 0D_NOT_type out */
 );
@@ -578,7 +578,7 @@ Tao::TaoEnumValueNames tao_enum_value_names(
     optional_ref<EleStruct> ele = std::nullopt,
     std::optional<bool> switch_attribs = std::nullopt
 );
-extern "C" bool fortran_tao_eval_floor_orbit(
+extern "C" void fortran_tao_eval_floor_orbit(
     void *datum /* 0D_NOT_type in */,
     void *ele /* 0D_NOT_type in */,
     void *orbit /* 0D_NOT_type in */,
@@ -620,7 +620,7 @@ Tao::TaoEvaluateADatum tao_evaluate_a_datum(
     std::optional<bool> called_from_lat_calc = std::nullopt,
     std::optional<bool> print_err = std::nullopt
 );
-extern "C" bool fortran_tao_evaluate_datum_at_s(
+extern "C" void fortran_tao_evaluate_datum_at_s(
     void *datum /* 0D_NOT_type in */,
     void *tao_lat /* 0D_NOT_type in */,
     void *ele /* 0D_PTR_type in */,
@@ -874,7 +874,7 @@ Tao::TaoEvaluateTree tao_evaluate_tree(
     std::string expression,
     std::optional<TaoExpressionInfoStructAlloc1D> info_in = std::nullopt
 );
-extern "C" bool fortran_tao_evaluate_tune(
+extern "C" void fortran_tao_evaluate_tune(
     const char *q_str /* 0D_NOT_character in */,
     double &q0 /* 0D_NOT_real in */,
     bool &delta_input /* 0D_NOT_logical in */,
@@ -890,7 +890,7 @@ std::string tao_expression_hash_substitute(
     std::string expression_in,
     optional_ref<EleStruct> eval_ele = std::nullopt
 );
-extern "C" bool fortran_tao_expression_tree_to_string(
+extern "C" void fortran_tao_expression_tree_to_string(
     void *tree /* 0D_NOT_type in */,
     bool *include_root /* 0D_NOT_logical in */,
     int *n_node /* 0D_NOT_integer in */,
@@ -1090,7 +1090,7 @@ extern "C" void fortran_tao_graph_histogram_setup(
     void *graph /* 0D_NOT_type inout */
 );
 void tao_graph_histogram_setup(TaoPlotStruct &plot, TaoGraphStruct &graph);
-extern "C" bool fortran_tao_graph_name(
+extern "C" void fortran_tao_graph_name(
     void *graph /* 0D_NOT_type in */,
     bool *use_region /* 0D_NOT_logical in */,
     const char *graph_name /* 0D_NOT_character out */
@@ -1289,7 +1289,7 @@ extern "C" void fortran_tao_inject_particle(
     int &ix_branch /* 0D_NOT_integer in */
 );
 void tao_inject_particle(TaoUniverseStruct &u, TaoLatticeStruct &model, int ix_branch);
-extern "C" bool fortran_tao_is_valid_name(
+extern "C" void fortran_tao_is_valid_name(
     const char *name /* 0D_NOT_character in */,
     const char *why_invalid /* 0D_NOT_character out */,
     bool &is_valid /* 0D_NOT_logical out */
@@ -1321,7 +1321,7 @@ extern "C" void fortran_tao_lat_bookkeeper(
     bool &err_flag /* 0D_NOT_logical out */
 );
 bool tao_lat_bookkeeper(TaoUniverseStruct &u, TaoLatticeStruct &tao_lat);
-extern "C" bool fortran_tao_lat_emit_calc(
+extern "C" void fortran_tao_lat_emit_calc(
     int &plane /* 0D_NOT_integer in */,
     int &emit_type /* 0D_NOT_integer in */,
     void *ele /* 0D_NOT_type in */,
@@ -1329,7 +1329,7 @@ extern "C" bool fortran_tao_lat_emit_calc(
     double &emit /* 0D_NOT_real out */
 );
 double tao_lat_emit_calc(int plane, int emit_type, EleStruct &ele, NormalModesStruct &modes);
-extern "C" bool fortran_tao_lat_sigma_calc_needed(
+extern "C" void fortran_tao_lat_sigma_calc_needed(
     const char *data_type /* 0D_NOT_character in */,
     const char *data_source /* 0D_NOT_character in */,
     bool &do_lat_sigma /* 0D_NOT_logical out */
@@ -1440,7 +1440,7 @@ Tao::TaoLocateElements tao_locate_elements(
 );
 extern "C" void fortran_tao_mark_lattice_ele(void *lat /* 0D_NOT_type inout */);
 void tao_mark_lattice_ele(LatStruct &lat);
-extern "C" bool
+extern "C" void
 fortran_tao_merit(bool &calc_ok /* 0D_NOT_logical out */, double &this_merit /* 0D_NOT_real out */);
 struct TaoMerit {
   bool calc_ok;
@@ -1475,7 +1475,7 @@ extern "C" void fortran_tao_next_word(
     const char *word /* 0D_NOT_character out */
 );
 std::string tao_next_word(std::string &line);
-extern "C" bool fortran_tao_one_turn_map_calc_needed(
+extern "C" void fortran_tao_one_turn_map_calc_needed(
     const char *data_type /* 0D_NOT_character in */,
     const char *data_source /* 0D_NOT_character in */,
     bool &do_one_turn_map /* 0D_NOT_logical out */
@@ -1494,26 +1494,26 @@ int tao_open_file(
     int error_severity,
     std::optional<bool> binary = std::nullopt
 );
-extern "C" bool
+extern "C" void
 fortran_tao_open_scratch_file(bool &err /* 0D_NOT_logical out */, int &iu /* 0D_NOT_integer out */);
 struct TaoOpenScratchFile {
   bool err;
   int iu;
 };
 Tao::TaoOpenScratchFile tao_open_scratch_file();
-extern "C" bool fortran_tao_optimization_status(
+extern "C" void fortran_tao_optimization_status(
     void *datum /* 0D_NOT_type in */,
     const char *why_str /* 0D_NOT_character out */
 );
 std::string tao_optimization_status(TaoDataStruct &datum);
 extern "C" void fortran_tao_orbit_beta_wave_anal(void *plot /* 0D_NOT_type inout */);
 void tao_orbit_beta_wave_anal(TaoPlotStruct &plot);
-extern "C" bool fortran_tao_oreint_building_wall_pt(
+extern "C" void fortran_tao_oreint_building_wall_pt(
     void *pt_in /* 0D_NOT_type in */,
     void *pt_out /* 0D_NOT_type out */
 );
 TaoBuildingWallPointStruct tao_oreint_building_wall_pt(TaoBuildingWallPointStruct &pt_in);
-extern "C" bool fortran_tao_param_value_at_s(
+extern "C" void fortran_tao_param_value_at_s(
     const char *dat_name /* 0D_NOT_character in */,
     void *ele_to_s /* 0D_NOT_type in */,
     void *ele_here /* 0D_NOT_type in */,
@@ -1614,7 +1614,7 @@ Tao::TaoParticleDataValue
 tao_particle_data_value(std::string data_type, CoordStructArray1D p, EleStruct &ele, int ix_bunch);
 extern "C" void fortran_tao_pause_cmd(double &time /* 0D_NOT_real in */);
 void tao_pause_cmd(double time);
-extern "C" bool fortran_tao_phase_space_axis_index(
+extern "C" void fortran_tao_phase_space_axis_index(
     const char *data_type /* 0D_NOT_character in */,
     bool &err /* 0D_NOT_logical in */,
     int &ix_axis /* 0D_NOT_integer out */
@@ -1700,18 +1700,18 @@ struct TaoPointerToBranches {
   bool err;
 };
 Tao::TaoPointerToBranches tao_pointer_to_branches(std::string branch_str);
-extern "C" bool fortran_tao_pointer_to_building_wall_shape(
+extern "C" void fortran_tao_pointer_to_building_wall_shape(
     const char *wall_name /* 0D_NOT_character in */,
     void *e_shape /* 0D_PTR_type out */
 );
 std::optional<TaoEleShapeStruct> tao_pointer_to_building_wall_shape(std::string wall_name);
-extern "C" bool fortran_tao_pointer_to_datum(
+extern "C" void fortran_tao_pointer_to_datum(
     void *d1 /* 0D_NOT_type in */,
     const char *ele_name /* 0D_NOT_character in */,
     void *datum_ptr /* 0D_PTR_type out */
 );
 std::optional<TaoDataStruct> tao_pointer_to_datum(TaoD1DataStruct &d1, std::string ele_name);
-extern "C" bool fortran_tao_pointer_to_datum_ele(
+extern "C" void fortran_tao_pointer_to_datum_ele(
     void *lat /* 0D_NOT_type in */,
     const char *ele_name /* 0D_NOT_character in */,
     int &ix_ele /* 0D_NOT_integer in */,
@@ -1733,7 +1733,7 @@ Tao::TaoPointerToDatumEle tao_pointer_to_datum_ele(
     TaoDataStruct &datum,
     std::optional<bool> print_err = std::nullopt
 );
-extern "C" bool fortran_tao_pointer_to_ele_shape(
+extern "C" void fortran_tao_pointer_to_ele_shape(
     int &ix_uni /* 0D_NOT_integer in */,
     void *ele /* 0D_NOT_type in */,
     Bmad::array_descriptor_t &ele_shape /* 1D_NOT_type in */,
@@ -1755,21 +1755,21 @@ Tao::TaoPointerToEleShape tao_pointer_to_ele_shape(
     optional_ref<int> ix_shape_min = std::nullopt,
     std::optional<bool> include_undrawn = std::nullopt
 );
-extern "C" bool fortran_tao_pointer_to_tao_lat(
+extern "C" void fortran_tao_pointer_to_tao_lat(
     void *u /* 0D_NOT_type in */,
     int *lat_type /* 0D_NOT_integer in */,
     void *tao_lat /* 0D_PTR_type out */
 );
 std::optional<TaoLatticeStruct>
 tao_pointer_to_tao_lat(TaoUniverseStruct &u, std::optional<int> lat_type = std::nullopt);
-extern "C" bool fortran_tao_pointer_to_universe_int(
+extern "C" void fortran_tao_pointer_to_universe_int(
     int &ix_uni /* 0D_NOT_integer in */,
     bool *neg2_to_default /* 0D_NOT_logical in */,
     void *u /* 0D_PTR_type out */
 );
 std::optional<TaoUniverseStruct>
 tao_pointer_to_universe(int ix_uni, std::optional<bool> neg2_to_default = std::nullopt);
-extern "C" bool fortran_tao_pointer_to_universe_str(
+extern "C" void fortran_tao_pointer_to_universe_str(
     const char *string /* 0D_NOT_character inout */,
     bool *neg2_to_default /* 0D_NOT_logical in */,
     void *u /* 0D_PTR_type out */
@@ -1840,7 +1840,7 @@ extern "C" void fortran_tao_python_cmd(const char *input_str /* 0D_NOT_character
 void tao_python_cmd(std::string input_str);
 extern "C" void fortran_tao_quiet_set(const char *set /* 0D_NOT_character in */);
 void tao_quiet_set(std::string set);
-extern "C" bool fortran_tao_rad_int_calc_needed(
+extern "C" void fortran_tao_rad_int_calc_needed(
     const char *data_type /* 0D_NOT_character in */,
     const char *data_source /* 0D_NOT_character in */,
     bool &do_rad_int /* 0D_NOT_logical out */
@@ -1881,7 +1881,7 @@ void tao_read_cmd(std::string which, std::string unis, std::string file, bool si
 
 // Skipped unusable routine tao_read_in_patterns:
 // - Module name unset
-extern "C" bool fortran_tao_read_phase_space_index(
+extern "C" void fortran_tao_read_phase_space_index(
     const char *name /* 0D_NOT_character in */,
     int &ixc /* 0D_NOT_integer in */,
     bool *print_err /* 0D_NOT_logical in */,
@@ -2437,7 +2437,7 @@ bool tao_single_track(
     int ix_branch,
     std::optional<bool> print_err = std::nullopt
 );
-extern "C" bool fortran_tao_spin_matrices_calc_needed(
+extern "C" void fortran_tao_spin_matrices_calc_needed(
     const char *data_type /* 0D_NOT_character in */,
     const char *data_source /* 0D_NOT_character in */,
     bool &do_calc /* 0D_NOT_logical out */
@@ -2461,13 +2461,13 @@ struct TaoSplitComponent {
   bool err;
 };
 Tao::TaoSplitComponent tao_split_component(std::string comp_str);
-extern "C" bool fortran_tao_srdt_calc_needed(
+extern "C" void fortran_tao_srdt_calc_needed(
     const char *data_type /* 0D_NOT_character in */,
     const char *data_source /* 0D_NOT_character in */,
     int &do_srdt /* 0D_NOT_integer out */
 );
 int tao_srdt_calc_needed(std::string data_type, std::string data_source);
-extern "C" bool fortran_tao_subin_uni_number(
+extern "C" void fortran_tao_subin_uni_number(
     const char *name_in /* 0D_NOT_character in */,
     int &ix_uni /* 0D_NOT_integer in */,
     const char *name_out /* 0D_NOT_character out */,
@@ -2483,7 +2483,7 @@ Tao::TaoSubinUniNumber tao_subin_uni_number(std::string name_in, int ix_uni);
 // - Variable inout sized array: 2D_NOT_real
 extern "C" void fortran_tao_svd_optimizer(bool &abort /* 0D_NOT_logical out */);
 bool tao_svd_optimizer();
-extern "C" bool fortran_tao_switches_for(
+extern "C" void fortran_tao_switches_for(
     const char *context /* 0D_NOT_character in */,
     void *switches /* 1D_ALLOC_character out */
 );
@@ -2555,7 +2555,7 @@ void tao_to_top10(
     int c_index,
     std::string order
 );
-extern "C" bool fortran_tao_too_many_particles_lost(
+extern "C" void fortran_tao_too_many_particles_lost(
     void *beam /* 0D_NOT_type inout */,
     bool &no_beam /* 0D_NOT_logical out */
 );
@@ -2569,7 +2569,7 @@ extern "C" void fortran_tao_top_level(
     int &errcode /* 0D_NOT_integer out */
 );
 int tao_top_level(std::optional<std::string> command = std::nullopt);
-extern "C" bool fortran_tao_tracking_ele_index(
+extern "C" void fortran_tao_tracking_ele_index(
     void *ele /* 0D_PTR_type in */,
     void *datum /* 0D_NOT_type in */,
     int &ix_branch /* 0D_NOT_integer out */,
@@ -2587,12 +2587,12 @@ extern "C" void fortran_tao_type_expression_tree(
     int *indent /* 0D_NOT_integer in */
 );
 void tao_type_expression_tree(TaoEvalNodeStruct &tree, std::optional<int> indent = std::nullopt);
-extern "C" bool fortran_tao_uni_atsign_index(
+extern "C" void fortran_tao_uni_atsign_index(
     const char *string /* 0D_NOT_character in */,
     int &ix_amp /* 0D_NOT_integer out */
 );
 int tao_uni_atsign_index(std::string string);
-extern "C" bool fortran_tao_universe_index(
+extern "C" void fortran_tao_universe_index(
     int &i_uni /* 0D_NOT_integer in */,
     bool *neg2_to_default /* 0D_NOT_logical in */,
     int &i_this_uni /* 0D_NOT_integer out */
@@ -2608,15 +2608,15 @@ extern "C" void fortran_tao_use_var(
     const char *var_name /* 0D_NOT_character in */
 );
 void tao_use_var(std::string action, std::string var_name);
-extern "C" bool
+extern "C" void
 fortran_tao_user_is_terminating_optimization(bool &is_terminating /* 0D_NOT_logical out */);
 bool tao_user_is_terminating_optimization();
-extern "C" bool fortran_tao_var1_name(
+extern "C" void fortran_tao_var1_name(
     void *var /* 0D_NOT_type in */,
     const char *var1_name /* 0D_NOT_character out */
 );
 std::string tao_var1_name(TaoVarStruct &var);
-extern "C" bool fortran_tao_var_attrib_name(
+extern "C" void fortran_tao_var_attrib_name(
     void *var /* 0D_NOT_type in */,
     const char *var_attrib_name /* 0D_NOT_character out */
 );

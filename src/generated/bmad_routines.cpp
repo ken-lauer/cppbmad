@@ -13455,11 +13455,10 @@ bool Bmad::set_tune_via_group_knobs(
   _phi_set_desc.rank = 1;
   _phi_set_desc.data_ptr = phi_set.data();
   _phi_set_desc.dims[0] = phi_set.size();
-  // String array
-  std::vector<const char *> _group_knobs{group_knobs.size()};
-  for (size_t i{0}; i < group_knobs.size(); i++) {
-    _group_knobs.push_back(group_knobs[i].data());
-  }
+  // String array: one char* per element
+  std::vector<const char *> _group_knobs;
+  for (const auto &s : group_knobs)
+    _group_knobs.push_back(s.c_str());
 
   // intent=inout allocatable type array
   bool print_err_lvalue;
@@ -13472,8 +13471,7 @@ bool Bmad::set_tune_via_group_knobs(
   bool _ok{};
   fortran_set_tune_via_group_knobs(/* Bmad::array_descriptor_t& */ _phi_set_desc,
                                    /* void* */ branch.get_fortran_ptr(),
-                                   /* const char** */ _group_knobs.size() ? _group_knobs.data()
-                                                                          : nullptr,
+                                   /* const char** */ _group_knobs.data(),
                                    /* void* */ orb.get_fortran_ptr(),
                                    /* bool* */ _print_err,
                                    /* bool& */ _ok);
@@ -13873,10 +13871,11 @@ Bmad::SpinConcatLinearMaps Bmad::spin_concat_linear_maps(
     _orbit_desc.dims[0] = 0;
   }
   _orbit_desc.strides[0] = 1;
-  // Optional string array
-  std::vector<const char *> _excite_zero{excite_zero.has_value() ? excite_zero->size() : 0};
-  for (size_t i{0}; i < _excite_zero.size(); i++) {
-    _excite_zero.push_back(excite_zero->data()[i].data());
+  // Optional string array: one char* per element, none (=> nullptr) when absent
+  std::vector<const char *> _excite_zero;
+  if (excite_zero.has_value()) {
+    for (const auto &s : *excite_zero)
+      _excite_zero.push_back(s.c_str());
   }
 
   fortran_spin_concat_linear_maps(/* bool& */ _err_flag,

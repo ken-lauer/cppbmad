@@ -87,12 +87,12 @@ extern "C" void fortran_count_lines_in_file(
     int &lines /* 0D_NOT_integer out */
 );
 int count_lines_in_file(std::string file_name);
-extern "C" bool
+extern "C" void
 fortran_hom_voltage(void *lr_wake /* 0D_NOT_type inout */, double &voltage /* 0D_NOT_real out */);
 double hom_voltage(WakeLrModeStruct &lr_wake);
 extern "C" void fortran_insert_phase_trombone(void *branch /* 0D_NOT_type inout */);
 void insert_phase_trombone(BranchStruct &branch);
-extern "C" bool fortran_logical_to_python(
+extern "C" void fortran_logical_to_python(
     bool &logic /* 0D_NOT_logical in */,
     const char *string /* 0D_NOT_character out */
 );
@@ -102,7 +102,7 @@ std::string logical_to_python(bool logic);
 // - Module name unset
 extern "C" void fortran_rf_cav_names(void *lat /* 0D_NOT_type inout */);
 void rf_cav_names(LatStruct &lat);
-extern "C" bool fortran_set_tune_3d(
+extern "C" void fortran_set_tune_3d(
     void *branch /* 0D_NOT_type inout */,
     Bmad::array_descriptor_t &target_tunes /* 1D_NOT_real in */,
     const char *mask /* 0D_NOT_character in */,

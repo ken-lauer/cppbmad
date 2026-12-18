@@ -10,7 +10,7 @@
 using namespace Bmad;
 
 namespace SimUtils {
-extern "C" bool fortran_all_pointer_to_string(
+extern "C" void fortran_all_pointer_to_string(
     void *a_ptr /* 0D_NOT_type inout */,
     bool *err /* 0D_NOT_logical in */,
     const char *str /* 0D_NOT_character out */
@@ -18,12 +18,12 @@ extern "C" bool fortran_all_pointer_to_string(
 std::string all_pointer_to_string(AllPointerStruct &a_ptr, std::optional<bool> err = std::nullopt);
 extern "C" void fortran_allocate_thread_states();
 void allocate_thread_states();
-extern "C" bool fortran_anomalous_moment_of(
+extern "C" void fortran_anomalous_moment_of(
     int &species /* 0D_NOT_integer in */,
     double &moment /* 0D_NOT_real out */
 );
 double anomalous_moment_of(int species);
-extern "C" bool fortran_antiparticle(
+extern "C" void fortran_antiparticle(
     int &species /* 0D_NOT_integer in */,
     int &anti_species /* 0D_NOT_integer out */
 );
@@ -80,24 +80,24 @@ void apfft_ext(
     double freq,
     std::optional<int> diag = std::nullopt
 );
-extern "C" bool fortran_asinc(
+extern "C" void fortran_asinc(
     double &x /* 0D_NOT_real in */,
     int *nd /* 0D_NOT_integer in */,
     double &y /* 0D_NOT_real out */
 );
 double asinc(double x, std::optional<int> nd = std::nullopt);
-extern "C" bool fortran_assert_equal(
+extern "C" void fortran_assert_equal(
     Bmad::array_descriptor_t &int_arr /* 1D_NOT_integer in */,
     const char *err_str /* 0D_NOT_character in */,
     int &ival /* 0D_NOT_integer out */
 );
 int assert_equal(FArray1D<Int> &int_arr, std::string err_str);
-extern "C" bool fortran_atomic_number(
+extern "C" void fortran_atomic_number(
     int &species /* 0D_NOT_integer in */,
     int &atomic_num /* 0D_NOT_integer out */
 );
 int atomic_number(int species);
-extern "C" bool fortran_atomic_species_id(
+extern "C" void fortran_atomic_species_id(
     int &charge /* 0D_NOT_integer in */,
     bool &is_anti /* 0D_NOT_logical in */,
     int &atomic_num /* 0D_NOT_integer in */,
@@ -105,7 +105,7 @@ extern "C" bool fortran_atomic_species_id(
     int &species_id /* 0D_NOT_integer out */
 );
 int atomic_species_id(int charge, bool is_anti, int atomic_num, int n_nuc);
-extern "C" bool fortran_axis_angle_to_quat(
+extern "C" void fortran_axis_angle_to_quat(
     Bmad::array_descriptor_t &axis /* 1D_NOT_real in */,
     double &angle /* 0D_NOT_real in */,
     Bmad::array_descriptor_t &quat /* 1D_NOT_real out */
@@ -117,7 +117,7 @@ extern "C" void fortran_axis_angle_to_w_mat(
     Bmad::array_descriptor_t &w_mat /* 2D_NOT_real out */
 );
 FixedArray2D<Real, 3, 3> axis_angle_to_w_mat(FixedArray1D<Real, 3> axis, double angle);
-extern "C" bool fortran_bicubic_cmplx_eval(
+extern "C" void fortran_bicubic_cmplx_eval(
     double &x_norm /* 0D_NOT_real in */,
     double &y_norm /* 0D_NOT_real in */,
     void *bi_coef /* 0D_NOT_type in */,
@@ -140,7 +140,7 @@ bicubic_cmplx_eval(double x_norm, double y_norm, BicubicCmplxCoefStruct &bi_coef
 // Skipped unusable routine bicubic_compute_field_at_2d_box:
 // - Array bounds handling: Calls in array bounds are not supported
 // - Translated arg count mismatch (unsupported?)
-extern "C" bool fortran_bicubic_eval(
+extern "C" void fortran_bicubic_eval(
     double &x_norm /* 0D_NOT_real in */,
     double &y_norm /* 0D_NOT_real in */,
     void *bi_coef /* 0D_NOT_type in */,
@@ -164,7 +164,7 @@ extern "C" void fortran_bicubic_interpolation_coefs(
     void *bi_coef /* 0D_NOT_type out */
 );
 BicubicCoefStruct bicubic_interpolation_coefs(FieldAt2dBoxStruct &field_at_box);
-extern "C" bool fortran_bin_2d(
+extern "C" void fortran_bin_2d(
     Bmad::array_descriptor_t &data1 /* 1D_NOT_real in */,
     Bmad::array_descriptor_t &data2 /* 1D_NOT_real in */,
     Bmad::array_descriptor_t &weight /* 1D_NOT_real in */,
@@ -187,7 +187,7 @@ GeneralBinStruct bin_2d(
     std::optional<int> n_bins1 = std::nullopt,
     std::optional<int> n_bins2 = std::nullopt
 );
-extern "C" bool fortran_bin_data(
+extern "C" void fortran_bin_data(
     Bmad::array_descriptor_t &data /* 1D_NOT_real in */,
     Bmad::array_descriptor_t &weight /* 1D_NOT_real in */,
     double *min /* 0D_NOT_real in */,
@@ -202,14 +202,14 @@ BinStruct bin_data(
     std::optional<double> max = std::nullopt,
     std::optional<int> n_bins = std::nullopt
 );
-extern "C" bool fortran_bin_data_density(
+extern "C" void fortran_bin_data_density(
     void *bin_data /* 0D_NOT_type in */,
     double &x /* 0D_NOT_real in */,
     int *order /* 0D_NOT_integer in */,
     double &r /* 0D_NOT_real out */
 );
 double bin_data_density(BinStruct &bin_data, double x, std::optional<int> order = std::nullopt);
-extern "C" bool fortran_bin_data_density_2d(
+extern "C" void fortran_bin_data_density_2d(
     void *bin_data /* 0D_NOT_type in */,
     double &x /* 0D_NOT_real in */,
     double &y /* 0D_NOT_real in */,
@@ -222,14 +222,14 @@ double bin_data_density_2d(
     double y,
     std::optional<int> order = std::nullopt
 );
-extern "C" bool fortran_bin_index(
+extern "C" void fortran_bin_index(
     double &x /* 0D_NOT_real in */,
     double &bin1_x_min /* 0D_NOT_real in */,
     double &bin_delta /* 0D_NOT_real in */,
     int &ix_bin /* 0D_NOT_integer out */
 );
 int bin_index(double x, double bin1_x_min, double bin_delta);
-extern "C" bool fortran_bin_x_center(
+extern "C" void fortran_bin_x_center(
     int &ix_bin /* 0D_NOT_integer inout */,
     double &bin1_x_min /* 0D_NOT_real in */,
     double &bin_delta /* 0D_NOT_real in */,
@@ -250,7 +250,7 @@ void bit_set(int &word, int pos, bool set_to_1);
 // Skipped unusable routine bracket_index2:
 // - Array bounds handling: "Enum 'I_MIN' found in bounds 'i_min' but not in provided map."
 // - Translated arg count mismatch (unsupported?)
-extern "C" bool fortran_bracket_index_for_spline(
+extern "C" void fortran_bracket_index_for_spline(
     Bmad::array_descriptor_t &x_knot /* 1D_NOT_real in */,
     double &x /* 0D_NOT_real in */,
     int &ix0 /* 0D_NOT_integer out */,
@@ -292,25 +292,25 @@ SimUtils::Celbd celbd(double mc);
 extern "C" void
 fortran_cesr_getarg(int &i_arg /* 0D_NOT_integer in */, const char *arg /* 0D_NOT_character out */);
 std::string cesr_getarg(int i_arg);
-extern "C" bool fortran_cesr_iargc(int &func_retval__ /* 0D_NOT_integer out */);
+extern "C" void fortran_cesr_iargc(int &func_retval__ /* 0D_NOT_integer out */);
 int cesr_iargc();
 extern "C" void fortran_change_file_number(
     const char *file_name /* 0D_NOT_character in */,
     int &change /* 0D_NOT_integer in */
 );
 void change_file_number(std::string file_name, int change);
-extern "C" bool fortran_charge_of(
+extern "C" void fortran_charge_of(
     int &species /* 0D_NOT_integer in */,
     int *default_ /* 0D_NOT_integer in */,
     int &charge /* 0D_NOT_integer out */
 );
 int charge_of(int species, std::optional<int> default_ = std::nullopt);
-extern "C" bool fortran_charge_to_mass_of(
+extern "C" void fortran_charge_to_mass_of(
     int &species /* 0D_NOT_integer in */,
     double &charge_mass_ratio /* 0D_NOT_real out */
 );
 double charge_to_mass_of(int species);
-extern "C" bool fortran_coarse_frequency_estimate(
+extern "C" void fortran_coarse_frequency_estimate(
     Bmad::array_descriptor_t &data /* 1D_NOT_real in */,
     bool *error /* 0D_NOT_logical in */,
     double &frequency /* 0D_NOT_real out */
@@ -323,16 +323,16 @@ extern "C" void fortran_complex_error_function(
     double &zi /* 0D_NOT_real in */
 );
 void complex_error_function(double wr, double wi, double zr, double zi);
-extern "C" bool
+extern "C" void
 fortran_cos_one(double &angle /* 0D_NOT_real in */, double &cos1 /* 0D_NOT_real out */);
 double cos_one(double angle);
-extern "C" bool fortran_cosc(
+extern "C" void fortran_cosc(
     double &x /* 0D_NOT_real in */,
     int *nd /* 0D_NOT_integer in */,
     double &y /* 0D_NOT_real out */
 );
 double cosc(double x, std::optional<int> nd = std::nullopt);
-extern "C" bool fortran_count_at_index(
+extern "C" void fortran_count_at_index(
     void *bin_data /* 0D_NOT_type inout */,
     int &index /* 0D_NOT_integer in */,
     double &c /* 0D_NOT_real out */
@@ -348,7 +348,7 @@ double count_at_index(BinStruct &bin_data, int index);
 
 // Skipped unusable routine cplx_mat_make_unit:
 // - Variable inout sized array: 2D_NOT_complex
-extern "C" bool fortran_create_a_spline(
+extern "C" void fortran_create_a_spline(
     Bmad::array_descriptor_t &r0 /* 1D_NOT_real in */,
     Bmad::array_descriptor_t &r1 /* 1D_NOT_real in */,
     double &slope0 /* 0D_NOT_real in */,
@@ -356,7 +356,7 @@ extern "C" bool fortran_create_a_spline(
     void *spline /* 0D_NOT_type out */
 );
 SplineStruct create_a_spline(FArray1D<Real> &r0, FArray1D<Real> &r1, double slope0, double slope1);
-extern "C" bool fortran_cross_product(
+extern "C" void fortran_cross_product(
     Bmad::array_descriptor_t &a /* 1D_NOT_real in */,
     Bmad::array_descriptor_t &b /* 1D_NOT_real in */,
     Bmad::array_descriptor_t &c /* 1D_NOT_real out */
@@ -417,19 +417,19 @@ void display_size_and_resolution(
     std::optional<int> x_pix = std::nullopt,
     std::optional<int> y_pix = std::nullopt
 );
-extern "C" bool fortran_dj_bessel(
+extern "C" void fortran_dj_bessel(
     int &m /* 0D_NOT_integer in */,
     double &arg /* 0D_NOT_real in */,
     double &dj_bes /* 0D_NOT_real out */
 );
 double dj_bessel(int m, double arg);
-extern "C" bool fortran_djb_hash(
+extern "C" void fortran_djb_hash(
     const char *str /* 0D_NOT_character in */,
     int *old_hash /* 0D_NOT_integer in */,
     int &hash /* 0D_NOT_integer out */
 );
 int djb_hash(std::string str, std::optional<int> old_hash = std::nullopt);
-extern "C" bool fortran_djb_str_hash(
+extern "C" void fortran_djb_str_hash(
     const char *in_str /* 0D_NOT_character in */,
     const char *hash_str /* 0D_NOT_character out */
 );
@@ -497,7 +497,7 @@ extern "C" void fortran_end_akima_spline_calc(
 void end_akima_spline_calc(SplineStructArray1D spline, int which_end);
 extern "C" void fortran_err_exit(const char *err_str /* 0D_NOT_character in */);
 void err_exit(std::optional<std::string> err_str = std::nullopt);
-extern "C" bool
+extern "C" void
 fortran_factorial(int &n /* 0D_NOT_integer in */, double &fact /* 0D_NOT_real out */);
 double factorial(int n);
 extern "C" void fortran_faddeeva_function(
@@ -566,36 +566,36 @@ void file_suffixer(
     std::string suffix,
     bool add_switch
 );
-extern "C" bool fortran_find_location_int(
+extern "C" void fortran_find_location_int(
     Bmad::array_descriptor_t &arr /* 1D_NOT_integer inout */,
     int &value /* 0D_NOT_integer in */,
     int &ix_match /* 0D_NOT_integer out */
 );
 int find_location(FArray1D<Int> &arr, int value);
-extern "C" bool fortran_find_location_logic(
+extern "C" void fortran_find_location_logic(
     void *arr /* 1D_ALLOC_logical inout */,
     bool &value /* 0D_NOT_logical in */,
     int &ix_match /* 0D_NOT_integer out */
 );
 int find_location(BoolAlloc1D &arr, bool value);
-extern "C" bool fortran_find_location_real(
+extern "C" void fortran_find_location_real(
     Bmad::array_descriptor_t &arr /* 1D_NOT_real in */,
     double &value /* 0D_NOT_real in */,
     int &ix_match /* 0D_NOT_integer out */
 );
 int find_location(FArray1D<Real> &arr, double value);
-extern "C" bool fortran_find_location_str(
+extern "C" void fortran_find_location_str(
     void *arr /* 1D_NOT_character inout */,
     const char *value /* 0D_NOT_character in */,
     int &ix_match /* 0D_NOT_integer out */
 );
 int find_location(CharacterAlloc1D &arr, std::string value);
-extern "C" bool fortran_fine_frequency_estimate(
+extern "C" void fortran_fine_frequency_estimate(
     Bmad::array_descriptor_t &data /* 1D_NOT_real in */,
     double &frequency /* 0D_NOT_real out */
 );
 double fine_frequency_estimate(FArray1D<Real> &data);
-extern "C" bool fortran_fixedwindowls(
+extern "C" void fortran_fixedwindowls(
     double &ynew /* 0D_NOT_real in */,
     int &id /* 0D_NOT_integer in */,
     double &z /* 0D_NOT_real out */
@@ -627,7 +627,7 @@ struct Gelbd {
   double eld;
 };
 SimUtils::Gelbd gelbd(double phi, double mc);
-extern "C" bool fortran_gen_complete_elliptic(
+extern "C" void fortran_gen_complete_elliptic(
     double &kc /* 0D_NOT_real in */,
     double &p /* 0D_NOT_real in */,
     double &c /* 0D_NOT_real in */,
@@ -642,7 +642,7 @@ double gen_complete_elliptic(
     double s,
     std::optional<double> err_tol = std::nullopt
 );
-extern "C" bool fortran_general_bin_count(
+extern "C" void fortran_general_bin_count(
     void *bin_data /* 0D_NOT_type inout */,
     int &ix1 /* 0D_NOT_integer in */,
     int *ix2 /* 0D_NOT_integer in */,
@@ -655,7 +655,7 @@ double general_bin_count(
     std::optional<int> ix2 = std::nullopt,
     std::optional<int> ix3 = std::nullopt
 );
-extern "C" bool fortran_general_bin_index(
+extern "C" void fortran_general_bin_index(
     void *bin_data /* 0D_NOT_type inout */,
     int &ix1 /* 0D_NOT_integer in */,
     int *ix2 /* 0D_NOT_integer in */,
@@ -668,7 +668,7 @@ int general_bin_index(
     std::optional<int> ix2 = std::nullopt,
     std::optional<int> ix3 = std::nullopt
 );
-extern "C" bool fortran_general_bin_index_in_bounds(
+extern "C" void fortran_general_bin_index_in_bounds(
     void *bin_data /* 0D_NOT_type inout */,
     int &ix1 /* 0D_NOT_integer in */,
     int *ix2 /* 0D_NOT_integer in */,
@@ -713,13 +713,13 @@ extern "C" void fortran_hanhan(
     Bmad::array_descriptor_t &hh /* 1D_NOT_real inout */
 );
 void hanhan(int N, FArray1D<Real> &hh);
-extern "C" bool fortran_i_bessel(
+extern "C" void fortran_i_bessel(
     int &m /* 0D_NOT_integer in */,
     double &arg /* 0D_NOT_real in */,
     double &i_bes /* 0D_NOT_real out */
 );
 double i_bessel(int m, double arg);
-extern "C" bool fortran_i_bessel_extended(
+extern "C" void fortran_i_bessel_extended(
     int &m /* 0D_NOT_integer in */,
     double &arg /* 0D_NOT_real in */,
     std::complex<double> &i_bes /* 0D_NOT_complex out */
@@ -732,13 +732,13 @@ extern "C" void fortran_increment_file_number(
     const char *cnumber /* 0D_NOT_character in */
 );
 void increment_file_number(std::string file_name, int digits, int number, std::string cnumber);
-extern "C" bool fortran_index_nocase(
+extern "C" void fortran_index_nocase(
     const char *string1 /* 0D_NOT_character in */,
     const char *string2 /* 0D_NOT_character in */,
     int &indx /* 0D_NOT_integer out */
 );
 int index_nocase(std::string string1, std::string string2);
-extern "C" bool fortran_initfixedwindowls(
+extern "C" void fortran_initfixedwindowls(
     int &N /* 0D_NOT_integer in */,
     double &dt /* 0D_NOT_real in */,
     int &order /* 0D_NOT_integer in */,
@@ -751,13 +751,13 @@ void initial_lmdif();
 
 // Skipped unusable routine int_logic:
 // - Routine in configuration skip list
-extern "C" bool fortran_int_str(
+extern "C" void fortran_int_str(
     int &int_ /* 0D_NOT_integer in */,
     int *width /* 0D_NOT_integer in */,
     const char *str /* 0D_ALLOC_character out */
 );
 std::string int_str(int int_, std::optional<int> width = std::nullopt);
-extern "C" bool fortran_interpolated_fft(
+extern "C" void fortran_interpolated_fft(
     Bmad::array_descriptor_t &cdata /* 1D_NOT_complex inout */,
     bool &calc_ok /* 0D_NOT_logical in */,
     int *opt_dump_spectrum /* 0D_NOT_integer in */,
@@ -770,7 +770,7 @@ double interpolated_fft(
     std::optional<int> opt_dump_spectrum = std::nullopt,
     std::optional<int> opt_dump_index = std::nullopt
 );
-extern "C" bool fortran_interpolated_fft_gsl(
+extern "C" void fortran_interpolated_fft_gsl(
     Bmad::array_descriptor_t &cdata /* 1D_NOT_complex inout */,
     bool &calc_ok /* 0D_NOT_logical in */,
     int *opt_dump_spectrum /* 0D_NOT_integer in */,
@@ -792,28 +792,28 @@ double interpolated_fft_gsl(
 // - Argument not defined: tol (have: [])
 // - Argument not defined: x (have: [])
 // - Translated arg count mismatch (unsupported?)
-extern "C" bool fortran_is_alphabetic(
+extern "C" void fortran_is_alphabetic(
     const char *string /* 0D_NOT_character in */,
     const char *valid_chars /* 0D_NOT_character in */,
     bool &is_alpha /* 0D_NOT_logical out */
 );
 bool is_alphabetic(std::string string, std::optional<std::string> valid_chars = std::nullopt);
-extern "C" bool fortran_is_decreasing_sequence(
+extern "C" void fortran_is_decreasing_sequence(
     Bmad::array_descriptor_t &array /* 1D_NOT_real in */,
     bool *strict /* 0D_NOT_logical in */,
     bool &is_decreasing /* 0D_NOT_logical out */
 );
 bool is_decreasing_sequence(FArray1D<Real> &array, std::optional<bool> strict = std::nullopt);
-extern "C" bool
+extern "C" void
 fortran_is_false(double &param /* 0D_NOT_real in */, bool &this_false /* 0D_NOT_logical out */);
 bool is_false(double param);
-extern "C" bool fortran_is_increasing_sequence(
+extern "C" void fortran_is_increasing_sequence(
     Bmad::array_descriptor_t &array /* 1D_NOT_real in */,
     bool *strict /* 0D_NOT_logical in */,
     bool &is_increasing /* 0D_NOT_logical out */
 );
 bool is_increasing_sequence(FArray1D<Real> &array, std::optional<bool> strict = std::nullopt);
-extern "C" bool fortran_is_integer(
+extern "C" void fortran_is_integer(
     const char *string /* 0D_NOT_character in */,
     int *int_ /* 0D_NOT_integer in */,
     const char *delims /* 0D_NOT_character in */,
@@ -826,13 +826,13 @@ bool is_integer(
     std::optional<std::string> delims = std::nullopt,
     std::optional<int> ix_word = std::nullopt
 );
-extern "C" bool fortran_is_logical(
+extern "C" void fortran_is_logical(
     const char *string /* 0D_NOT_character in */,
     bool *ignore /* 0D_NOT_logical in */,
     bool &valid /* 0D_NOT_logical out */
 );
 bool is_logical(std::string string, std::optional<bool> ignore = std::nullopt);
-extern "C" bool fortran_is_real(
+extern "C" void fortran_is_real(
     const char *string /* 0D_NOT_character in */,
     bool *ignore /* 0D_NOT_logical in */,
     double *real_num /* 0D_NOT_real in */,
@@ -843,18 +843,18 @@ bool is_real(
     std::optional<bool> ignore = std::nullopt,
     std::optional<double> real_num = std::nullopt
 );
-extern "C" bool fortran_is_subatomic_species(
+extern "C" void fortran_is_subatomic_species(
     int &species /* 0D_NOT_integer in */,
     bool &is_subatomic /* 0D_NOT_logical out */
 );
 bool is_subatomic_species(int species);
-extern "C" bool
+extern "C" void
 fortran_is_true(double &param /* 0D_NOT_real in */, bool &this_true /* 0D_NOT_logical out */);
 bool is_true(double param);
 
 // Skipped unusable routine isatty:
 // - Routine in configuration skip list
-extern "C" bool fortran_j_bessel(
+extern "C" void fortran_j_bessel(
     int &m /* 0D_NOT_integer in */,
     double &arg /* 0D_NOT_real in */,
     double &j_bes /* 0D_NOT_real out */
@@ -914,17 +914,17 @@ FixedArray1D<Real, 3> linear_fit_2d(FArray1D<Real> &x, FArray1D<Real> &y, FArray
 // - Array bounds handling: "Enum 'IX_MIN' found in bounds 'ix_min' but not in provided map."
 // - Array bounds handling: "Enum 'IX_MIN' found in bounds 'ix_min' but not in provided map."
 // - Translated arg count mismatch (unsupported?)
-extern "C" bool
+extern "C" void
 fortran_logic_str(bool &logic /* 0D_NOT_logical in */, const char *str /* 0D_NOT_character out */);
 std::string logic_str(bool logic);
-extern "C" bool fortran_lunget(int &func_retval__ /* 0D_NOT_integer out */);
+extern "C" void fortran_lunget(int &func_retval__ /* 0D_NOT_integer out */);
 int lunget();
 extern "C" void fortran_make_legal_comment(
     const char *comment_in /* 0D_NOT_character in */,
     const char *comment_out /* 0D_NOT_character in */
 );
 void make_legal_comment(std::string comment_in, std::string comment_out);
-extern "C" bool
+extern "C" void
 fortran_mass_of(int &species /* 0D_NOT_integer in */, double &mass /* 0D_NOT_real out */);
 double mass_of(int species);
 
@@ -960,13 +960,13 @@ double mass_of(int species);
 
 // Skipped unusable routine mat_type:
 // - Module name unset
-extern "C" bool fortran_match_reg(
+extern "C" void fortran_match_reg(
     const char *str /* 0D_NOT_character in */,
     const char *pat /* 0D_NOT_character in */,
     bool &is_match /* 0D_NOT_logical out */
 );
 bool match_reg(std::string str, std::string pat);
-extern "C" bool fortran_match_wild(
+extern "C" void fortran_match_wild(
     const char *string /* 0D_NOT_character in */,
     const char *template_ /* 0D_NOT_character in */,
     bool &is_match /* 0D_NOT_logical out */
@@ -991,7 +991,7 @@ void match_word(
 
 // Skipped unusable routine max_nonzero:
 // - Module name unset
-extern "C" bool fortran_maximize_projection(
+extern "C" void fortran_maximize_projection(
     double &seed /* 0D_NOT_real in */,
     Bmad::array_descriptor_t &cdata /* 1D_NOT_complex inout */,
     double &func_retval__ /* 0D_NOT_real out */
@@ -999,25 +999,25 @@ extern "C" bool fortran_maximize_projection(
 double maximize_projection(double seed, FArray1D<Complex> &cdata);
 extern "C" void fortran_milli_sleep(int &milli_sec /* 0D_NOT_integer in */);
 void milli_sleep(int milli_sec);
-extern "C" bool fortran_modulo2_dp(
+extern "C" void fortran_modulo2_dp(
     double &x /* 0D_NOT_real in */,
     double &amp /* 0D_NOT_real in */,
     double &mod2 /* 0D_NOT_real out */
 );
 double modulo2_dp(double x, double amp);
-extern "C" bool fortran_modulo2_int(
+extern "C" void fortran_modulo2_int(
     int &x /* 0D_NOT_integer in */,
     int &amp /* 0D_NOT_integer in */,
     int &mod2 /* 0D_NOT_integer out */
 );
 int modulo2_int(int x, int amp);
-extern "C" bool fortran_modulo2_qp(
+extern "C" void fortran_modulo2_qp(
     double &x /* 0D_NOT_real in */,
     double &amp /* 0D_NOT_real in */,
     double &mod2 /* 0D_NOT_real out */
 );
 double modulo2_qp(double x, double amp);
-extern "C" bool fortran_modulo2_sp(
+extern "C" void fortran_modulo2_sp(
     double &x /* 0D_NOT_real in */,
     double &amp /* 0D_NOT_real in */,
     double &mod2 /* 0D_NOT_real out */
@@ -1028,10 +1028,10 @@ extern "C" void fortran_molecular_components(
     void *component /* 1D_ALLOC_type out */
 );
 MolecularComponentStructAlloc1D molecular_components(std::string molecule);
-extern "C" bool
+extern "C" void
 fortran_n_bins_automatic(int &n_data /* 0D_NOT_integer in */, int &n /* 0D_NOT_integer out */);
 int n_bins_automatic(int n_data);
-extern "C" bool fortran_n_choose_k(
+extern "C" void fortran_n_choose_k(
     int &n /* 0D_NOT_integer in */,
     int &k /* 0D_NOT_integer in */,
     double &nck /* 0D_NOT_real out */
@@ -1069,7 +1069,7 @@ extern "C" void fortran_nametable_add(
     int &ix_name /* 0D_NOT_integer in */
 );
 void nametable_add(NametableStruct &nametable, std::string name, int ix_name);
-extern "C" bool fortran_nametable_bracket_indexx(
+extern "C" void fortran_nametable_bracket_indexx(
     void *nametable /* 0D_NOT_type inout */,
     const char *name /* 0D_NOT_character in */,
     int *n_match /* 0D_NOT_integer in */,
@@ -1101,13 +1101,13 @@ extern "C" void fortran_nametable_remove(
     int &ix_name /* 0D_NOT_integer in */
 );
 void nametable_remove(NametableStruct &nametable, int ix_name);
-extern "C" bool fortran_negative_ampsquared(
+extern "C" void fortran_negative_ampsquared(
     double &frequency /* 0D_NOT_real in */,
     int *status /* 0D_NOT_integer in */,
     double &amp /* 0D_NOT_real out */
 );
 double negative_ampsquared(double frequency, std::optional<int> status = std::nullopt);
-extern "C" bool fortran_negative_dampsquared(
+extern "C" void fortran_negative_dampsquared(
     double &frequency /* 0D_NOT_real in */,
     int *status /* 0D_NOT_integer in */,
     double &damp /* 0D_NOT_real out */
@@ -1116,12 +1116,12 @@ double negative_dampsquared(double frequency, std::optional<int> status = std::n
 
 // Skipped unusable routine node_put:
 // - Routine in configuration skip list
-extern "C" bool fortran_omega_to_quat(
+extern "C" void fortran_omega_to_quat(
     Bmad::array_descriptor_t &omega /* 1D_NOT_real in */,
     Bmad::array_descriptor_t &quat /* 1D_NOT_real out */
 );
 FixedArray1D<Real, 4> omega_to_quat(FixedArray1D<Real, 3> omega);
-extern "C" bool fortran_openpmd_species_name(
+extern "C" void fortran_openpmd_species_name(
     int &species /* 0D_NOT_integer in */,
     const char *pmd_name /* 0D_NOT_character out */
 );
@@ -1154,15 +1154,15 @@ std::string openpmd_species_name(int species);
 // - Argument not defined: eps (have: [])
 // - Argument not defined: this_opti (have: [])
 // - Translated arg count mismatch (unsupported?)
-extern "C" bool
+extern "C" void
 fortran_ordinal_str(int &n /* 0D_NOT_integer in */, const char *str /* 0D_ALLOC_character out */);
 std::string ordinal_str(int n);
-extern "C" bool fortran_out_io_buffer_get_line(
+extern "C" void fortran_out_io_buffer_get_line(
     int &ix_line /* 0D_NOT_integer in */,
     const char *line /* 0D_NOT_character out */
 );
 std::string out_io_buffer_get_line(int ix_line);
-extern "C" bool fortran_out_io_buffer_num_lines(int &n_lines /* 0D_NOT_integer out */);
+extern "C" void fortran_out_io_buffer_num_lines(int &n_lines /* 0D_NOT_integer out */);
 int out_io_buffer_num_lines();
 extern "C" void fortran_out_io_buffer_reset();
 void out_io_buffer_reset();
@@ -1339,7 +1339,7 @@ void pointer_to_locations(
     std::optional<bool> exact_case = std::nullopt,
     std::optional<bool> print_err = std::nullopt
 );
-extern "C" bool fortran_pointer_to_ran_state(
+extern "C" void fortran_pointer_to_ran_state(
     void *ran_state /* 0D_NOT_type in */,
     int *ix_thread /* 0D_NOT_integer in */,
     void *ran_state_ptr /* 0D_PTR_type out */
@@ -1348,7 +1348,7 @@ std::optional<RandomStateStruct> pointer_to_ran_state(
     optional_ref<RandomStateStruct> ran_state = std::nullopt,
     std::optional<int> ix_thread = std::nullopt
 );
-extern "C" bool fortran_poly_eval(
+extern "C" void fortran_poly_eval(
     Bmad::array_descriptor_t &poly /* 1D_NOT_real in */,
     double &x /* 0D_NOT_real in */,
     bool *diff_coef /* 0D_NOT_logical in */,
@@ -1358,10 +1358,10 @@ double poly_eval(FArray1D<Real> &poly, double x, std::optional<bool> diff_coef =
 
 // Skipped unusable routine print_mat:
 // - Variable in sized array: 2D_NOT_real
-extern "C" bool
+extern "C" void
 fortran_probability_funct(double &x /* 0D_NOT_real in */, double &prob /* 0D_NOT_real out */);
 double probability_funct(double x);
-extern "C" bool fortran_projdd(
+extern "C" void fortran_projdd(
     Bmad::array_descriptor_t &a /* 1D_NOT_complex inout */,
     Bmad::array_descriptor_t &b /* 1D_NOT_complex inout */,
     std::complex<double> &func_retval__ /* 0D_NOT_complex out */
@@ -1390,27 +1390,27 @@ std::complex<double> projdd(FArray1D<Complex> &a, FArray1D<Complex> &b);
 // - Array bounds handling: "Enum 'N' found in bounds 'N' but not in provided map."
 // - Array bounds handling: "Enum 'N' found in bounds 'N' but not in provided map."
 // - Translated arg count mismatch (unsupported?)
-extern "C" bool fortran_quadratic_roots(
+extern "C" void fortran_quadratic_roots(
     Bmad::array_descriptor_t &coefs /* 1D_NOT_real in */,
     Bmad::array_descriptor_t &root /* 1D_NOT_complex out */
 );
 FixedArray1D<Complex, 2> quadratic_roots(FixedArray1D<Real, 3> coefs);
-extern "C" bool fortran_quat_conj_complex(
+extern "C" void fortran_quat_conj_complex(
     Bmad::array_descriptor_t &q_in /* 1D_NOT_complex in */,
     Bmad::array_descriptor_t &q_out /* 1D_NOT_complex out */
 );
 FixedArray1D<Complex, 4> quat_conj(FixedArray1D<Complex, 4> q_in);
-extern "C" bool fortran_quat_conj_real(
+extern "C" void fortran_quat_conj_real(
     Bmad::array_descriptor_t &q_in /* 1D_NOT_real in */,
     Bmad::array_descriptor_t &q_out /* 1D_NOT_real out */
 );
 FixedArray1D<Real, 4> quat_conj(FixedArray1D<Real, 4> q_in);
-extern "C" bool fortran_quat_inverse(
+extern "C" void fortran_quat_inverse(
     Bmad::array_descriptor_t &q_in /* 1D_NOT_real in */,
     Bmad::array_descriptor_t &q_out /* 1D_NOT_real out */
 );
 FixedArray1D<Real, 4> quat_inverse(FixedArray1D<Real, 4> q_in);
-extern "C" bool fortran_quat_mul_complex(
+extern "C" void fortran_quat_mul_complex(
     Bmad::array_descriptor_t &q1 /* 1D_NOT_complex in */,
     Bmad::array_descriptor_t &q2 /* 1D_NOT_complex in */,
     Bmad::array_descriptor_t &q3 /* 1D_NOT_complex in */,
@@ -1433,7 +1433,7 @@ FixedArray1D<Complex, 4> quat_mul(
     std::optional<FixedArray1D<Complex, 4>> q8 = std::nullopt,
     std::optional<FixedArray1D<Complex, 4>> q9 = std::nullopt
 );
-extern "C" bool fortran_quat_mul_real(
+extern "C" void fortran_quat_mul_real(
     Bmad::array_descriptor_t &q1 /* 1D_NOT_real in */,
     Bmad::array_descriptor_t &q2 /* 1D_NOT_real in */,
     Bmad::array_descriptor_t &q3 /* 1D_NOT_real in */,
@@ -1456,14 +1456,14 @@ FixedArray1D<Real, 4> quat_mul(
     std::optional<FixedArray1D<Real, 4>> q8 = std::nullopt,
     std::optional<FixedArray1D<Real, 4>> q9 = std::nullopt
 );
-extern "C" bool fortran_quat_rotate_complex(
+extern "C" void fortran_quat_rotate_complex(
     Bmad::array_descriptor_t &quat /* 1D_NOT_complex in */,
     Bmad::array_descriptor_t &vec_in /* 1D_NOT_complex in */,
     Bmad::array_descriptor_t &vec_out /* 1D_NOT_complex out */
 );
 FixedArray1D<Complex, 3>
 quat_rotate(FixedArray1D<Complex, 4> quat, FixedArray1D<Complex, 3> vec_in);
-extern "C" bool fortran_quat_rotate_real(
+extern "C" void fortran_quat_rotate_real(
     Bmad::array_descriptor_t &quat /* 1D_NOT_real in */,
     Bmad::array_descriptor_t &vec_in /* 1D_NOT_real in */,
     Bmad::array_descriptor_t &vec_out /* 1D_NOT_real out */
@@ -1479,12 +1479,12 @@ struct QuatToAxisAngle {
   double angle;
 };
 SimUtils::QuatToAxisAngle quat_to_axis_angle(FixedArray1D<Real, 4> quat);
-extern "C" bool fortran_quat_to_omega(
+extern "C" void fortran_quat_to_omega(
     Bmad::array_descriptor_t &quat /* 1D_NOT_real in */,
     Bmad::array_descriptor_t &omega /* 1D_NOT_real out */
 );
 FixedArray1D<Real, 3> quat_to_omega(FixedArray1D<Real, 4> quat);
-extern "C" bool fortran_quat_to_w_mat(
+extern "C" void fortran_quat_to_w_mat(
     Bmad::array_descriptor_t &quat /* 1D_NOT_real in */,
     Bmad::array_descriptor_t &w_mat /* 2D_NOT_real out */
 );
@@ -1497,12 +1497,12 @@ extern "C" void fortran_query_string(
     int &ios /* 0D_NOT_integer in */
 );
 void query_string(std::string query_str, bool upcase, std::string return_str, int ix, int ios);
-extern "C" bool fortran_quote(
+extern "C" void fortran_quote(
     const char *str /* 0D_NOT_character in */,
     const char *q_str /* 0D_ALLOC_character out */
 );
 std::string quote(std::string str);
-extern "C" bool fortran_quoten(
+extern "C" void fortran_quoten(
     void *str /* 1D_NOT_character inout */,
     const char *delim /* 0D_NOT_character in */,
     const char *q_str /* 0D_ALLOC_character out */
@@ -1613,7 +1613,7 @@ extern "C" void fortran_readline_write_history(
     int &status /* 0D_NOT_integer out */
 );
 int readline_write_history(std::string history_file);
-extern "C" bool fortran_real_num_fortran_format(
+extern "C" void fortran_real_num_fortran_format(
     double &number /* 0D_NOT_real in */,
     int &width /* 0D_NOT_integer in */,
     int *n_blanks /* 0D_NOT_integer in */,
@@ -1621,13 +1621,13 @@ extern "C" bool fortran_real_num_fortran_format(
 );
 std::string
 real_num_fortran_format(double number, int width, std::optional<int> n_blanks = std::nullopt);
-extern "C" bool fortran_real_path(
+extern "C" void fortran_real_path(
     const char *path_in /* 0D_NOT_character in */,
     const char *path_out /* 0D_NOT_character in */,
     bool &is_ok /* 0D_NOT_logical out */
 );
 bool real_path(std::string path_in, std::string path_out);
-extern "C" bool fortran_real_str(
+extern "C" void fortran_real_str(
     double &r_num /* 0D_NOT_real in */,
     int *n_signif /* 0D_NOT_integer in */,
     int *n_decimal /* 0D_NOT_integer in */,
@@ -1638,7 +1638,7 @@ std::string real_str(
     std::optional<int> n_signif = std::nullopt,
     std::optional<int> n_decimal = std::nullopt
 );
-extern "C" bool fortran_real_to_string(
+extern "C" void fortran_real_to_string(
     double &real_num /* 0D_NOT_real in */,
     int &width /* 0D_NOT_integer in */,
     int *n_signif /* 0D_NOT_integer in */,
@@ -1698,7 +1698,7 @@ extern "C" void fortran_rgelbd(
     double &eld /* 0D_NOT_real in */
 );
 void rgelbd(double phi, double mc, double elb, double eld);
-extern "C" bool fortran_rms_value(
+extern "C" void fortran_rms_value(
     Bmad::array_descriptor_t &val_arr /* 1D_NOT_real in */,
     void *good_val /* 1D_ALLOC_logical in */,
     double &ave_val /* 0D_NOT_real out */,
@@ -1710,7 +1710,7 @@ struct RmsValue {
 };
 SimUtils::RmsValue
 rms_value(FArray1D<Real> &val_arr, optional_ref<BoolAlloc1D> good_val = std::nullopt);
-extern "C" bool fortran_rot_2d(
+extern "C" void fortran_rot_2d(
     Bmad::array_descriptor_t &vec_in /* 1D_NOT_real in */,
     double &angle /* 0D_NOT_real in */,
     Bmad::array_descriptor_t &vec_out /* 1D_NOT_real out */
@@ -1725,7 +1725,7 @@ extern "C" void fortran_rotate_vec(
     double &angle /* 0D_NOT_real in */
 );
 void rotate_vec(FArray1D<Real> &vec, int axis, double angle);
-extern "C" bool fortran_rotate_vec_given_axis_angle(
+extern "C" void fortran_rotate_vec_given_axis_angle(
     Bmad::array_descriptor_t &vec_in /* 1D_NOT_real in */,
     Bmad::array_descriptor_t &axis /* 1D_NOT_real in */,
     double &angle /* 0D_NOT_real in */,
@@ -1733,7 +1733,7 @@ extern "C" bool fortran_rotate_vec_given_axis_angle(
 );
 FixedArray1D<Real, 3>
 rotate_vec_given_axis_angle(FixedArray1D<Real, 3> vec_in, FArray1D<Real> &axis, double angle);
-extern "C" bool
+extern "C" void
 fortran_rp8(int &int_in /* 0D_NOT_integer in */, double &re_out /* 0D_NOT_real out */);
 double rp8(int int_in);
 extern "C" void fortran_rserbd(
@@ -1782,55 +1782,55 @@ extern "C" void fortran_set_env(
     bool &err_flag /* 0D_NOT_logical in */
 );
 void set_env(std::string env_name, std::string env_value, bool err_flag);
-extern "C" bool fortran_set_parameter_int(
+extern "C" void fortran_set_parameter_int(
     int &param_val /* 0D_NOT_integer in */,
     int &set_val /* 0D_NOT_integer in */,
     int &save_val /* 0D_NOT_integer out */
 );
 int set_parameter(int param_val, int set_val);
-extern "C" bool fortran_set_parameter_logic(
+extern "C" void fortran_set_parameter_logic(
     bool &param_val /* 0D_NOT_logical in */,
     bool &set_val /* 0D_NOT_logical in */,
     bool &save_val /* 0D_NOT_logical out */
 );
 bool set_parameter(bool param_val, bool set_val);
-extern "C" bool fortran_set_parameter_real(
+extern "C" void fortran_set_parameter_real(
     double &param_val /* 0D_NOT_real in */,
     double &set_val /* 0D_NOT_real in */,
     double &save_val /* 0D_NOT_real out */
 );
 double set_parameter(double param_val, double set_val);
-extern "C" bool fortran_set_species_charge(
+extern "C" void fortran_set_species_charge(
     int &species_in /* 0D_NOT_integer in */,
     int &charge /* 0D_NOT_integer in */,
     int &species_charged /* 0D_NOT_integer out */
 );
 int set_species_charge(int species_in, int charge);
-extern "C" bool fortran_sign_of_int(
+extern "C" void fortran_sign_of_int(
     int &num /* 0D_NOT_integer in */,
     bool *zero_is_zero /* 0D_NOT_logical in */,
     int &num_sign /* 0D_NOT_integer out */
 );
 int sign_of(int num, std::optional<bool> zero_is_zero = std::nullopt);
-extern "C" bool fortran_sign_of_real(
+extern "C" void fortran_sign_of_real(
     double &num /* 0D_NOT_real in */,
     bool *zero_is_zero /* 0D_NOT_logical in */,
     int &num_sign /* 0D_NOT_integer out */
 );
 int sign_of(double num, std::optional<bool> zero_is_zero = std::nullopt);
-extern "C" bool fortran_sinc(
+extern "C" void fortran_sinc(
     double &x /* 0D_NOT_real in */,
     int *nd /* 0D_NOT_integer in */,
     double &y /* 0D_NOT_real out */
 );
 double sinc(double x, std::optional<int> nd = std::nullopt);
-extern "C" bool fortran_sincc(
+extern "C" void fortran_sincc(
     double &x /* 0D_NOT_real in */,
     int *nd /* 0D_NOT_integer in */,
     double &y /* 0D_NOT_real out */
 );
 double sincc(double x, std::optional<int> nd = std::nullopt);
-extern "C" bool fortran_sinhx_x(
+extern "C" void fortran_sinhx_x(
     double &x /* 0D_NOT_real in */,
     int *nd /* 0D_NOT_integer in */,
     double &y /* 0D_NOT_real out */
@@ -1839,13 +1839,13 @@ double sinhx_x(double x, std::optional<int> nd = std::nullopt);
 extern "C" void
 fortran_skip_header(int &ix_unit /* 0D_NOT_integer in */, bool &error_flag /* 0D_NOT_logical in */);
 void skip_header(int ix_unit, bool error_flag);
-extern "C" bool fortran_special_projection(
+extern "C" void fortran_special_projection(
     double &f /* 0D_NOT_real in */,
     int *status /* 0D_NOT_integer in */,
     double &func_retval__ /* 0D_NOT_real out */
 );
 double special_projection(double f, std::optional<int> status = std::nullopt);
-extern "C" bool fortran_species_id(
+extern "C" void fortran_species_id(
     const char *name /* 0D_NOT_character in */,
     int *default_ /* 0D_NOT_integer in */,
     bool *print_err /* 0D_NOT_logical in */,
@@ -1856,30 +1856,30 @@ int species_id(
     std::optional<int> default_ = std::nullopt,
     std::optional<bool> print_err = std::nullopt
 );
-extern "C" bool fortran_species_id_from_openpmd(
+extern "C" void fortran_species_id_from_openpmd(
     const char *pmd_name /* 0D_NOT_character in */,
     int &charge /* 0D_NOT_integer in */,
     int &species /* 0D_NOT_integer out */
 );
 int species_id_from_openpmd(std::string pmd_name, int charge);
-extern "C" bool fortran_species_name(
+extern "C" void fortran_species_name(
     int &species /* 0D_NOT_integer in */,
     const char *name /* 0D_NOT_character out */
 );
 std::string species_name(int species);
-extern "C" bool fortran_species_of(
+extern "C" void fortran_species_of(
     double &mass /* 0D_NOT_real in */,
     int &charge /* 0D_NOT_integer in */,
     int &species /* 0D_NOT_integer out */
 );
 int species_of(double mass, int charge);
-extern "C" bool fortran_spin_of(
+extern "C" void fortran_spin_of(
     int &species /* 0D_NOT_integer in */,
     double *non_subatomic_default /* 0D_NOT_real in */,
     double &spin /* 0D_NOT_real out */
 );
 double spin_of(int species, std::optional<double> non_subatomic_default = std::nullopt);
-extern "C" bool fortran_spline1(
+extern "C" void fortran_spline1(
     void *a_spline /* 0D_NOT_type in */,
     double &x /* 0D_NOT_real in */,
     int *n /* 0D_NOT_integer in */,
@@ -1919,19 +1919,19 @@ struct SplineEvaluate {
   double dy;
 };
 SimUtils::SplineEvaluate spline_evaluate(SplineStructArray1D spline, double x);
-extern "C" bool fortran_sqrt_alpha(
+extern "C" void fortran_sqrt_alpha(
     double &alpha /* 0D_NOT_real in */,
     double &x /* 0D_NOT_real in */,
     double &y /* 0D_NOT_real out */
 );
 double sqrt_alpha(double alpha, double x);
-extern "C" bool fortran_sqrt_one(
+extern "C" void fortran_sqrt_one(
     double &x /* 0D_NOT_real in */,
     int *nd /* 0D_NOT_integer in */,
     double &ds1 /* 0D_NOT_real out */
 );
 double sqrt_one(double x, std::optional<int> nd = std::nullopt);
-extern "C" bool fortran_str_count(
+extern "C" void fortran_str_count(
     const char *str /* 0D_NOT_character in */,
     const char *match /* 0D_NOT_character in */,
     int &num /* 0D_NOT_integer out */
@@ -1942,7 +1942,7 @@ extern "C" void fortran_str_downcase(
     const char *src /* 0D_NOT_character in */
 );
 std::string str_downcase(std::string src);
-extern "C" bool fortran_str_first_in_set(
+extern "C" void fortran_str_first_in_set(
     const char *line /* 0D_NOT_character in */,
     const char *set /* 0D_NOT_character in */,
     bool *ignore_clauses /* 0D_NOT_logical in */,
@@ -1953,25 +1953,25 @@ int str_first_in_set(
     std::string set,
     std::optional<bool> ignore_clauses = std::nullopt
 );
-extern "C" bool fortran_str_first_not_in_set(
+extern "C" void fortran_str_first_not_in_set(
     const char *line /* 0D_NOT_character in */,
     const char *set /* 0D_NOT_character in */,
     int &ix_match /* 0D_NOT_integer out */
 );
 int str_first_not_in_set(std::string line, std::string set);
-extern "C" bool fortran_str_last_in_set(
+extern "C" void fortran_str_last_in_set(
     const char *line /* 0D_NOT_character in */,
     const char *set /* 0D_NOT_character in */,
     int &ix_match /* 0D_NOT_integer out */
 );
 int str_last_in_set(std::string line, std::string set);
-extern "C" bool fortran_str_last_not_in_set(
+extern "C" void fortran_str_last_not_in_set(
     const char *line /* 0D_NOT_character in */,
     const char *set /* 0D_NOT_character in */,
     int &ix_match /* 0D_NOT_integer out */
 );
 int str_last_not_in_set(std::string line, std::string set);
-extern "C" bool fortran_str_match_wild(
+extern "C" void fortran_str_match_wild(
     const char *str /* 0D_NOT_character in */,
     const char *pat /* 0D_NOT_character in */,
     bool &a_match /* 0D_NOT_logical out */
@@ -1999,7 +1999,7 @@ extern "C" void fortran_str_upcase(
     const char *src /* 0D_NOT_character in */
 );
 std::string str_upcase(std::string src);
-extern "C" bool fortran_string_to_int(
+extern "C" void fortran_string_to_int(
     const char *line /* 0D_NOT_character in */,
     int &default_ /* 0D_NOT_integer in */,
     bool &err_flag /* 0D_NOT_logical in */,
@@ -2012,7 +2012,7 @@ int string_to_int(
     bool err_flag,
     std::optional<bool> err_print_flag = std::nullopt
 );
-extern "C" bool fortran_string_to_real(
+extern "C" void fortran_string_to_real(
     const char *line /* 0D_NOT_character in */,
     double &default_ /* 0D_NOT_real in */,
     bool &err_flag /* 0D_NOT_logical in */,
@@ -2202,7 +2202,7 @@ struct SuperPolint {
   double dy;
 };
 SimUtils::SuperPolint super_polint(FArray1D<Real> &xa, FArray1D<Real> &ya, double x);
-extern "C" bool fortran_super_poly(
+extern "C" void fortran_super_poly(
     double &x /* 0D_NOT_real in */,
     Bmad::array_descriptor_t &coeffs /* 1D_NOT_real in */,
     double &value /* 0D_NOT_real out */
@@ -2283,13 +2283,13 @@ void test_xgelbd();
 // - Variable in sized array: 2D_NOT_real
 // - Variable inout sized array: 2D_NOT_real
 // - Variable inout sized array: 2D_NOT_real
-extern "C" bool fortran_to_str(
+extern "C" void fortran_to_str(
     double &num /* 0D_NOT_real in */,
     int *max_signif /* 0D_NOT_integer in */,
     const char *string /* 0D_ALLOC_character out */
 );
 std::string to_str(double num, std::optional<int> max_signif = std::nullopt);
-extern "C" bool fortran_tricubic_cmplx_eval(
+extern "C" void fortran_tricubic_cmplx_eval(
     double &x_norm /* 0D_NOT_real in */,
     double &y_norm /* 0D_NOT_real in */,
     double &z_norm /* 0D_NOT_real in */,
@@ -2315,7 +2315,7 @@ tricubic_cmplx_eval(double x_norm, double y_norm, double z_norm, TricubicCmplxCo
 // Skipped unusable routine tricubic_compute_field_at_3d_box:
 // - Array bounds handling: Calls in array bounds are not supported
 // - Translated arg count mismatch (unsupported?)
-extern "C" bool fortran_tricubic_eval(
+extern "C" void fortran_tricubic_eval(
     double &x_norm /* 0D_NOT_real in */,
     double &y_norm /* 0D_NOT_real in */,
     double &z_norm /* 0D_NOT_real in */,
@@ -2353,10 +2353,10 @@ void type_this_file(std::string filename);
 // - No matching docstring
 extern "C" void fortran_upcase_string(const char *string /* 0D_NOT_character in */);
 void upcase_string(std::string string);
-extern "C" bool
+extern "C" void
 fortran_value_of_all_ptr(void *a_ptr /* 0D_NOT_type inout */, double &value /* 0D_NOT_real out */);
 double value_of_all_ptr(AllPointerStruct &a_ptr);
-extern "C" bool fortran_virtual_memory_usage(int &usage /* 0D_NOT_integer out */);
+extern "C" void fortran_virtual_memory_usage(int &usage /* 0D_NOT_integer out */);
 int virtual_memory_usage();
 extern "C" void fortran_w_mat_to_axis_angle(
     Bmad::array_descriptor_t &w_mat /* 2D_NOT_real in */,
@@ -2368,12 +2368,12 @@ struct WMatToAxisAngle {
   double angle;
 };
 SimUtils::WMatToAxisAngle w_mat_to_axis_angle(FixedArray2D<Real, 3, 3> w_mat);
-extern "C" bool fortran_w_mat_to_quat(
+extern "C" void fortran_w_mat_to_quat(
     Bmad::array_descriptor_t &w_mat /* 2D_NOT_real in */,
     Bmad::array_descriptor_t &quat /* 1D_NOT_real out */
 );
 FixedArray1D<Real, 4> w_mat_to_quat(FixedArray2D<Real, 3, 3> w_mat);
-extern "C" bool
+extern "C" void
 fortran_word_len(const char *wording /* 0D_NOT_character in */, int &wlen /* 0D_NOT_integer out */);
 int word_len(std::string wording);
 extern "C" void fortran_word_read(
@@ -2396,7 +2396,7 @@ void word_read(
     std::string out_str,
     std::optional<bool> ignore_interior = std::nullopt
 );
-extern "C" bool
+extern "C" void
 fortran_x0_radiation_length(int &species /* 0D_NOT_integer in */, double &x0 /* 0D_NOT_real out */);
 double x0_radiation_length(int species);
 extern "C" void fortran_zig_table_init();

@@ -60,6 +60,23 @@ struct PyTestIntegerScalar : public CppBmadTest::TestIntegerScalar {
       , val_inout(val_inout)
       , val_inout_opt(val_inout_opt) {}
 };
+
+struct PyTestKindsInout {
+  FixedArray1D<Int, 6> opt_status;
+  int i4;
+  int64_t i8_;
+  double r_rp;
+  double r_dp;
+  long double r_qp;
+  std::complex<double> z_rp;
+  bool flag;
+  std::optional<int> i4_opt;
+  std::optional<int64_t> i8_opt;
+  std::optional<double> r_rp_opt;
+  std::optional<double> r_dp_opt;
+  std::optional<std::complex<double>> z_rp_opt;
+  std::optional<bool> flag_opt;
+};
 struct PyTestLogicalScalar : public CppBmadTest::TestLogicalScalar {
   bool val_inout;
   std::optional<bool> val_inout_opt;

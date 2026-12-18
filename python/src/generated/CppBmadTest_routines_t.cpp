@@ -52,6 +52,54 @@ PyTestIntegerScalar python_test_integer_scalar(
   auto py_result{PyTestIntegerScalar{_result, val_inout, val_inout_opt}};
   return py_result;
 }
+PyTestKindsInout python_test_kinds_inout(
+    int i4,
+    int64_t i8_,
+    double r_rp,
+    double r_dp,
+    long double r_qp,
+    std::complex<double> z_rp,
+    bool flag,
+    std::optional<int> i4_opt = std::nullopt,
+    std::optional<int64_t> i8_opt = std::nullopt,
+    std::optional<double> r_rp_opt = std::nullopt,
+    std::optional<double> r_dp_opt = std::nullopt,
+    std::optional<std::complex<double>> z_rp_opt = std::nullopt,
+    std::optional<bool> flag_opt = std::nullopt
+) {
+  auto _result = CppBmadTest::test_kinds_inout(
+      i4,
+      i8_,
+      r_rp,
+      r_dp,
+      r_qp,
+      z_rp,
+      flag,
+      make_opt_ref(i4_opt),
+      make_opt_ref(i8_opt),
+      make_opt_ref(r_rp_opt),
+      make_opt_ref(r_dp_opt),
+      make_opt_ref(z_rp_opt),
+      make_opt_ref(flag_opt)
+  );
+  auto py_result{PyTestKindsInout{
+      _result,
+      i4,
+      i8_,
+      r_rp,
+      r_dp,
+      r_qp,
+      z_rp,
+      flag,
+      i4_opt,
+      i8_opt,
+      r_rp_opt,
+      r_dp_opt,
+      z_rp_opt,
+      flag_opt
+  }};
+  return py_result;
+}
 PyTestLogicalScalar python_test_logical_scalar(
     bool val_in,
     bool val_inout,
@@ -87,6 +135,48 @@ PyTestRealScalar python_test_real_scalar(
 }
 
 void init_CppBmadTest_routines_t(nb::module_ &m) {
+  nb::class_<CppBmadTest::TestArgOrder>(m, "TestArgOrder", "test_arg_order return type")
+      .def_ro("total", &CppBmadTest::TestArgOrder::total)
+      .def_ro("presence", &CppBmadTest::TestArgOrder::presence)
+      .def("__len__", [](const CppBmadTest::TestArgOrder &) { return 2; })
+      .def("__getitem__", [](const CppBmadTest::TestArgOrder &s, int i) -> nb::object {
+        if (i < 0)
+          i += 2;
+        if (i == 0)
+          return nb::cast(s.total);
+        if (i == 1)
+          return nb::cast(s.presence);
+        throw nb::index_error();
+      });
+  m.def(
+      "test_arg_order",
+      &CppBmadTest::test_arg_order,
+      nb::arg("a"),
+      nb::arg("c"),
+      nb::arg("b_opt") = nb::none(),
+      nb::arg("d_opt") = nb::none(),
+      nb::arg("e_opt") = nb::none(),
+      R"""(Wrapper for Fortran routine test_arg_order
+
+Parameters
+----------
+a : int
+
+c : int
+
+b_opt : int, optional
+
+d_opt : float, optional
+
+e_opt : bool, optional
+
+Returns
+-------
+total : int
+
+presence : int
+)"""
+  );
   nb::class_<CppBmadTest::TestBunchStructArray>(
       m,
       "TestBunchStructArray",
@@ -238,6 +328,43 @@ arr_out : 1D array of str
 opt_status : 1D array of int (shape: 2)
 )"""
   );
+  nb::class_<CppBmadTest::TestCharacterFixedArray>(
+      m,
+      "TestCharacterFixedArray",
+      "test_character_fixed_array return type"
+  )
+      .def_ro("joined", &CppBmadTest::TestCharacterFixedArray::joined)
+      .def_ro("opt_status", &CppBmadTest::TestCharacterFixedArray::opt_status)
+      .def("__len__", [](const CppBmadTest::TestCharacterFixedArray &) { return 2; })
+      .def("__getitem__", [](const CppBmadTest::TestCharacterFixedArray &s, int i) -> nb::object {
+        if (i < 0)
+          i += 2;
+        if (i == 0)
+          return nb::cast(s.joined);
+        if (i == 1)
+          return nb::cast(s.opt_status);
+        throw nb::index_error();
+      });
+  m.def(
+      "test_character_fixed_array",
+      &CppBmadTest::test_character_fixed_array,
+      nb::arg("names"),
+      nb::arg("names_opt") = nb::none(),
+      R"""(Wrapper for Fortran routine test_character_fixed_array
+
+Parameters
+----------
+names : 1D array of str (shape: 3)
+
+names_opt : 1D array of str (shape: 2), optional
+
+Returns
+-------
+joined : str
+
+opt_status : 1D array of int (shape: 1)
+)"""
+  );
   nb::class_<PyTestCharacterScalar>(m, "TestCharacterScalar", "test_character_scalar return type")
       .def_ro("val_out", &PyTestCharacterScalar::val_out)
       .def_ro("opt_status", &PyTestCharacterScalar::opt_status)
@@ -373,6 +500,127 @@ val_out : complex
 opt_status : 1D array of int (shape: 2)
 
 val_inout_opt : complex, optional
+)"""
+  );
+  m.def(
+      "test_dirty_stack",
+      &CppBmadTest::test_dirty_stack,
+      R"""(Wrapper for Fortran routine test_dirty_stack
+
+Parameters
+----------
+
+Returns
+-------
+checksum : int
+)"""
+  );
+  m.def(
+      "test_fn_complex",
+      &CppBmadTest::test_fn_complex,
+      nb::arg("x"),
+      R"""(Wrapper for Fortran routine test_fn_complex
+
+Parameters
+----------
+x : complex
+
+Returns
+-------
+y : complex
+)"""
+  );
+  m.def(
+      "test_fn_integer",
+      &CppBmadTest::test_fn_integer,
+      nb::arg("x"),
+      R"""(Wrapper for Fortran routine test_fn_integer
+
+Parameters
+----------
+x : int
+
+Returns
+-------
+y : int
+)"""
+  );
+  m.def(
+      "test_fn_integer8",
+      &CppBmadTest::test_fn_integer8,
+      nb::arg("x"),
+      R"""(Wrapper for Fortran routine test_fn_integer8
+
+Parameters
+----------
+x : int
+
+Returns
+-------
+y : int
+)"""
+  );
+  m.def(
+      "test_fn_logical",
+      &CppBmadTest::test_fn_logical,
+      nb::arg("x"),
+      R"""(Wrapper for Fortran routine test_fn_logical
+
+Parameters
+----------
+x : bool
+
+Returns
+-------
+y : bool
+)"""
+  );
+  m.def(
+      "test_fn_optional",
+      &CppBmadTest::test_fn_optional,
+      nb::arg("x"),
+      nb::arg("scale") = nb::none(),
+      R"""(Wrapper for Fortran routine test_fn_optional
+
+Parameters
+----------
+x : float
+
+scale : float, optional
+
+Returns
+-------
+y : float
+)"""
+  );
+  m.def(
+      "test_fn_real",
+      &CppBmadTest::test_fn_real,
+      nb::arg("x"),
+      R"""(Wrapper for Fortran routine test_fn_real
+
+Parameters
+----------
+x : float
+
+Returns
+-------
+y : float
+)"""
+  );
+  m.def(
+      "test_fn_real16",
+      &CppBmadTest::test_fn_real16,
+      nb::arg("x"),
+      R"""(Wrapper for Fortran routine test_fn_real16
+
+Parameters
+----------
+x : float
+
+Returns
+-------
+y : float
 )"""
   );
   nb::class_<CppBmadTest::TestInteger8Array>(
@@ -555,6 +803,132 @@ opt_status : 1D array of int (shape: 2)
 val_inout_opt : int, optional
 )"""
   );
+  nb::class_<PyTestKindsInout>(m, "TestKindsInout", "test_kinds_inout return type")
+      .def_ro("opt_status", &PyTestKindsInout::opt_status)
+      .def_ro("i4", &PyTestKindsInout::i4)
+      .def_ro("i8_", &PyTestKindsInout::i8_)
+      .def_ro("r_rp", &PyTestKindsInout::r_rp)
+      .def_ro("r_dp", &PyTestKindsInout::r_dp)
+      .def_ro("r_qp", &PyTestKindsInout::r_qp)
+      .def_ro("z_rp", &PyTestKindsInout::z_rp)
+      .def_ro("flag", &PyTestKindsInout::flag)
+      .def_ro("i4_opt", &PyTestKindsInout::i4_opt)
+      .def_ro("i8_opt", &PyTestKindsInout::i8_opt)
+      .def_ro("r_rp_opt", &PyTestKindsInout::r_rp_opt)
+      .def_ro("r_dp_opt", &PyTestKindsInout::r_dp_opt)
+      .def_ro("z_rp_opt", &PyTestKindsInout::z_rp_opt)
+      .def_ro("flag_opt", &PyTestKindsInout::flag_opt)
+      .def("__len__", [](const PyTestKindsInout &) { return 14; })
+      .def("__getitem__", [](const PyTestKindsInout &s, int i) -> nb::object {
+        if (i < 0)
+          i += 14;
+        if (i == 0)
+          return nb::cast(s.opt_status);
+        if (i == 1)
+          return nb::cast(s.i4);
+        if (i == 2)
+          return nb::cast(s.i8_);
+        if (i == 3)
+          return nb::cast(s.r_rp);
+        if (i == 4)
+          return nb::cast(s.r_dp);
+        if (i == 5)
+          return nb::cast(s.r_qp);
+        if (i == 6)
+          return nb::cast(s.z_rp);
+        if (i == 7)
+          return nb::cast(s.flag);
+        if (i == 8)
+          return nb::cast(s.i4_opt);
+        if (i == 9)
+          return nb::cast(s.i8_opt);
+        if (i == 10)
+          return nb::cast(s.r_rp_opt);
+        if (i == 11)
+          return nb::cast(s.r_dp_opt);
+        if (i == 12)
+          return nb::cast(s.z_rp_opt);
+        if (i == 13)
+          return nb::cast(s.flag_opt);
+        throw nb::index_error();
+      });
+  m.def(
+      "test_kinds_inout",
+      &python_test_kinds_inout,
+      nb::arg("i4"),
+      nb::arg("i8_"),
+      nb::arg("r_rp"),
+      nb::arg("r_dp"),
+      nb::arg("r_qp"),
+      nb::arg("z_rp"),
+      nb::arg("flag"),
+      nb::arg("i4_opt") = nb::none(),
+      nb::arg("i8_opt") = nb::none(),
+      nb::arg("r_rp_opt") = nb::none(),
+      nb::arg("r_dp_opt") = nb::none(),
+      nb::arg("z_rp_opt") = nb::none(),
+      nb::arg("flag_opt") = nb::none(),
+      R"""(Wrapper for Fortran routine test_kinds_inout
+
+Parameters
+----------
+i4 : int
+
+i8_ : int
+
+r_rp : float
+
+r_dp : float
+
+r_qp : float
+
+z_rp : complex
+
+flag : bool
+
+i4_opt : int, optional
+
+i8_opt : int, optional
+
+r_rp_opt : float, optional
+
+r_dp_opt : float, optional
+
+z_rp_opt : complex, optional
+
+flag_opt : bool, optional
+
+Returns
+-------
+i4 : int
+
+i8_ : int
+
+r_rp : float
+
+r_dp : float
+
+r_qp : float
+
+z_rp : complex
+
+flag : bool
+
+opt_status : 1D array of int (shape: 6)
+
+i4_opt : int, optional
+
+i8_opt : int, optional
+
+r_rp_opt : float, optional
+
+r_dp_opt : float, optional
+
+z_rp_opt : complex, optional
+
+flag_opt : bool, optional
+)"""
+  );
   nb::class_<CppBmadTest::TestLogicalArray>(m, "TestLogicalArray", "test_logical_array return type")
       .def_ro("arr_out", &CppBmadTest::TestLogicalArray::arr_out)
       .def_ro("opt_status", &CppBmadTest::TestLogicalArray::opt_status)
@@ -652,6 +1026,49 @@ val_out : bool
 opt_status : 1D array of int (shape: 2)
 
 val_inout_opt : bool, optional
+)"""
+  );
+  nb::class_<CppBmadTest::TestOutOpt>(m, "TestOutOpt", "test_out_opt return type")
+      .def_ro("opt_status", &CppBmadTest::TestOutOpt::opt_status)
+      .def_ro("i_out", &CppBmadTest::TestOutOpt::i_out)
+      .def_ro("r_out", &CppBmadTest::TestOutOpt::r_out)
+      .def_ro("l_out", &CppBmadTest::TestOutOpt::l_out)
+      .def_ro("s_out", &CppBmadTest::TestOutOpt::s_out)
+      .def("__len__", [](const CppBmadTest::TestOutOpt &) { return 5; })
+      .def("__getitem__", [](const CppBmadTest::TestOutOpt &s, int i) -> nb::object {
+        if (i < 0)
+          i += 5;
+        if (i == 0)
+          return nb::cast(s.opt_status);
+        if (i == 1)
+          return nb::cast(s.i_out);
+        if (i == 2)
+          return nb::cast(s.r_out);
+        if (i == 3)
+          return nb::cast(s.l_out);
+        if (i == 4)
+          return nb::cast(s.s_out);
+        throw nb::index_error();
+      });
+  m.def(
+      "test_out_opt",
+      &CppBmadTest::test_out_opt,
+      R"""(Wrapper for Fortran routine test_out_opt
+
+Parameters
+----------
+
+Returns
+-------
+opt_status : 1D array of int (shape: 4)
+
+i_out : int, optional
+
+r_out : float, optional
+
+l_out : bool, optional
+
+s_out : str, optional
 )"""
   );
   nb::class_<PyTestReal16Scalar>(m, "TestReal16Scalar", "test_real16_scalar return type")
@@ -789,6 +1206,21 @@ val_out : float
 opt_status : 1D array of int (shape: 2)
 
 val_inout_opt : float, optional
+)"""
+  );
+  m.def(
+      "test_unset_out",
+      &CppBmadTest::test_unset_out,
+      nb::arg("set"),
+      R"""(Wrapper for Fortran routine test_unset_out
+
+Parameters
+----------
+set : bool
+
+Returns
+-------
+val_out : int
 )"""
   );
 }

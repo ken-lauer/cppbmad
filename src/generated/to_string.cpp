@@ -5844,6 +5844,13 @@ std::string to_string(const Bmad::TargetRotMats &self) {
        std::pair{"w_to_ele", to_string(self.w_to_ele)}}
   );
 }
+std::string to_string(const CppBmadTest::TestArgOrder &self) {
+  return repr(
+      &self,
+      "CppBmadTest::TestArgOrder",
+      {std::pair{"total", to_string(self.total)}, std::pair{"presence", to_string(self.presence)}}
+  );
+}
 std::string to_string(const CppBmadTest::TestBunchStructArray &self) {
   return repr(
       &self,
@@ -5865,6 +5872,13 @@ std::string to_string(const CppBmadTest::TestCharacterArray &self) {
       "CppBmadTest::TestCharacterArray",
       {std::pair{"arr_out", to_string(self.arr_out)},
        std::pair{"opt_status", to_string(self.opt_status)}}
+  );
+}
+std::string to_string(const CppBmadTest::TestCharacterFixedArray &self) {
+  return repr(
+      &self,
+      "CppBmadTest::TestCharacterFixedArray",
+      {std::pair{"joined", self.joined}, std::pair{"opt_status", to_string(self.opt_status)}}
   );
 }
 std::string to_string(const CppBmadTest::TestCharacterScalar &self) {
@@ -5936,6 +5950,17 @@ std::string to_string(const CppBmadTest::TestLogicalScalar &self) {
       "CppBmadTest::TestLogicalScalar",
       {std::pair{"val_out", to_string(self.val_out)},
        std::pair{"opt_status", to_string(self.opt_status)}}
+  );
+}
+std::string to_string(const CppBmadTest::TestOutOpt &self) {
+  return repr(
+      &self,
+      "CppBmadTest::TestOutOpt",
+      {std::pair{"opt_status", to_string(self.opt_status)},
+       std::pair{"i_out", to_string(self.i_out)},
+       std::pair{"r_out", to_string(self.r_out)},
+       std::pair{"l_out", to_string(self.l_out)},
+       std::pair{"s_out", self.s_out}}
   );
 }
 std::string to_string(const CppBmadTest::TestReal16Scalar &self) {
