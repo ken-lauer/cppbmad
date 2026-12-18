@@ -5166,14 +5166,15 @@ bool Bmad::expect_one_of(
 ) {
   auto _delim_list = delim_list.c_str();
   auto _ele_name = ele_name.c_str();
-  auto _delim = delim.c_str(); // ptr, inout, required
+  auto _delim = to_fortran_str_buf(delim);
   bool _is_ok{};
   fortran_expect_one_of(/* const char* */ _delim_list,
                         /* bool& */ check_input_delim,
                         /* const char* */ _ele_name,
-                        /* const char* */ _delim,
+                        /* const char* */ _delim.data(),
                         /* bool& */ delim_found,
                         /* bool& */ _is_ok);
+  delim = _delim.data();
   return _is_ok;
 }
 Bmad::ExpectThis Bmad::expect_this(
@@ -18608,7 +18609,7 @@ void Bmad::write_lat_line(
     std::optional<bool> do_split,
     std::optional<bool> ampersand_at_ends
 ) {
-  auto _line = line.c_str(); // ptr, inout, required
+  auto _line = to_fortran_str_buf(line);
   bool do_split_lvalue;
   auto *_do_split{&do_split_lvalue};
   if (do_split.has_value()) {
@@ -18623,11 +18624,12 @@ void Bmad::write_lat_line(
   } else {
     _ampersand_at_ends = nullptr;
   }
-  fortran_write_lat_line(/* const char* */ _line,
+  fortran_write_lat_line(/* const char* */ _line.data(),
                          /* int& */ iu,
                          /* bool& */ end_is_neigh,
                          /* bool* */ _do_split,
                          /* bool* */ _ampersand_at_ends);
+  line = _line.data();
 }
 bool Bmad::write_lattice_elegant_format(
     std::string out_file_name,

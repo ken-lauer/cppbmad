@@ -1974,7 +1974,7 @@ Tao::TaoNextSwitch Tao::tao_next_switch(
     std::optional<bool> neg_num_not_switch,
     std::optional<bool> print_err
 ) {
-  auto _line = line.c_str(); // ptr, inout, required
+  auto _line = to_fortran_str_buf(line);
   // intent=in character array container
   char _switch_[4097];
   bool _err{};
@@ -1992,19 +1992,21 @@ Tao::TaoNextSwitch Tao::tao_next_switch(
   } else {
     _print_err = nullptr;
   }
-  fortran_tao_next_switch(/* const char* */ _line,
+  fortran_tao_next_switch(/* const char* */ _line.data(),
                           /* void* */ switch_list.get_fortran_ptr(),
                           /* bool& */ return_next_word,
                           /* const char* */ _switch_,
                           /* bool& */ _err,
                           /* bool* */ _neg_num_not_switch,
                           /* bool* */ _print_err);
+  line = _line.data();
   return TaoNextSwitch{_switch_, _err};
 }
 std::string Tao::tao_next_word(std::string &line) {
-  auto _line = line.c_str(); // ptr, inout, required
+  auto _line = to_fortran_str_buf(line);
   char _word[4097];
-  fortran_tao_next_word(/* const char* */ _line, /* const char* */ _word);
+  fortran_tao_next_word(/* const char* */ _line.data(), /* const char* */ _word);
+  line = _line.data();
   return _word;
 }
 bool Tao::tao_one_turn_map_calc_needed(std::string data_type, std::string data_source) {
@@ -2422,7 +2424,7 @@ Tao::tao_pointer_to_universe(int ix_uni, std::optional<bool> neg2_to_default) {
 }
 std::optional<TaoUniverseStruct>
 Tao::tao_pointer_to_universe(std::string &string, std::optional<bool> neg2_to_default) {
-  auto _string = string.c_str(); // ptr, inout, required
+  auto _string = to_fortran_str_buf(string);
   bool neg2_to_default_lvalue;
   auto *_neg2_to_default{&neg2_to_default_lvalue};
   if (neg2_to_default.has_value()) {
@@ -2431,9 +2433,10 @@ Tao::tao_pointer_to_universe(std::string &string, std::optional<bool> neg2_to_de
     _neg2_to_default = nullptr;
   }
   void *_u;
-  fortran_tao_pointer_to_universe_str(/* const char* */ _string,
+  fortran_tao_pointer_to_universe_str(/* const char* */ _string.data(),
                                       /* bool* */ _neg2_to_default,
                                       /* void* */ &_u);
+  string = _string.data();
   return std::move((_u ? std::make_optional<TaoUniverseStruct>(_u) : std::nullopt));
 }
 Tao::TaoPointerToUniverses
@@ -2612,8 +2615,9 @@ void Tao::tao_regression_test(std::string cmd_str) {
   fortran_tao_regression_test(/* const char* */ _cmd_str);
 }
 void Tao::tao_remove_blank_characters(std::string &str) {
-  auto _str = str.c_str(); // ptr, inout, required
-  fortran_tao_remove_blank_characters(/* const char* */ _str);
+  auto _str = to_fortran_str_buf(str);
+  fortran_tao_remove_blank_characters(/* const char* */ _str.data());
+  str = _str.data();
 }
 bool Tao::tao_run_cmd(std::string which) {
   auto _which = which.c_str();
