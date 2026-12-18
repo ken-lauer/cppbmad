@@ -22,6 +22,16 @@ namespace Pybmad {
 
 inline int normalize_index(int i, int size);
 
+// Keep `patient` alive at least as long as `nurse` (the runtime form of
+// nb::keep_alive<>). nanobind 3 made this public as keep_alive_obj.
+inline void keep_alive(nb::handle nurse, nb::handle patient) {
+#if NB_VERSION_MAJOR >= 3
+  nb::keep_alive_obj(nurse, patient);
+#else
+  nb::detail::keep_alive(nurse.ptr(), patient.ptr());
+#endif
+}
+
 // numpy 2.x calls __array__(dtype=None, copy=None). Returns true only when a
 // guaranteed copy was explicitly requested (e.g. np.array(x), copy=True). For
 // copy=False/None we may hand back a zero-copy view into the Fortran memory.
@@ -408,7 +418,7 @@ void bind_FTypeArrayND(nb::module_ &m, const std::string &name) {
             nb::list list;
             for (size_t i = 0; i < slice_length; ++i) {
               nb::object py_item = nb::cast(self.at(start), nb::rv_policy::move);
-              nb::detail::keep_alive(py_item.ptr(), self_py.ptr());
+              Pybmad::keep_alive(py_item, self_py);
               list.append(py_item);
               start += step;
             }
@@ -574,7 +584,7 @@ void bind_1d_type_array_pair(
     for (size_t i = 0; i < slice_length; ++i) {
       nb::object py_item = nb::cast(view.at(start), nb::rv_policy::move);
       // tie the item back to AllocClass's lifetime
-      nb::detail::keep_alive(py_item.ptr(), self_py.ptr());
+      Pybmad::keep_alive(py_item, self_py);
       list.append(py_item);
       start += step;
     }
