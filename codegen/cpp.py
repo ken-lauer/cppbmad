@@ -330,7 +330,8 @@ class CppWrapperStringArgument(CppWrapperArgument):
                     f"auto {self.fortran_call_arg_name} = {self.arg.c_name}.c_str();// ptr, inout, required"
                 )
         elif self.arg.intent == "out":
-            lines.append(f"char {self.fortran_call_arg_name}[4096];")  # Fixed size buffer
+            # Fortran shim buffer is character(len=4096); to_c_str writes len_trim chars + NUL
+            lines.append(f"char {self.fortran_call_arg_name}[4097];")
         else:
             raise NotImplementedError("unknown string handling")
         return lines
