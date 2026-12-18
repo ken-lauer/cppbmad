@@ -19,6 +19,7 @@
 
 #include "pybmad/hook_util.hpp"
 
+using Pybmad::hooks::attached;
 using Pybmad::hooks::ref;
 using Pybmad::hooks::report_error;
 using Pybmad::hooks::truthy;
@@ -59,6 +60,8 @@ void Pybmad::init_tao_hooks(nb::module_ &m) {
         }
         Tao::set_lattice_calc_hook([fn](bool calc_ok) -> bool {
           nb::gil_scoped_acquire acq;
+          if (!attached(acq))
+            return calc_ok;
           try {
             nb::object r = fn(calc_ok);
             return r.is_none() ? calc_ok : truthy(r);
@@ -91,6 +94,8 @@ Return calc_ok, or None to leave it unchanged.)"
         }
         Tao::set_optimizer_hook([fn](bool abort) -> bool {
           nb::gil_scoped_acquire acq;
+          if (!attached(acq))
+            return abort;
           try {
             nb::object r = fn(abort);
             return r.is_none() ? abort : truthy(r);
@@ -123,6 +128,8 @@ Return abort (True to stop optimizing), or None to leave it unchanged.)"
         }
         Tao::set_merit_var_hook([fn](int i_uni, int j_var, Bmad::TaoVarStruct &var) {
           nb::gil_scoped_acquire acq;
+          if (!attached(acq))
+            return;
           try {
             fn(i_uni, j_var, ref(var));
           } catch (nb::python_error &e) {
@@ -152,6 +159,8 @@ Signature:
         Tao::set_merit_data_hook(
             [fn](int i_uni, int j_data, Bmad::TaoDataStruct &datum, bool valid_value_set) -> bool {
               nb::gil_scoped_acquire acq;
+              if (!attached(acq))
+                return valid_value_set;
               try {
                 nb::object r = fn(i_uni, j_data, ref(datum), valid_value_set);
                 return r.is_none() ? valid_value_set : truthy(r);

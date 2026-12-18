@@ -23,6 +23,18 @@ inline nb::object ref(T &x) {
   return nb::cast(&x, nb::rv_policy::reference);
 }
 
+// On Python 3.15+ (PEP 788) attaching a thread state fails once the interpreter
+// is finalizing, e.g. for a hook reached from an OpenMP worker thread at exit.
+// The hook must then skip the Python call. Older nanobind/Python block instead.
+inline bool attached(const nb::gil_scoped_acquire &acq) {
+#if NB_VERSION_MAJOR >= 3
+  return acq.is_valid();
+#else
+  (void)acq;
+  return true;
+#endif
+}
+
 // Python truthiness, so a callback may return e.g. numpy.bool_ or an int where a
 // bool is expected (nanobind's bool caster accepts only True/False).
 inline bool truthy(nb::handle h) {

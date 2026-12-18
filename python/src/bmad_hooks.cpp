@@ -23,6 +23,7 @@
 
 #include "pybmad/hook_util.hpp"
 
+using Pybmad::hooks::attached;
 using Pybmad::hooks::ref;
 using Pybmad::hooks::report_error;
 using Pybmad::hooks::truthy;
@@ -75,6 +76,8 @@ void Pybmad::init_bmad_hooks(nb::module_ &m) {
                                                           int init_needed
                                                       ) {
           nb::gil_scoped_acquire acq;
+          if (!attached(acq))
+            return;
           try {
             nb::object r = fn(ref(orbit), ref(ele), ref(param), stop_time, init_needed);
             if (!r.is_none())
@@ -116,6 +119,10 @@ Signature:
                                         Bmad::BunchTrackStruct *bunch_track
                                     ) {
           nb::gil_scoped_acquire acq;
+          if (!attached(acq)) {
+            err = true;
+            return;
+          }
           try {
             nb::object rc = centroid ? ref(*centroid) : nb::none();
             nb::object rd = direction ? nb::cast(*direction) : nb::none();
@@ -166,6 +173,10 @@ Return ``(err, finished)``, or None to leave unchanged.)"
                                          Bmad::TrackStruct *track
                                      ) {
           nb::gil_scoped_acquire acq;
+          if (!attached(acq)) {
+            err_flag = true;
+            return;
+          }
           try {
             nb::object rt = track ? ref(*track) : nb::none();
             nb::object r = fn(ref(start_orb), ref(ele), ref(param), err_flag, finished, rt);
@@ -216,6 +227,8 @@ Return ``(err_flag, finished)``, or None to leave unchanged.)"
                                       int *track_state
                                   ) {
           nb::gil_scoped_acquire acq;
+          if (!attached(acq))
+            return;
           try {
             nb::object rib = ix_branch ? nb::cast(*ix_branch) : nb::none();
             nb::object rts = track_state ? nb::cast(*track_state) : nb::none();
@@ -267,6 +280,8 @@ caller did not pass it), or None to leave unchanged.)"
                                               Bmad::CoordStruct &end_orb
                                           ) {
           nb::gil_scoped_acquire acq;
+          if (!attached(acq))
+            return;
           try {
             fn(ref(start_orb), ref(ele), ref(param), ref(end_orb));
           } catch (nb::python_error &e) {
@@ -304,6 +319,10 @@ Signature:
                                              Bmad::TrackStruct *track
                                          ) {
           nb::gil_scoped_acquire acq;
+          if (!attached(acq)) {
+            err_flag = true;
+            return;
+          }
           try {
             nb::object rt = track ? ref(*track) : nb::none();
             nb::object r =
@@ -359,6 +378,10 @@ Return ``(err_flag, finished, radiation_included)``, or None to leave unchanged.
                                               bool *make_quaternion
                                           ) {
           nb::gil_scoped_acquire acq;
+          if (!attached(acq)) {
+            err_flag = true;
+            return;
+          }
           try {
             nb::object rmq = make_quaternion ? nb::cast(*make_quaternion) : nb::none();
             nb::object r = fn(ref(start_orb), ref(ele), ref(param), ref(end_orb), err_flag, rmq);
@@ -405,6 +428,8 @@ Return err_flag, or ``(err_flag, make_quaternion)``, or None to leave unchanged.
         Bmad::set_track1_wake_hook(
             [fn](Bmad::BunchStruct &bunch, Bmad::EleStruct &ele, bool &finished) {
               nb::gil_scoped_acquire acq;
+              if (!attached(acq))
+                return;
               try {
                 nb::object r = fn(ref(bunch), ref(ele), finished);
                 if (!r.is_none())
@@ -439,6 +464,8 @@ Return finished, or None to leave unchanged.)"
         Bmad::set_wall_hit_handler_custom_hook(
             [fn](Bmad::CoordStruct &orb, Bmad::EleStruct &ele, double s) {
               nb::gil_scoped_acquire acq;
+              if (!attached(acq))
+                return;
               try {
                 fn(ref(orb), ref(ele), s);
               } catch (nb::python_error &e) {
