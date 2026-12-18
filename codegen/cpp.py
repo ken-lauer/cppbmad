@@ -323,12 +323,12 @@ class CppWrapperStringArgument(CppWrapperArgument):
             else:
                 lines.append(f"auto {self.fortran_call_arg_name} = {self.arg.c_name}.c_str();")
         elif self.arg.intent == "inout":
+            # Fortran writes the result back, so pass a writable copy rather than c_str()
             if self.arg.is_optional:
-                lines.append(self.unwrap_optional(f"{self.arg.c_name}->get().c_str()", type_="const char *"))
+                src = f"{self.arg.c_name}.has_value() ? to_fortran_str_buf({self.arg.c_name}->get()) : FortranStrBuf{{}}"
             else:
-                lines.append(
-                    f"auto {self.fortran_call_arg_name} = {self.arg.c_name}.c_str();// ptr, inout, required"
-                )
+                src = f"to_fortran_str_buf({self.arg.c_name})"
+            lines.append(f"auto {self.fortran_call_arg_name} = {src};")
         elif self.arg.intent == "out":
             # Fortran shim buffer is character(len=4096); to_c_str writes len_trim chars + NUL
             lines.append(f"char {self.fortran_call_arg_name}[4097];")
@@ -337,7 +337,20 @@ class CppWrapperStringArgument(CppWrapperArgument):
         return lines
 
     def call_argument(self) -> str:
-        return self.fortran_call_arg_name
+        if self.arg.intent != "inout":
+            return self.fortran_call_arg_name
+        if self.arg.is_optional:
+            return f"{self.arg.c_name}.has_value() ? {self.fortran_call_arg_name}.data() : nullptr"
+        return f"{self.fortran_call_arg_name}.data()"
+
+    def post_call_lines(self) -> list[str]:
+        if self.arg.intent != "inout":
+            return []
+        if self.arg.is_optional:
+            return [
+                f"if ({self.arg.c_name}.has_value()) {self.arg.c_name}->get() = {self.fortran_call_arg_name}.data();"
+            ]
+        return [f"{self.arg.c_name} = {self.fortran_call_arg_name}.data();"]
 
     def struct_decl(self, ignore_intent: bool = False) -> tuple[str, str] | None:
         if self.arg.intent == "out" or ignore_intent:
