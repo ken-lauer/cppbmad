@@ -25,6 +25,8 @@
 
 using Pybmad::hooks::ref;
 using Pybmad::hooks::report_error;
+using Pybmad::hooks::truthy;
+using Pybmad::hooks::unpack;
 
 namespace {
 
@@ -70,16 +72,13 @@ void Pybmad::init_bmad_hooks(nb::module_ &m) {
                                                           Bmad::EleStruct &ele,
                                                           Bmad::LatParamStruct &param,
                                                           double &stop_time,
-                                                          int &init_needed
+                                                          int init_needed
                                                       ) {
           nb::gil_scoped_acquire acq;
           try {
             nb::object r = fn(ref(orbit), ref(ele), ref(param), stop_time, init_needed);
-            if (!r.is_none()) {
-              auto t = nb::cast<std::pair<double, int>>(r);
-              stop_time = t.first;
-              init_needed = t.second;
-            }
+            if (!r.is_none())
+              stop_time = nb::cast<double>(r);
           } catch (nb::python_error &e) {
             report_error(e);
           } catch (const std::exception &e) {
@@ -91,9 +90,10 @@ void Pybmad::init_bmad_hooks(nb::module_ &m) {
 
 Signature:
     fn(orbit: CoordStruct, ele: EleStruct, param: LatParamStruct,
-       stop_time: float, init_needed: int) -> tuple[float, int] | None
+       stop_time: float, init_needed: int) -> float | None
 
-Return ``(stop_time, init_needed)`` to update them, or None to leave unchanged.)"
+`init_needed` is nonzero on the first call for an element. Return the new
+`stop_time`, or None to leave it unchanged.)"
   );
 
   cls.def_prop_rw(
@@ -122,9 +122,9 @@ Return ``(stop_time, init_needed)`` to update them, or None to leave unchanged.)
             nb::object rb = bunch_track ? ref(*bunch_track) : nb::none();
             nb::object r = fn(ref(bunch), ref(ele), err, rc, rd, finished, rb);
             if (!r.is_none()) {
-              auto t = nb::cast<std::pair<bool, bool>>(r);
-              err = t.first;
-              finished = t.second;
+              auto t = unpack<2>(r);
+              err = truthy(t[0]);
+              finished = truthy(t[1]);
             }
           } catch (nb::python_error &e) {
             report_error(e);
@@ -170,9 +170,9 @@ Return ``(err, finished)``, or None to leave unchanged.)"
             nb::object rt = track ? ref(*track) : nb::none();
             nb::object r = fn(ref(start_orb), ref(ele), ref(param), err_flag, finished, rt);
             if (!r.is_none()) {
-              auto t = nb::cast<std::pair<bool, bool>>(r);
-              err_flag = t.first;
-              finished = t.second;
+              auto t = unpack<2>(r);
+              err_flag = truthy(t[0]);
+              finished = truthy(t[1]);
             }
           } catch (nb::python_error &e) {
             report_error(e);
@@ -221,8 +221,14 @@ Return ``(err_flag, finished)``, or None to leave unchanged.)"
             nb::object rts = track_state ? nb::cast(*track_state) : nb::none();
             nb::object r =
                 fn(finished, ref(lat), ref(orbit), ix_start, ix_end, direction, rib, rts);
-            if (!r.is_none())
-              finished = nb::cast<bool>(r);
+            if (nb::isinstance<nb::tuple>(r)) {
+              auto t = unpack<2>(r);
+              finished = truthy(t[0]);
+              if (track_state && !t[1].is_none())
+                *track_state = nb::cast<int>(t[1]);
+            } else if (!r.is_none()) {
+              finished = truthy(r);
+            }
           } catch (nb::python_error &e) {
             report_error(e);
           } catch (const std::exception &e) {
@@ -236,9 +242,12 @@ Return finished=True to have the callback fully replace the tracking.
 Signature:
     fn(finished: bool, lat: LatStruct, orbit: CoordStructArray1D,
        ix_start: int, ix_end: int, direction: int,
-       ix_branch: int | None, track_state: int | None) -> bool | None
+       ix_branch: int | None, track_state: int | None)
+       -> bool | tuple[bool, int | None] | None
 
-`orbit` is a live array view. Return finished, or None to leave unchanged.)"
+`orbit` is a live array view. Return finished, or ``(finished, track_state)``
+to also report where a particle was lost (`track_state` is ignored when the
+caller did not pass it), or None to leave unchanged.)"
   );
 
   cls.def_prop_rw(
@@ -306,15 +315,17 @@ Signature:
                    radiation_included,
                    rt);
             if (!r.is_none()) {
-              auto t = nb::cast<std::tuple<bool, bool, bool>>(r);
-              err_flag = std::get<0>(t);
-              finished = std::get<1>(t);
-              radiation_included = std::get<2>(t);
+              auto t = unpack<3>(r);
+              err_flag = truthy(t[0]);
+              finished = truthy(t[1]);
+              radiation_included = truthy(t[2]);
             }
           } catch (nb::python_error &e) {
             report_error(e);
+            err_flag = true;
           } catch (const std::exception &e) {
             report_error("track1_preprocess", e);
+            err_flag = true;
           }
         });
       },
@@ -354,12 +365,12 @@ Return ``(err_flag, finished, radiation_included)``, or None to leave unchanged.
             if (!r.is_none()) {
               // Either err_flag alone, or (err_flag, make_quaternion).
               if (nb::isinstance<nb::tuple>(r)) {
-                auto t = nb::cast<std::pair<bool, bool>>(r);
-                err_flag = t.first;
+                auto t = unpack<2>(r);
+                err_flag = truthy(t[0]);
                 if (make_quaternion)
-                  *make_quaternion = t.second;
+                  *make_quaternion = truthy(t[1]);
               } else {
-                err_flag = nb::cast<bool>(r);
+                err_flag = truthy(r);
               }
             }
           } catch (nb::python_error &e) {
@@ -397,7 +408,7 @@ Return err_flag, or ``(err_flag, make_quaternion)``, or None to leave unchanged.
               try {
                 nb::object r = fn(ref(bunch), ref(ele), finished);
                 if (!r.is_none())
-                  finished = nb::cast<bool>(r);
+                  finished = truthy(r);
               } catch (nb::python_error &e) {
                 report_error(e);
               } catch (const std::exception &e) {

@@ -5,8 +5,12 @@
 
 #include <nanobind/nanobind.h>
 
+#include <array>
+#include <cstddef>
 #include <cstdio>
 #include <exception>
+#include <stdexcept>
+#include <string>
 
 namespace nb = nanobind;
 
@@ -17,6 +21,26 @@ namespace hooks {
 template <class T>
 inline nb::object ref(T &x) {
   return nb::cast(&x, nb::rv_policy::reference);
+}
+
+// Python truthiness, so a callback may return e.g. numpy.bool_ or an int where a
+// bool is expected (nanobind's bool caster accepts only True/False).
+inline bool truthy(nb::handle h) {
+  int v = PyObject_IsTrue(h.ptr());
+  if (v < 0)
+    throw nb::python_error();
+  return v != 0;
+}
+
+// Unpack a callback's multi-value return into exactly N items.
+template <std::size_t N>
+inline std::array<nb::object, N> unpack(nb::handle r) {
+  if (!nb::isinstance<nb::sequence>(r) || nb::isinstance<nb::str>(r) || nb::len(r) != N)
+    throw std::invalid_argument("expected a sequence of " + std::to_string(N) + " values");
+  std::array<nb::object, N> out;
+  for (std::size_t i = 0; i < N; ++i)
+    out[i] = r[i];
+  return out;
 }
 
 // Report a Python exception raised inside a hook callback. Uses the

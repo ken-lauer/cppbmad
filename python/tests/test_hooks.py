@@ -2,8 +2,8 @@
 
 Only the hooks that can be triggered from a plain single-particle / single-bunch
 track through a simple lattice are exercised here. ``wall_hit_handler_custom``
-(needs a Runge-Kutta wall intersection), ``time_runge_kutta_periodic_kick`` and
-``track1_wake`` (need specific tracking methods / wakefields) are not covered.
+(needs a Runge-Kutta wall intersection) and ``track1_wake`` (needs wakefields) are
+not covered.
 """
 
 from __future__ import annotations
@@ -14,6 +14,7 @@ import pathlib
 import subprocess
 import sys
 
+import numpy as np
 import pybmad
 import pytest
 from conftest import TESTS_ROOT
@@ -264,6 +265,69 @@ def test_track1_custom_replaces_tracking_and_writes_back(lat):
     assert float(result.end_orb.vec[0]) == pytest.approx(0.00123)
 
 
+@pytest.mark.parametrize(
+    "returned",
+    [(False, True), (np.False_, np.True_), (0, 1), [False, True]],
+    ids=["bool", "numpy-bool", "int", "list"],
+)
+def test_track1_custom_accepts_truthy_return_values(lat, returned):
+    branch = lat.branch[0]
+    ele = branch.ele[1]
+    ele.tracking_method = pybmad.CUSTOM
+    orbit = make_orbit(lat)
+
+    def hook(orb, *_):
+        orb.vec[0] = 0.00123
+        return returned
+
+    bmad.hooks.track1_custom = hook
+    result = pybmad.track1(orbit[0], ele, branch.param)
+
+    assert not result.err_flag
+    assert float(result.end_orb.vec[0]) == pytest.approx(0.00123)
+
+
+@pytest.mark.filterwarnings("ignore::pytest.PytestUnraisableExceptionWarning")
+def test_track1_preprocess_exception_sets_err_flag(lat):
+    """A raising preprocess hook must abort the element, not track it as if nothing happened."""
+    branch = lat.branch[0]
+    orbit = make_orbit(lat)
+    post = []
+
+    def preprocess(*_):
+        raise ZeroDivisionError("intentional")
+
+    bmad.hooks.track1_preprocess = preprocess
+    bmad.hooks.track1_postprocess = lambda *_: post.append(1)
+    result = pybmad.track1(orbit[0], branch.ele[1], branch.param)
+
+    assert result.err_flag
+    assert post == []
+
+
+@pytest.mark.parametrize("returned", [None, "stop_time"])
+def test_time_runge_kutta_periodic_kick_fires(lat, returned):
+    """Bmad passes the constants true_int$/false_int$ as `init_needed`; the hook must
+    not write back into them (that segfaulted)."""
+    branch = lat.branch[0]
+    ele = branch.ele[1]
+    ele.tracking_method = pybmad.TIME_RUNGE_KUTTA
+    orbit = make_orbit(lat)
+    calls = []
+
+    def hook(orb, _ele, _param, stop_time, init_needed):
+        assert isinstance(orb, pybmad.CoordStruct)
+        assert isinstance(stop_time, float)
+        calls.append(init_needed)
+        return stop_time if returned == "stop_time" else None
+
+    bmad.hooks.time_runge_kutta_periodic_kick = hook
+    result = pybmad.track1(orbit[0], ele, branch.param)
+
+    assert not result.err_flag
+    assert calls[0] == 1
+
+
 def test_track1_spin_custom_fires(lat):
     branch = lat.branch[0]
     ele = branch.ele[1]
@@ -336,6 +400,16 @@ def test_track_many_receives_live_coord_array_view(lat):
     assert captured["start_x"] == pytest.approx(1e-4)
     assert captured["use_name"] == lat.use_name
     assert captured["ix_branch"] is None  # optional argument was absent
+
+
+def test_track_many_hook_reports_track_state(lat):
+    branch = lat.branch[0]
+    orbit = make_orbit(lat)
+    bmad.hooks.track_many = lambda *_: (True, 1)
+
+    track_state = pybmad.track_many(lat, orbit.view(), 0, branch.n_ele_track, 1)
+
+    assert track_state == 1
 
 
 def test_track1_bunch_fires(lat):

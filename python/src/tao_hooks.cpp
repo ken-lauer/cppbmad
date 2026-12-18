@@ -21,6 +21,7 @@
 
 using Pybmad::hooks::ref;
 using Pybmad::hooks::report_error;
+using Pybmad::hooks::truthy;
 
 namespace {
 
@@ -60,7 +61,7 @@ void Pybmad::init_tao_hooks(nb::module_ &m) {
           nb::gil_scoped_acquire acq;
           try {
             nb::object r = fn(calc_ok);
-            return r.is_none() ? calc_ok : nb::cast<bool>(r);
+            return r.is_none() ? calc_ok : truthy(r);
           } catch (nb::python_error &e) {
             report_error(e);
             return calc_ok;
@@ -92,7 +93,7 @@ Return calc_ok, or None to leave it unchanged.)"
           nb::gil_scoped_acquire acq;
           try {
             nb::object r = fn(abort);
-            return r.is_none() ? abort : nb::cast<bool>(r);
+            return r.is_none() ? abort : truthy(r);
           } catch (nb::python_error &e) {
             report_error(e);
             return abort;
@@ -153,7 +154,7 @@ Signature:
               nb::gil_scoped_acquire acq;
               try {
                 nb::object r = fn(i_uni, j_data, ref(datum), valid_value_set);
-                return r.is_none() ? valid_value_set : nb::cast<bool>(r);
+                return r.is_none() ? valid_value_set : truthy(r);
               } catch (nb::python_error &e) {
                 report_error(e);
                 return valid_value_set;
