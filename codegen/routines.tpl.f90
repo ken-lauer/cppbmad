@@ -6,20 +6,16 @@ use fortran_cpp_utils
 use precision_def ! , only: global_com, rp
 
 use bmad_struct_proxy_mod
+use array_desc_mod
+use shim_util_mod
 
 ! ${use_lines}
 
 use, intrinsic :: iso_c_binding
 
-contains
+implicit none
 
-! shorthand for c_associated since we're going to use it a lot here
-elemental function assc(ptr) result(associated)
-  type(c_ptr), intent(in) :: ptr
-  logical :: associated
-  
-  associated = c_associated(ptr)
-end function assc
+contains
 
 ! ${routines}
 

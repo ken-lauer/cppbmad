@@ -57,6 +57,8 @@ class FortranWrapperArgument(ABC):
         if arg_type == "character":
             if arg.array and (arg.member.type_info.allocatable or arg.is_dynamic_array):
                 return FortranWrapperStringArrayAllocatableArgument(arg, routine, lines, have_err_flag)
+            if not arg.array and not arg.member.type_info.pointer:
+                return FortranWrapperScalarStringArgument(arg, routine, lines, have_err_flag)
             return FortranWrapperStringArgument(arg, routine, lines, have_err_flag)
         if arg.array:
             if arg_type == "type":
@@ -69,7 +71,9 @@ class FortranWrapperArgument(ABC):
 
         if arg_type == "type":
             return FortranWrapperTypeArgument(arg, routine, lines, have_err_flag)
-        return FortranWrapperGeneralArgument(arg, routine, lines, have_err_flag)
+        if arg.member.type_info.pointer:
+            return FortranWrapperPointerScalarArgument(arg, routine, lines, have_err_flag)
+        return FortranWrapperScalarArgument(arg, routine, lines, have_err_flag)
 
     @property
     def intent(self) -> str:
@@ -192,7 +196,7 @@ class FortranWrapperGeneralArrayAllocatableArgument(FortranWrapperArgument):
         ]
 
     def get_input_conversion(self) -> list[str]:
-        result = [f"  !! container general array ({self.arg.full_type})", f"  nullify({self.f_name})"]
+        result = [f"  nullify({self.f_name})"]
         code = f"  call c_f_pointer({self.c_name}, {self.f_name})"
         result.extend(self.if_block(f"c_associated({self.c_name})", code))
         self.custom_call_arg_name = f"{self.f_name}%data"
@@ -255,16 +259,17 @@ class FortranWrapperStringArrayAllocatableArgument(FortranWrapperArgument):
         return decls
 
     def get_input_conversion(self) -> list[str]:
-        result = [f"  !! container character array ({self.arg.full_type})", f"  nullify({self.f_name})"]
+        result = [f"  nullify({self.f_name})"]
         code = f"  call c_f_pointer({self.c_name}, {self.f_name})"
         result.extend(self.if_block(f"c_associated({self.c_name})", code))
         if self.needs_local_copy:
             self.custom_call_arg_name = self.local_name
             if not self.type_info.allocatable:
-                # Non-allocatable dummy: pre-allocate local and copy in from the container
+                # Non-allocatable dummy: pre-allocate local and copy in from the container.
+                # Explicit allocate so this does not depend on realloc-on-assignment (-fno-realloc-lhs).
+                # Fortran .and. does not short-circuit: nest to avoid dereferencing a null container.
                 result.extend(
                     [
-                        # Fortran .and. does not short-circuit: nest to avoid dereferencing a null container
                         f"  if (associated({self.f_name})) then",
                         f"    if (allocated({self.f_name}%data)) then",
                         f"      allocate({self.local_name}, mold={self.f_name}%data)",
@@ -382,114 +387,31 @@ class FortranWrapperGeneralArrayArgument(FortranWrapperArgument):
 
 
 @dataclasses.dataclass
-class FortranWrapperGeneralArgument(FortranWrapperArgument):
-    """Handler for standard numerical/logical arguments."""
+class FortranWrapperPointerScalarArgument(FortranWrapperArgument):
+    """
+    Handler for numeric/logical scalars with the POINTER attribute.
 
-    native_type_conversion: bool = False
+    The Bmad dummy is a pointer, so the shim must hand it a pointer: associated
+    with the C++ value, or disassociated when C++ passes NULL.
+    """
 
     def get_declarations(self) -> list[str]:
-        arg_ftype = self.native_fortran_argument_type()
-        arg_ctype = "type(c_ptr), intent(in), value"
-        tf_type = self.arg.transform.fortran_type
-        extra_decls = []
-
-        assert self.arg.member is not None
-        pointer_type = change_attributes(tf_type, add=["pointer"], remove=["value", "target"])
-
         if self.intent == "out":
-            arg_ftype = change_attributes(arg_ftype, add=[], remove=["value", "target", "pointer"])
-            extra_decls.append(f"  {pointer_type} :: {self.f_ptr_name}")
-        elif self.intent == "inout" or self.type_info.optional:
-            if self.arg.type in {"logical", "real16"}:
-                self.native_type_conversion = True
-                native_type = self.arg.transform.fortran_native_type
-                arg_ftype = f"{self.arg.transform.fortran_type}, pointer"
-                extra_decls.append(f"  {native_type}, target :: {self.f_name}_native")
-                extra_decls.append(f"  {native_type}, pointer :: {self.f_name}_native_ptr")
-                self.custom_call_arg_name = f"{self.f_name}_native_ptr"
-            else:
-                self.custom_call_arg_name = self.f_ptr_name
-                arg_ftype = tf_type
-            extra_decls.append(f"  {pointer_type} :: {self.f_ptr_name}")
-        elif self.type_info.pointer:
-            self.custom_call_arg_name = self.f_name
-            arg_ftype = change_attributes(arg_ftype, add=["pointer"], remove=["value", "target"])
-        else:
-            arg_ctype = self.arg.transform.fortran_type
-
-        arg_ftype = change_attributes(arg_ftype, add=[], remove=["intent"])
-
+            raise NotImplementedError(f"{self.routine.name}: intent(out) pointer scalar {self.arg.c_name}")
+        native = change_attributes(
+            self.native_fortran_argument_type(), add=["pointer"], remove=["value", "target", "intent"]
+        )
+        self.custom_call_arg_name = self.f_name
         return [
-            f"  {arg_ctype} :: {self.c_name}  ! {self.arg.full_type}",
-            f"  {arg_ftype} :: {self.f_name}",
-            *extra_decls,
+            f"  type(c_ptr), intent(in), value :: {self.c_name}  ! {self.arg.full_type}",
+            f"  {native} :: {self.f_name}",
         ]
 
     def get_input_conversion(self) -> list[str]:
-        if self.is_function_result or (self.intent == "out" and not self.arg.is_optional):
-            return []
-
-        result = [f"  ! {self.intent}: {self.f_name} {self.arg.full_type}"]
-        if self.native_type_conversion:
-            parts = [
-                self.c_f_ptr_conversion,
-                f"{self.f_name}_native = {self.f_ptr_name}",
-                f"{self.f_name}_native_ptr => {self.f_name}_native",
-            ]
-            result.extend(
-                self.if_associated(
-                    self.c_name,
-                    f"{self.f_name}_native_ptr",
-                    "\n".join(parts),
-                )
-            )
-        elif self.type_info.optional or self.intent == "inout":
-            result.extend(
-                self.if_associated(
-                    self.c_name,
-                    self.f_ptr_name,
-                    self.c_f_ptr_conversion,
-                )
-            )
-        elif self.type_info.pointer:
-            result.extend(
-                self.if_associated(
-                    self.c_name,
-                    self.f_name,  # <--
-                    f"call c_f_pointer({self.c_name}, {self.f_name})",
-                )
-            )
-        else:
-            result.append(f"  {self.f_name} = {self.c_name}")
-
-        return result
+        return self.if_associated(self.c_name, self.f_name, f"call c_f_pointer({self.c_name}, {self.f_name})")
 
     def get_output_conversion(self) -> list[str]:
-        if self.intent == "in":
-            return []
-
-        result = [f"  ! {self.intent}: {self.f_name} {self.arg.full_type}"]
-
-        if self.native_type_conversion:
-            code = textwrap.dedent(f"""\
-                {self.c_f_ptr_conversion}
-                {self.f_ptr_name} = {self.f_name}_native""")
-            result.extend(
-                self.if_then_else_block(f"c_associated({self.c_name})", code, f"! {self.f_name} unset")
-            )
-
-        elif self.intent == "inout" or self.type_info.pointer:
-            result.append(f"  ! no output conversion for {self.f_name}")
-            # code = textwrap.dedent(f"""\
-            #     {self.c_f_ptr_conversion}
-            #     {self.f_ptr_name} = {self.f_name}""")
-            # result.extend(self.if_block(f"c_associated({self.c_name})", code))
-
-        else:
-            result.append(f"  {self.c_f_ptr_conversion}")
-            result.append(f"  {self.f_ptr_name} = {self.f_name}")
-
-        return result
+        return []
 
 
 @dataclasses.dataclass
@@ -579,18 +501,18 @@ class FortranWrapperTypeArgument(FortranWrapperArgument):
         # if self.is_function_result:
         #     return []
 
-        result = [f"  ! {self.intent}: {self.f_name} {self.arg.full_type}"]
         code = f"  call c_f_pointer({self.c_name}, {self.f_name})"
 
         if self.arg.is_optional:
-            # An undefined pointer passed to an optional dummy may appear present
-            result.append(f"  nullify({self.f_name})")
-            result.extend(self.if_block(f"c_associated({self.c_name})", code))
-        else:
+            # An undefined pointer passed to an optional dummy may appear present.
+            return [f"  nullify({self.f_name})", *self.if_block(f"c_associated({self.c_name})", code)]
+        if self.type_info.pointer:
+            result = [f"  ! {self.intent}: {self.f_name} {self.arg.full_type}"]
             result.extend(self.error_if(f".not. c_associated({self.c_name})"))
             result.append(code)
-
-        return result
+            return result
+        # C++ passes proxy references, which always hold a valid Fortran pointer.
+        return [code]
 
     def get_output_conversion(self) -> list[str]:
         if self.intent != "out":
@@ -601,9 +523,8 @@ class FortranWrapperTypeArgument(FortranWrapperArgument):
 
         if self.type_info.pointer:
             res.append(f"  {self.c_name} = c_loc({self.f_name})")
-        else:
-            res.append(f"  ! TODO may require output conversion? {self.arg.full_type}")
-        return res
+            return res
+        return []
 
 
 @dataclasses.dataclass
@@ -622,7 +543,7 @@ class FortranWrapperTypeArrayAllocatableArgument(FortranWrapperTypeArgument):
         ]
 
     def get_input_conversion(self) -> list[str]:
-        result = [f"  !! container type array ({self.arg.full_type})", f"  nullify({self.f_name})"]
+        result = [f"  nullify({self.f_name})"]
         code = f"  call c_f_pointer({self.c_name}, {self.f_name})"
         result.extend(self.if_block(f"c_associated({self.c_name})", code))
         self.custom_call_arg_name = f"{self.f_name}%data"
@@ -675,6 +596,130 @@ class FortranWrapperTypeArrayArgument(FortranWrapperTypeArgument):
         ]
 
 
+PASSTHROUGH_NATIVE_TYPES = frozenset(
+    {
+        "integer",
+        "integer(8)",
+        "real(rp)",
+        "real(dp)",
+        "real(8)",
+        "real(c_double)",
+        "complex(rp)",
+    }
+)
+
+
+@dataclasses.dataclass
+class FortranWrapperScalarArgument(FortranWrapperArgument):
+    """
+    Handler for non-pointer numeric/logical scalars.
+
+    The C++ side passes these by reference (or as a nullable pointer when
+    optional), which is ABI-identical to a by-reference ``bind(c)`` dummy, and
+    a null pointer maps to an absent ``optional`` dummy (Fortran 2018).  Kinds
+    identical to the Bmad dummy are passed straight through; anything else
+    (``logical(c_bool)`` vs default ``logical``, ``real(sp)``, quad) goes
+    through a native local copy.
+    """
+
+    @property
+    def native_type(self) -> str:
+        return self.native_fortran_argument_type()
+
+    @property
+    def passthrough(self) -> bool:
+        return self.native_type.lower() in PASSTHROUGH_NATIVE_TYPES
+
+    @property
+    def c_type(self) -> str:
+        return change_attributes(self.arg.transform.fortran_type, remove=["value", "intent", "target"])
+
+    @property
+    def optional_in(self) -> bool:
+        return self.arg.is_optional and self.intent in {"in", "inout"}
+
+    def get_declarations(self) -> list[str]:
+        opt = ", optional" if self.optional_in else ""
+        decls = [f"  {self.c_type}{opt} :: {self.c_name}  ! {self.arg.full_type}"]
+        native = change_attributes(self.native_type, remove=["intent", "value", "target", "pointer"])
+        if self.is_function_result or self.passthrough:
+            self.custom_call_arg_name = self.c_name
+        elif self.optional_in:
+            decls.append(f"  {native}, target :: {self.f_name}")
+            decls.append(f"  {native}, pointer :: {self.f_ptr_name}")
+            self.custom_call_arg_name = self.f_ptr_name
+        else:
+            decls.append(f"  {native} :: {self.f_name}")
+            self.custom_call_arg_name = self.f_name
+        return decls
+
+    def get_input_conversion(self) -> list[str]:
+        if self.is_function_result or self.passthrough or self.intent == "out":
+            return []
+        if self.optional_in:
+            if self.arg.type == "logical":
+                return [f"  call opt_logical_in({self.c_name}, {self.f_name}, {self.f_ptr_name})"]
+            return self.if_then_else_block(
+                f"present({self.c_name})",
+                f"{self.f_name} = {self.c_name}\n{self.f_ptr_name} => {self.f_name}",
+                f"{self.f_ptr_name} => null()",
+            )
+        return [f"  {self.f_name} = {self.c_name}"]
+
+    def get_output_conversion(self) -> list[str]:
+        if self.is_function_result or self.passthrough or self.intent == "in":
+            return []
+        if self.optional_in:
+            return [f"  if (present({self.c_name})) {self.c_name} = {self.f_name}"]
+        return [f"  {self.c_name} = {self.f_name}"]
+
+
+@dataclasses.dataclass
+class FortranWrapperScalarStringArgument(FortranWrapperArgument):
+    """
+    Handler for scalar character arguments.
+
+    C++ passes a NUL-terminated ``char*`` (or a 4096-byte output buffer), which
+    is ABI-identical to an assumed-size ``character(kind=c_char)`` dummy.
+    """
+
+    @property
+    def call_ptr_name(self) -> str:
+        return f"{self.f_name}_call_ptr"
+
+    @property
+    def optional_dummy(self) -> bool:
+        return self.arg.is_optional and not self.is_function_result
+
+    def get_declarations(self) -> list[str]:
+        opt = ", optional" if self.optional_dummy else ""
+        decls = [
+            f"  character(kind=c_char){opt} :: {self.c_name}(*)",
+            f"  character(len=4096), target :: {self.f_name}",
+        ]
+        if self.optional_dummy:
+            decls.append(f"  character(len=4096), pointer :: {self.call_ptr_name}")
+            self.custom_call_arg_name = self.call_ptr_name
+        return decls
+
+    def get_input_conversion(self) -> list[str]:
+        if self.is_function_result:
+            return []
+        copy_in = ".false." if self.intent == "out" else ".true."
+        if self.optional_dummy:
+            return [f"  call opt_str_in({self.c_name}, {self.f_name}, {self.call_ptr_name}, {copy_in})"]
+        if self.intent == "out":
+            return []
+        return [f"  call to_f_str({self.c_name}, {self.f_name})"]
+
+    def get_output_conversion(self) -> list[str]:
+        if self.intent == "in":
+            return []
+        if self.optional_dummy:
+            return [f"  if (present({self.c_name})) call to_c_str({self.f_name}, {self.c_name})"]
+        return [f"  call to_c_str({self.f_name}, {self.c_name})"]
+
+
 def generate_fortran_routine_with_c_binding(routine: FortranRoutine) -> str:
     assert routine.docstring is not None
     lines = []
@@ -693,23 +738,13 @@ def generate_fortran_routine_with_c_binding(routine: FortranRoutine) -> str:
 
     lines.append(wrap_line(f"subroutine {routine_and_args} bind(c)"))
 
-    lines.append("  use array_desc_mod")
     for module, imps in imports.items():
         lines.append(f"  use {module}, only: " + ", ".join(sorted(imps)))
 
     handlers = [FortranWrapperArgument.from_arg(arg, routine, lines, have_err_flag) for arg in routine.args]
 
-    lines.append("  implicit none")
-
-    by_intent = {"in": [], "out": [], "inout": []}
     for handler in handlers:
-        by_intent[handler.intent].extend(handler.get_declarations())
-
-    for intent, defns in by_intent.items():
-        if defns:
-            lines.extend([f"  ! ** {intent.capitalize()} parameters **", *defns])
-
-    lines.append("  ! ** End of parameters **")
+        lines.extend(handler.get_declarations())
 
     for handler in handlers:
         lines.extend(handler.get_input_conversion())

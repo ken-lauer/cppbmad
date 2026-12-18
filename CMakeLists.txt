@@ -86,6 +86,7 @@ add_library(${LIBNAME} SHARED
   src/generated/cppbmad_test_routines.f90
   src/generated/cppbmad_extra_routines.f90
   src/array_desc.f90
+  src/shim_util.f90
   src/extra/ele_misalignments.f90
 
   src/common_structs.cpp
