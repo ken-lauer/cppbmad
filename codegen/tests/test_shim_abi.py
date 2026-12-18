@@ -62,6 +62,12 @@ class CParam:
     @classmethod
     def from_decl(cls, decl: str) -> CParam:
         decl = re.sub(r"/\*.*?\*/", "", decl).replace("const ", "").strip()
+        # gfortran prints `type(c_ptr) :: x(2)` as `void x[2]`: an array of void*, decaying to void**.
+        array = re.match(r"^(?P<decl>.*?)\s*\[\d+\]$", decl)
+        if array:
+            inner = cls.from_decl(array["decl"])
+            element = inner.base + "*" if inner.base == "void" and not inner.indirect else inner.base
+            return cls(name=inner.name, indirect=True, base=element)
         match = re.match(r"^(?P<type>.*?)(?P<ptr>[\s*&]*)\b(?P<name>\w+)$", decl)
         if match is None:
             raise ValueError(f"Unparseable parameter: {decl!r}")
@@ -76,9 +82,9 @@ class CParam:
     def compatible_with(self, cpp: CParam) -> bool:
         if self.indirect != cpp.indirect:
             return False
-        # `type(c_ptr), value` is `void *` and may point at anything.
-        if self.indirect and self.base == "void":
-            return True
+        # `type(c_ptr)` is `void *` and may point at anything; arrays of them are `void **`.
+        if self.indirect and self.base.rstrip("*") == "void":
+            return self.base.count("*") == cpp.base.count("*")
         return self.base == cpp.base
 
 
@@ -186,6 +192,8 @@ def test_shim_abi_matches_cpp_declarations(source: pathlib.Path, tmp_path: pathl
         ("__GFORTRAN_DOUBLE_COMPLEX *z", CParam("z", True, "complex<double>")),
         ("int n", CParam("n", False, "int")),
         ("long *i", CParam("i", True, "int64_t")),
+        ("void names[3]", CParam("names", True, "void*")),
+        ("double v[6]", CParam("v", True, "double")),
     ],
 )
 def test_param_parsing(decl: str, expected: CParam):
@@ -197,6 +205,8 @@ def test_param_parsing(decl: str, expected: CParam):
     [
         ("double *x", "double &x", True),
         ("void *x", "const char *x", True),
+        ("void **x", "const char **x", True),
+        ("void **x", "const char *x", False),
         ("int *x", "int64_t &x", False),
         ("double x", "double &x", False),
         ("int x", "int x", True),

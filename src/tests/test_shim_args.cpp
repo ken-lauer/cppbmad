@@ -329,3 +329,16 @@ TEST_CASE("function results") {
   dirty_stack();
   CHECK(test_fn_optional(2.0, 4.0) == 8.0);
 }
+
+TEST_CASE("fixed-size character array: one char* per element") {
+  for (bool with_opt : {false, true}) {
+    CAPTURE(with_opt);
+    dirty_stack();
+    auto res = test_character_fixed_array(
+        {"alpha", "", "gamma"},
+        with_opt ? std::optional<FixedArray1D<string, 2>>({"x", "yy"}) : std::nullopt
+    );
+    CHECK(res.joined == (with_opt ? "alpha||gamma|x|yy" : "alpha||gamma"));
+    CHECK(res.opt_status[0] == (with_opt ? 1 : 0));
+  }
+}

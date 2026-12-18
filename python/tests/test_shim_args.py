@@ -265,3 +265,11 @@ def test_function_results(func: str, arg, expected):
 @pytest.mark.parametrize(("scale", "expected"), [(None, 2.0), (4.0, 8.0)])
 def test_function_optional_arg(scale: float | None, expected: float):
     assert T.test_fn_optional(2.0, scale=scale) == expected
+
+
+@pytest.mark.parametrize("names_opt", [None, ["x", "yy"]])
+def test_character_fixed_array(names_opt: list[str] | None):
+    res = T.test_character_fixed_array(names=["alpha", "", "gamma"], names_opt=names_opt)
+    expected = "alpha||gamma" + ("|x|yy" if names_opt else "")
+    assert res.joined == expected
+    assert list(res.opt_status) == [int(names_opt is not None)]
