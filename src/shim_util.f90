@@ -48,4 +48,19 @@ subroutine opt_str_in(c, buf, p, copy_in)
   endif
 end subroutine
 
+! Copy an array of NUL-terminated C strings into Fortran strings; NULL entries become blank.
+subroutine c_strs_to_f(c, f)
+  type(c_ptr), intent(in) :: c(:)
+  character(*), intent(out) :: f(:)
+  character(kind=c_char), pointer :: p(:)
+  integer :: i
+
+  do i = 1, size(f)
+    f(i) = ''
+    if (.not. c_associated(c(i))) cycle
+    call c_f_pointer(c(i), p, [huge(0)])
+    call to_f_str(p, f(i))
+  enddo
+end subroutine
+
 end module shim_util_mod

@@ -39,10 +39,6 @@ class FortranWrapperArgument(ABC):
     def f_ptr_name(self):
         return f"{self.f_name}_ptr"
 
-    @property
-    def c_f_ptr_conversion(self):
-        return f"call c_f_pointer({self.c_name}, {self.f_ptr_name})"
-
     @staticmethod
     def from_arg(
         arg: RoutineArg,
@@ -57,9 +53,11 @@ class FortranWrapperArgument(ABC):
         if arg_type == "character":
             if arg.array and (arg.member.type_info.allocatable or arg.is_dynamic_array):
                 return FortranWrapperStringArrayAllocatableArgument(arg, routine, lines, have_err_flag)
-            if not arg.array and not arg.member.type_info.pointer:
-                return FortranWrapperScalarStringArgument(arg, routine, lines, have_err_flag)
-            return FortranWrapperStringArgument(arg, routine, lines, have_err_flag)
+            if arg.array:
+                return FortranWrapperFixedStringArrayArgument(arg, routine, lines, have_err_flag)
+            if arg.member.type_info.pointer:
+                raise NotImplementedError(f"{routine.name}: pointer character scalar {arg.c_name}")
+            return FortranWrapperScalarStringArgument(arg, routine, lines, have_err_flag)
         if arg.array:
             if arg_type == "type":
                 if arg.member.type_info.allocatable:  #  or arg.is_dynamic_array:
@@ -415,73 +413,46 @@ class FortranWrapperPointerScalarArgument(FortranWrapperArgument):
 
 
 @dataclasses.dataclass
-class FortranWrapperStringArgument(FortranWrapperArgument):
-    """Handler for character/string arguments."""
+class FortranWrapperFixedStringArrayArgument(FortranWrapperArgument):
+    """
+    Handler for fixed-size character arrays, e.g. `character(*) names(2)`.
+
+    C++ passes an array of NUL-terminated `char*`, one per element (NULL when an
+    optional argument is absent).
+    """
+
+    @property
+    def size(self) -> str:
+        if self.intent != "in" or len(self.arg.array) != 1 or not self.arg.array[0].isdigit():
+            raise NotImplementedError(
+                f"{self.routine.name}: character array {self.arg.c_name}({','.join(self.arg.array)}) "
+                f"intent({self.intent}) is not supported"
+            )
+        return self.arg.array[0]
 
     def get_declarations(self) -> list[str]:
+        opt = ", optional" if self.arg.is_optional else ""
         decls = [
-            f"  type(c_ptr), intent(in), value :: {self.c_name}",
-            f"  character(len=4096), target :: {self.f_name}",
-            f"  character(kind=c_char), pointer :: {self.f_ptr_name}(:)",
-            # NOTE: cannot use '=> null()' here as it turns it into an implicit 'save'? Weird...
+            f"  type(c_ptr), intent(in){opt} :: {self.c_name}({self.size})",
+            f"  character(len=4096), target :: {self.f_name}({self.size})",
         ]
-        if self.type_info.optional:
-            self.custom_call_arg_name = f"{self.f_name}_call_ptr"
-            decls.append(f"  character(len=4096), pointer :: {self.f_name}_call_ptr")
-
+        if self.arg.is_optional:
+            decls.append(f"  character(len=4096), pointer :: {self.f_ptr_name}(:)")
+            self.custom_call_arg_name = self.f_ptr_name
         return decls
 
     def get_input_conversion(self) -> list[str]:
-        if (self.intent == "out" and not self.arg.is_optional) or self.is_function_result:
-            return []
-
-        result = [f"  ! {self.intent}: {self.f_name} {self.arg.full_type}"]
-
-        ptr_conv = f"call c_f_pointer({self.c_name}, {self.f_ptr_name}, [huge(0)])"
-        if self.intent != "out":
-            code = "\n".join(
-                (
-                    ptr_conv,
-                    f"call to_f_str({self.f_ptr_name}, {self.f_name})",
-                )
-            )
-        else:
-            code = ptr_conv
-
-        if self.type_info.optional:
-            code = f"{code}\n{self.custom_call_arg_name} => {self.f_name}"
-            assert self.custom_call_arg_name is not None
-            result.extend(
-                self.if_associated(
-                    self.c_name,
-                    self.custom_call_arg_name,
-                    code,
-                )
-            )
-        else:
-            result.extend(self.error_if(f".not. c_associated({self.c_name})"))
-            result.append(f"  call c_f_pointer({self.c_name}, {self.f_ptr_name}, [huge(0)])")
-            if self.intent != "out":
-                result.append(f"  call to_f_str({self.f_ptr_name}, {self.f_name})")
-
-        return result
+        copy = f"call c_strs_to_f({self.c_name}, {self.f_name})"
+        if not self.arg.is_optional:
+            return [f"  {copy}"]
+        return self.if_then_else_block(
+            f"present({self.c_name})",
+            f"{copy}\n{self.f_ptr_name} => {self.f_name}",
+            f"{self.f_ptr_name} => null()",
+        )
 
     def get_output_conversion(self) -> list[str]:
-        if self.intent == "in":
-            return []
-
-        result = [f"  ! {self.intent}: {self.f_name} {self.arg.full_type}"]
-
-        code = textwrap.dedent(f"""\
-            call c_f_pointer({self.c_name}, {self.f_ptr_name}, [len_trim({self.f_name}) + 1])
-            call to_c_str({self.f_name}, {self.f_ptr_name})""")
-
-        if self.type_info.optional:
-            result.extend(self.if_block(f"c_associated({self.c_name})", code))
-        else:
-            result.append(textwrap.indent(code, "  "))
-
-        return result
+        return []
 
 
 @dataclasses.dataclass

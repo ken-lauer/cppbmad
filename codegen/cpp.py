@@ -272,21 +272,21 @@ class CppWrapperStringArgumentArray(CppWrapperArgument):
         elif self.arg.is_optional:
             lines.append(
                 textwrap.dedent(f"""\
-                // Optional string array
-                std::vector<const {clsname}*> {callname}{{ {argname}.has_value() ? {argname}->size() : 0 }};
-                for (size_t i{{0}}; i < {callname}.size(); i++) {{
-                    {callname}.push_back({argname}->data()[i].data());
+                // Optional string array: one char* per element, none (=> nullptr) when absent
+                std::vector<const {clsname}*> {callname};
+                if ({argname}.has_value()) {{
+                    for (const auto &s : *{argname})
+                        {callname}.push_back(s.c_str());
                 }}
                 """)
             )
         else:
             lines.append(
                 textwrap.dedent(f"""\
-                // String array
-                std::vector<const {clsname}*> {callname}{{ {argname}.size() }};
-                for (size_t i{{0}}; i < {argname}.size(); i++) {{
-                    {callname}.push_back({argname}[i].data());
-                }}
+                // String array: one char* per element
+                std::vector<const {clsname}*> {callname};
+                for (const auto &s : {argname})
+                    {callname}.push_back(s.c_str());
                 """)
             )
         return lines
@@ -295,7 +295,9 @@ class CppWrapperStringArgumentArray(CppWrapperArgument):
         callname = self.fortran_call_arg_name
         if self.arg.intent == "out":
             return f"{callname}_ptr.data()"
-        return f"{callname}.size() ? {callname}.data() : nullptr"
+        if self.arg.is_optional:
+            return f"{callname}.size() ? {callname}.data() : nullptr"
+        return f"{callname}.data()"
 
     @property
     def output_arg_name(self) -> str | None:

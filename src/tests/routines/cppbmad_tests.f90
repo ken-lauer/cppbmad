@@ -678,4 +678,19 @@ contains
     if (present(scale)) y = x * scale
   end function test_fn_optional
 
+  ! Fixed-size character array, passed from C++ as an array of char*.
+  subroutine test_character_fixed_array(names, joined, opt_status, names_opt)
+    character(*), intent(in) :: names(3)
+    character(*), intent(out) :: joined
+    integer, intent(out) :: opt_status(1)
+    character(*), optional, intent(in) :: names_opt(2)
+
+    joined = trim(names(1)) // '|' // trim(names(2)) // '|' // trim(names(3))
+    opt_status = 0
+    if (present(names_opt)) then
+      opt_status(1) = 1
+      joined = trim(joined) // '|' // trim(names_opt(1)) // '|' // trim(names_opt(2))
+    end if
+  end subroutine test_character_fixed_array
+
 end module cppbmad_test_mod
