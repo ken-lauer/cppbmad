@@ -2,7 +2,7 @@ module cppbmad_test_mod
 
   use iso_c_binding
   use bmad_struct, only: bunch_struct
-  use precision_def, only: rp, qp
+  use precision_def, only: rp, dp, qp
   implicit none
 
   integer, parameter :: i8 = 8 
@@ -498,5 +498,184 @@ contains
         end do
     end if
   end subroutine test_bunch_struct_array
+
+  ! ======================================================================
+  ! SHIM VALIDATION
+  ! Exercise every argument-handling path of the generated shims.
+  ! ======================================================================
+
+  ! Fill a chunk of stack with a non-zero pattern so that later shim frames
+  ! start from garbage instead of zeros. Undefined pointers/locals in a shim
+  ! then misbehave deterministically instead of by luck of stack layout.
+  subroutine test_dirty_stack(checksum)
+    integer, intent(out) :: checksum
+    integer(1), volatile :: buf(32768)
+    integer :: i
+
+    buf = -91_1
+    checksum = 0
+    do i = 1, size(buf), 4096
+      checksum = checksum + buf(i)
+    end do
+  end subroutine test_dirty_stack
+
+  ! Optional arguments interleaved with required ones, each with a distinct
+  ! weight, so a dropped, swapped or shifted argument changes the result.
+  subroutine test_arg_order(a, b_opt, c, d_opt, e_opt, total, presence)
+    integer, intent(in) :: a
+    integer, optional, intent(in) :: b_opt
+    integer, intent(in) :: c
+    real(rp), optional, intent(in) :: d_opt
+    logical, optional, intent(in) :: e_opt
+    integer, intent(out) :: total
+    integer, intent(out) :: presence
+
+    total = a + 100 * c
+    presence = 0
+    if (present(b_opt)) then
+      total = total + 10 * b_opt
+      presence = presence + 1
+    end if
+    if (present(d_opt)) then
+      total = total + 1000 * nint(d_opt)
+      presence = presence + 2
+    end if
+    if (present(e_opt)) then
+      if (e_opt) total = total + 10000
+      presence = presence + 4
+    end if
+  end subroutine test_arg_order
+
+  ! Scalar kinds that the shims may pass straight through or must convert.
+  subroutine test_kinds_inout(i4, i8_, r_rp, r_dp, r_qp, z_rp, flag, opt_status, &
+                              i4_opt, i8_opt, r_rp_opt, r_dp_opt, z_rp_opt, flag_opt)
+    integer, intent(inout) :: i4
+    integer(8), intent(inout) :: i8_
+    real(rp), intent(inout) :: r_rp
+    real(dp), intent(inout) :: r_dp
+    real(qp), intent(inout) :: r_qp
+    complex(rp), intent(inout) :: z_rp
+    logical, intent(inout) :: flag
+    integer, intent(out) :: opt_status(6)
+    integer, optional, intent(inout) :: i4_opt
+    integer(8), optional, intent(inout) :: i8_opt
+    real(rp), optional, intent(inout) :: r_rp_opt
+    real(dp), optional, intent(inout) :: r_dp_opt
+    complex(rp), optional, intent(inout) :: z_rp_opt
+    logical, optional, intent(inout) :: flag_opt
+
+    i4 = -i4 + 1
+    i8_ = -i8_ + 2_i8
+    r_rp = -r_rp * 2
+    r_dp = -r_dp * 3
+    r_qp = -r_qp * 4
+    z_rp = conjg(z_rp) * 2
+    flag = .not. flag
+
+    opt_status = 0
+    if (present(i4_opt)) then
+      opt_status(1) = 1
+      i4_opt = -i4_opt + 1
+    end if
+    if (present(i8_opt)) then
+      opt_status(2) = 1
+      i8_opt = -i8_opt + 2_i8
+    end if
+    if (present(r_rp_opt)) then
+      opt_status(3) = 1
+      r_rp_opt = -r_rp_opt * 2
+    end if
+    if (present(r_dp_opt)) then
+      opt_status(4) = 1
+      r_dp_opt = -r_dp_opt * 3
+    end if
+    if (present(z_rp_opt)) then
+      opt_status(5) = 1
+      z_rp_opt = conjg(z_rp_opt) * 2
+    end if
+    if (present(flag_opt)) then
+      opt_status(6) = 1
+      flag_opt = .not. flag_opt
+    end if
+  end subroutine test_kinds_inout
+
+  ! Optional intent(out) scalars: report presence and set when present.
+  subroutine test_out_opt(opt_status, i_out, r_out, l_out, s_out)
+    integer, intent(out) :: opt_status(4)
+    integer, optional, intent(out) :: i_out
+    real(rp), optional, intent(out) :: r_out
+    logical, optional, intent(out) :: l_out
+    character(*), optional, intent(out) :: s_out
+
+    opt_status = 0
+    if (present(i_out)) then
+      opt_status(1) = 1
+      i_out = 7
+    end if
+    if (present(r_out)) then
+      opt_status(2) = 1
+      r_out = 7.5_rp
+    end if
+    if (present(l_out)) then
+      opt_status(3) = 1
+      l_out = .true.
+    end if
+    if (present(s_out)) then
+      opt_status(4) = 1
+      s_out = 'seven'
+    end if
+  end subroutine test_out_opt
+
+  ! intent(out) argument that is only assigned when `set` is true.
+  subroutine test_unset_out(set, val_out)
+    logical, intent(in) :: set
+    integer, intent(out) :: val_out
+
+    if (set) val_out = 42
+  end subroutine test_unset_out
+
+  function test_fn_integer(x) result(y)
+    integer, intent(in) :: x
+    integer :: y
+    y = 3 * x
+  end function test_fn_integer
+
+  function test_fn_integer8(x) result(y)
+    integer(8), intent(in) :: x
+    integer(8) :: y
+    y = 3_i8 * x
+  end function test_fn_integer8
+
+  function test_fn_real(x) result(y)
+    real(rp), intent(in) :: x
+    real(rp) :: y
+    y = 3 * x
+  end function test_fn_real
+
+  function test_fn_real16(x) result(y)
+    real(qp), intent(in) :: x
+    real(qp) :: y
+    y = 3 * x
+  end function test_fn_real16
+
+  function test_fn_complex(x) result(y)
+    complex(rp), intent(in) :: x
+    complex(rp) :: y
+    y = conjg(x) * 3
+  end function test_fn_complex
+
+  function test_fn_logical(x) result(y)
+    logical, intent(in) :: x
+    logical :: y
+    y = .not. x
+  end function test_fn_logical
+
+  function test_fn_optional(x, scale) result(y)
+    real(rp), intent(in) :: x
+    real(rp), optional, intent(in) :: scale
+    real(rp) :: y
+    y = x
+    if (present(scale)) y = x * scale
+  end function test_fn_optional
 
 end module cppbmad_test_mod
