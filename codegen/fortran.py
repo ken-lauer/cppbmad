@@ -192,7 +192,7 @@ class FortranWrapperGeneralArrayAllocatableArgument(FortranWrapperArgument):
         ]
 
     def get_input_conversion(self) -> list[str]:
-        result = [f"  !! container general array ({self.arg.full_type})"]
+        result = [f"  !! container general array ({self.arg.full_type})", f"  nullify({self.f_name})"]
         code = f"  call c_f_pointer({self.c_name}, {self.f_name})"
         result.extend(self.if_block(f"c_associated({self.c_name})", code))
         self.custom_call_arg_name = f"{self.f_name}%data"
@@ -255,18 +255,21 @@ class FortranWrapperStringArrayAllocatableArgument(FortranWrapperArgument):
         return decls
 
     def get_input_conversion(self) -> list[str]:
-        result = [f"  !! container character array ({self.arg.full_type})"]
+        result = [f"  !! container character array ({self.arg.full_type})", f"  nullify({self.f_name})"]
         code = f"  call c_f_pointer({self.c_name}, {self.f_name})"
         result.extend(self.if_block(f"c_associated({self.c_name})", code))
         if self.needs_local_copy:
             self.custom_call_arg_name = self.local_name
             if not self.type_info.allocatable:
-                # Non-allocatable dummy: pre-allocate and blank-fill local from container
+                # Non-allocatable dummy: pre-allocate local and copy in from the container
                 result.extend(
                     [
-                        f"  if (c_associated({self.c_name}) .and. allocated({self.f_name}%data)) then",
-                        f"    allocate({self.local_name}, mold={self.f_name}%data)",
-                        f"    {self.local_name} = ''",
+                        # Fortran .and. does not short-circuit: nest to avoid dereferencing a null container
+                        f"  if (associated({self.f_name})) then",
+                        f"    if (allocated({self.f_name}%data)) then",
+                        f"      allocate({self.local_name}, mold={self.f_name}%data)",
+                        f"      {self.local_name} = {self.f_name}%data",
+                        "    endif",
                         "  endif",
                     ]
                 )
@@ -279,9 +282,11 @@ class FortranWrapperStringArrayAllocatableArgument(FortranWrapperArgument):
             return []
         return [
             "  !! copy allocatable character result into container",
-            f"  if (c_associated({self.c_name}) .and. allocated({self.local_name})) then",
-            f"    if (allocated({self.f_name}%data)) deallocate({self.f_name}%data)",
-            f"    allocate({self.f_name}%data, source={self.local_name})",
+            f"  if (associated({self.f_name})) then",
+            f"    if (allocated({self.local_name})) then",
+            f"      if (allocated({self.f_name}%data)) deallocate({self.f_name}%data)",
+            f"      allocate({self.f_name}%data, source={self.local_name})",
+            "    endif",
             "  endif",
         ]
 
@@ -578,6 +583,8 @@ class FortranWrapperTypeArgument(FortranWrapperArgument):
         code = f"  call c_f_pointer({self.c_name}, {self.f_name})"
 
         if self.arg.is_optional:
+            # An undefined pointer passed to an optional dummy may appear present
+            result.append(f"  nullify({self.f_name})")
             result.extend(self.if_block(f"c_associated({self.c_name})", code))
         else:
             result.extend(self.error_if(f".not. c_associated({self.c_name})"))
@@ -615,7 +622,7 @@ class FortranWrapperTypeArrayAllocatableArgument(FortranWrapperTypeArgument):
         ]
 
     def get_input_conversion(self) -> list[str]:
-        result = [f"  !! container type array ({self.arg.full_type})"]
+        result = [f"  !! container type array ({self.arg.full_type})", f"  nullify({self.f_name})"]
         code = f"  call c_f_pointer({self.c_name}, {self.f_name})"
         result.extend(self.if_block(f"c_associated({self.c_name})", code))
         self.custom_call_arg_name = f"{self.f_name}%data"

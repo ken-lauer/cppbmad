@@ -28,14 +28,14 @@ namespace {
 
 Bmad::TimeRungeKuttaHook g_time_rk;
 extern "C" void
-tramp_time_rk(void *orbit, void *ele, void *param, double *stop_time, int *init_needed) {
+tramp_time_rk(void *orbit, void *ele, void *param, double *stop_time, int init_needed) {
   if (!g_time_rk)
     return;
   try {
     auto po = make_fortran_proxy<Bmad::CoordStruct>(orbit);
     auto pe = make_fortran_proxy<Bmad::EleStruct>(ele);
     auto pp = make_fortran_proxy<Bmad::LatParamStruct>(param);
-    g_time_rk(po, pe, pp, *stop_time, *init_needed);
+    g_time_rk(po, pe, pp, *stop_time, init_needed);
   } catch (...) {
     log_hook_error("time_runge_kutta_periodic_kick");
   }
@@ -192,6 +192,7 @@ extern "C" void tramp_track1_preprocess(
     *radiation_included = r ? 1 : 0;
   } catch (...) {
     log_hook_error("track1_preprocess");
+    *err_flag = 1;
   }
 }
 

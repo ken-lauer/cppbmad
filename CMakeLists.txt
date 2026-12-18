@@ -240,6 +240,7 @@ add_executable(cppbmad_tests
   src/tests/test_to_string.cpp
   src/tests/test_exceptions.cpp
   src/tests/test_hooks.cpp
+  src/tests/test_shim_strings.cpp
 )
 target_include_directories(cppbmad_tests PRIVATE
   "./include"

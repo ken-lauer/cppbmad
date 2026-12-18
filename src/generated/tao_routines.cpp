@@ -281,10 +281,10 @@ bool Tao::tao_command(std::string command_line, bool err) {
 Tao::TaoComplete Tao::tao_complete(std::string line, int cursor) {
   auto _line = line.c_str();
   int _word_start{};
-  char _context[4096];
+  char _context[4097];
   // intent=out character array container
   auto matches{CharacterAlloc1D()};
-  char _common_prefix[4096];
+  char _common_prefix[4097];
   bool _no_append{};
   fortran_tao_complete(/* const char* */ _line,
                        /* int& */ cursor,
@@ -296,7 +296,7 @@ Tao::TaoComplete Tao::tao_complete(std::string line, int cursor) {
   return TaoComplete{_word_start, _context, std::move(matches), _common_prefix, _no_append};
 }
 std::string Tao::tao_constraint_type_name(TaoDataStruct &datum) {
-  char _datum_name[4096];
+  char _datum_name[4097];
   fortran_tao_constraint_type_name(/* void* */ datum.get_fortran_ptr(),
                                    /* const char* */ _datum_name);
   return _datum_name;
@@ -365,7 +365,7 @@ std::string Tao::tao_curve_name(TaoCurveStruct &curve, std::optional<bool> use_r
   } else {
     _use_region = nullptr;
   }
-  char _curve_name[4096];
+  char _curve_name[4097];
   fortran_tao_curve_name(/* void* */ curve.get_fortran_ptr(),
                          /* bool* */ _use_region,
                          /* const char* */ _curve_name);
@@ -389,7 +389,7 @@ std::string Tao::tao_d2_d1_name(TaoD1DataStruct &d1, std::optional<bool> show_un
   } else {
     _show_universe = nullptr;
   }
-  char _d2_d1_name[4096];
+  char _d2_d1_name[4097];
   fortran_tao_d2_d1_name(/* void* */ d1.get_fortran_ptr(),
                          /* bool* */ _show_universe,
                          /* const char* */ _d2_d1_name);
@@ -442,7 +442,7 @@ void Tao::tao_data_show_use(
 std::string
 Tao::tao_data_type_substitute(std::string template_, TaoCurveStruct &curve, TaoGraphStruct &graph) {
   auto _template_ = template_.c_str();
-  char _str_out[4096];
+  char _str_out[4097];
   fortran_tao_data_type_substitute(/* const char* */ _template_,
                                    /* const char* */ _str_out,
                                    /* void* */ curve.get_fortran_ptr(),
@@ -461,7 +461,7 @@ std::string Tao::tao_data_useit_plot_calc(
   _data_desc.data_ptr = data.data();
   _data_desc.dims[0] = data.size();
   _data_desc.strides[0] = 1;
-  char _most_invalid[4096];
+  char _most_invalid[4097];
   fortran_tao_data_useit_plot_calc(/* void* */ curve.get_fortran_ptr(),
                                    /* void* */ graph.get_fortran_ptr(),
                                    /* Bmad::array_descriptor_t& */ _data_desc,
@@ -501,7 +501,7 @@ Tao::TaoDatumIntegrate Tao::tao_datum_integrate(
   _values_desc.data_ptr = values.data();
   _values_desc.dims[0] = values.size();
   bool _valid_value{};
-  char _why_invalid[4096];
+  char _why_invalid[4097];
   double _result{};
   fortran_tao_datum_integrate(/* void* */ datum.get_fortran_ptr(),
                               /* void* */ branch.get_fortran_ptr(),
@@ -520,7 +520,7 @@ std::string Tao::tao_datum_name(TaoDataStruct &datum, std::optional<bool> show_u
   } else {
     _show_universe = nullptr;
   }
-  char _datum_name[4096];
+  char _datum_name[4097];
   fortran_tao_datum_name(/* void* */ datum.get_fortran_ptr(),
                          /* bool* */ _show_universe,
                          /* const char* */ _datum_name);
@@ -632,7 +632,7 @@ void Tao::tao_draw_plots(std::optional<bool> do_clear) {
 Tao::TaoEleGeometryWithMisalignments
 Tao::tao_ele_geometry_with_misalignments(TaoDataStruct &datum, EleStruct &ele) {
   bool _valid_value{};
-  char _why_invalid[4096];
+  char _why_invalid[4097];
   double _value{};
   fortran_tao_ele_geometry_with_misalignments(/* void* */ datum.get_fortran_ptr(),
                                               /* void* */ ele.get_fortran_ptr(),
@@ -655,7 +655,7 @@ Tao::TaoEleShapeInfo Tao::tao_ele_shape_info(
   _ele_shapes_desc.dims[0] = ele_shapes.size();
   _ele_shapes_desc.strides[0] = 1;
   void *_e_shape;
-  char _label_name[4096];
+  char _label_name[4097];
   double _y1{};
   double _y2{};
   auto *_ix_shape_min =
@@ -732,7 +732,7 @@ Tao::TaoEvalFloorOrbit Tao::tao_eval_floor_orbit(
     BunchParamsStruct &bunch_params
 ) {
   bool _valid_value{};
-  char _why_invalid[4096];
+  char _why_invalid[4097];
   double _value{};
   fortran_tao_eval_floor_orbit(/* void* */ datum.get_fortran_ptr(),
                                /* void* */ ele.get_fortran_ptr(),
@@ -752,7 +752,7 @@ Tao::TaoEvaluateADatum Tao::tao_evaluate_a_datum(
 ) {
   double _datum_value{};
   bool _valid_value{};
-  char _why_invalid[4096];
+  char _why_invalid[4097];
   bool called_from_lat_calc_lvalue;
   auto *_called_from_lat_calc{&called_from_lat_calc_lvalue};
   if (called_from_lat_calc.has_value()) {
@@ -786,7 +786,7 @@ Tao::TaoEvaluateDatumAtS Tao::tao_evaluate_datum_at_s(
 ) {
   auto _ele = &ele; // input, required, pointer
   auto _ele_ref = &ele_ref; // input, required, pointer
-  char _err_str[4096];
+  char _err_str[4097];
   bool _bad_datum{};
   double _value{};
   fortran_tao_evaluate_datum_at_s(/* void* */ datum.get_fortran_ptr(),
@@ -1230,7 +1230,7 @@ double Tao::tao_evaluate_tune(std::string q_str, double q0, bool delta_input) {
 std::string
 Tao::tao_expression_hash_substitute(std::string expression_in, optional_ref<EleStruct> eval_ele) {
   auto _expression_in = expression_in.c_str();
-  char _expression_out[4096];
+  char _expression_out[4097];
   auto *_eval_ele =
       eval_ele.has_value() ? eval_ele->get().get_fortran_ptr() : nullptr; // input, optional
   fortran_tao_expression_hash_substitute(/* const char* */ _expression_in,
@@ -1259,7 +1259,7 @@ std::string Tao::tao_expression_tree_to_string(
     _n_node = nullptr;
   }
   auto *_parent = parent.has_value() ? parent->get().get_fortran_ptr() : nullptr; // input, optional
-  char _str_out[4096];
+  char _str_out[4097];
   fortran_tao_expression_tree_to_string(/* void* */ tree.get_fortran_ptr(),
                                         /* bool* */ _include_root,
                                         /* int* */ _n_node,
@@ -1304,7 +1304,7 @@ Tao::TaoFindData Tao::tao_find_data(
   } else {
     _print_err = nullptr;
   }
-  char _component[4096];
+  char _component[4097];
   fortran_tao_find_data(/* bool& */ _err,
                         /* const char* */ _data_name,
                         /* void* */ d2_array.get_fortran_ptr(),
@@ -1423,7 +1423,7 @@ Tao::TaoFindVar Tao::tao_find_var(
   } else {
     _print_err = nullptr;
   }
-  char _component[4096];
+  char _component[4097];
   const char *_dflt_var_index = dflt_var_index.has_value() ? dflt_var_index->c_str() : nullptr;
   fortran_tao_find_var(/* bool& */ _err,
                        /* const char* */ _var_name,
@@ -1534,7 +1534,7 @@ std::string Tao::tao_get_user_input(
     std::optional<bool> wait_flag,
     std::optional<std::string> cmd_in
 ) {
-  char _cmd_out[4096];
+  char _cmd_out[4097];
   const char *_prompt_str = prompt_str.has_value() ? prompt_str->c_str() : nullptr;
   bool wait_flag_lvalue;
   auto *_wait_flag{&wait_flag_lvalue};
@@ -1577,7 +1577,7 @@ std::string Tao::tao_graph_name(TaoGraphStruct &graph, std::optional<bool> use_r
   } else {
     _use_region = nullptr;
   }
-  char _graph_name[4096];
+  char _graph_name[4097];
   fortran_tao_graph_name(/* void* */ graph.get_fortran_ptr(),
                          /* bool* */ _use_region,
                          /* const char* */ _graph_name);
@@ -1712,7 +1712,7 @@ void Tao::tao_inject_particle(TaoUniverseStruct &u, TaoLatticeStruct &model, int
 }
 Tao::TaoIsValidName Tao::tao_is_valid_name(std::string name) {
   auto _name = name.c_str();
-  char _why_invalid[4096];
+  char _why_invalid[4097];
   bool _is_valid{};
   fortran_tao_is_valid_name(/* const char* */ _name,
                             /* const char* */ _why_invalid,
@@ -1974,9 +1974,9 @@ Tao::TaoNextSwitch Tao::tao_next_switch(
     std::optional<bool> neg_num_not_switch,
     std::optional<bool> print_err
 ) {
-  auto _line = line.c_str(); // ptr, inout, required
+  auto _line = to_fortran_str_buf(line);
   // intent=in character array container
-  char _switch_[4096];
+  char _switch_[4097];
   bool _err{};
   bool neg_num_not_switch_lvalue;
   auto *_neg_num_not_switch{&neg_num_not_switch_lvalue};
@@ -1992,19 +1992,21 @@ Tao::TaoNextSwitch Tao::tao_next_switch(
   } else {
     _print_err = nullptr;
   }
-  fortran_tao_next_switch(/* const char* */ _line,
+  fortran_tao_next_switch(/* const char* */ _line.data(),
                           /* void* */ switch_list.get_fortran_ptr(),
                           /* bool& */ return_next_word,
                           /* const char* */ _switch_,
                           /* bool& */ _err,
                           /* bool* */ _neg_num_not_switch,
                           /* bool* */ _print_err);
+  line = _line.data();
   return TaoNextSwitch{_switch_, _err};
 }
 std::string Tao::tao_next_word(std::string &line) {
-  auto _line = line.c_str(); // ptr, inout, required
-  char _word[4096];
-  fortran_tao_next_word(/* const char* */ _line, /* const char* */ _word);
+  auto _line = to_fortran_str_buf(line);
+  char _word[4097];
+  fortran_tao_next_word(/* const char* */ _line.data(), /* const char* */ _word);
+  line = _line.data();
   return _word;
 }
 bool Tao::tao_one_turn_map_calc_needed(std::string data_type, std::string data_source) {
@@ -2046,7 +2048,7 @@ Tao::TaoOpenScratchFile Tao::tao_open_scratch_file() {
   return TaoOpenScratchFile{_err, _iu};
 }
 std::string Tao::tao_optimization_status(TaoDataStruct &datum) {
-  char _why_str[4096];
+  char _why_str[4097];
   fortran_tao_optimization_status(/* void* */ datum.get_fortran_ptr(), /* const char* */ _why_str);
   return _why_str;
 }
@@ -2067,7 +2069,7 @@ Tao::TaoParamValueAtS Tao::tao_param_value_at_s(
 ) {
   auto _dat_name = dat_name.c_str();
   bool _err_flag{};
-  char _why_invalid[4096];
+  char _why_invalid[4097];
   bool _print_err{};
   bool _bad_datum{};
   double _value{};
@@ -2164,11 +2166,11 @@ bool Tao::tao_parse_command_args(std::optional<std::string> cmd_line) {
 Tao::TaoParseElementParamStr Tao::tao_parse_element_param_str(std::string in_str) {
   bool _err{};
   auto _in_str = in_str.c_str();
-  char _uni[4096];
-  char _element[4096];
-  char _parameter[4096];
+  char _uni[4097];
+  char _element[4097];
+  char _parameter[4097];
   int _where{};
-  char _component[4096];
+  char _component[4097];
   fortran_tao_parse_element_param_str(/* bool& */ _err,
                                       /* const char* */ _in_str,
                                       /* const char* */ _uni,
@@ -2220,7 +2222,7 @@ Tao::TaoPickUniverse Tao::tao_pick_universe(
     std::optional<bool> pure_uni
 ) {
   auto _name_in = name_in.c_str();
-  char _name_out[4096];
+  char _name_out[4097];
   // intent=out allocatable general array
   auto picked{BoolAlloc1D()};
   bool _err{};
@@ -2328,7 +2330,7 @@ Tao::TaoPointerToDatumEle Tao::tao_pointer_to_datum_ele(
 ) {
   auto _ele_name = ele_name.c_str();
   bool _valid{};
-  char _why_invalid[4096];
+  char _why_invalid[4097];
   bool print_err_lvalue;
   auto *_print_err{&print_err_lvalue};
   if (print_err.has_value()) {
@@ -2364,7 +2366,7 @@ Tao::TaoPointerToEleShape Tao::tao_pointer_to_ele_shape(
   _ele_shape_desc.data_ptr = ele_shape.data();
   _ele_shape_desc.dims[0] = ele_shape.size();
   _ele_shape_desc.strides[0] = 1;
-  char _dat_var_name[4096];
+  char _dat_var_name[4097];
   double _dat_var_value{};
   auto *_ix_shape_min =
       ix_shape_min.has_value() ? &ix_shape_min->get() : nullptr; // inout, optional
@@ -2422,7 +2424,7 @@ Tao::tao_pointer_to_universe(int ix_uni, std::optional<bool> neg2_to_default) {
 }
 std::optional<TaoUniverseStruct>
 Tao::tao_pointer_to_universe(std::string &string, std::optional<bool> neg2_to_default) {
-  auto _string = string.c_str(); // ptr, inout, required
+  auto _string = to_fortran_str_buf(string);
   bool neg2_to_default_lvalue;
   auto *_neg2_to_default{&neg2_to_default_lvalue};
   if (neg2_to_default.has_value()) {
@@ -2431,9 +2433,10 @@ Tao::tao_pointer_to_universe(std::string &string, std::optional<bool> neg2_to_de
     _neg2_to_default = nullptr;
   }
   void *_u;
-  fortran_tao_pointer_to_universe_str(/* const char* */ _string,
+  fortran_tao_pointer_to_universe_str(/* const char* */ _string.data(),
                                       /* bool* */ _neg2_to_default,
                                       /* void* */ &_u);
+  string = _string.data();
   return std::move((_u ? std::make_optional<TaoUniverseStruct>(_u) : std::nullopt));
 }
 Tao::TaoPointerToUniverses
@@ -2442,7 +2445,7 @@ Tao::tao_pointer_to_universes(std::string name_in, std::optional<int> dflt_uni) 
   // intent=out allocatable type array
   auto unis{TaoUniversePointerStructAlloc1D()};
   bool _err{};
-  char _name_out[4096];
+  char _name_out[4097];
   bool _explicit_uni{};
   int dflt_uni_lvalue;
   auto *_dflt_uni{&dflt_uni_lvalue};
@@ -2612,8 +2615,9 @@ void Tao::tao_regression_test(std::string cmd_str) {
   fortran_tao_regression_test(/* const char* */ _cmd_str);
 }
 void Tao::tao_remove_blank_characters(std::string &str) {
-  auto _str = str.c_str(); // ptr, inout, required
-  fortran_tao_remove_blank_characters(/* const char* */ _str);
+  auto _str = to_fortran_str_buf(str);
+  fortran_tao_remove_blank_characters(/* const char* */ _str.data());
+  str = _str.data();
 }
 bool Tao::tao_run_cmd(std::string which) {
   auto _which = which.c_str();
@@ -3001,7 +3005,7 @@ std::string Tao::tao_set_invalid(
     std::optional<bool> print_err
 ) {
   auto _message = message.c_str();
-  char _why_invalid[4096];
+  char _why_invalid[4097];
   bool exterminate_lvalue;
   auto *_exterminate{&exterminate_lvalue};
   if (exterminate.has_value()) {
@@ -3349,7 +3353,7 @@ void Tao::tao_show_constraints(int iunit, std::string form) {
 }
 Tao::TaoShowThis Tao::tao_show_this(std::string what) {
   auto _what = what.c_str();
-  char _result_id[4096];
+  char _result_id[4097];
   // intent=out character array container
   auto lines{CharacterAlloc1D()};
   int _nl{};
@@ -3361,7 +3365,7 @@ Tao::TaoShowThis Tao::tao_show_this(std::string what) {
 }
 Tao::TaoShowThisCapture Tao::tao_show_this_capture(std::string what) {
   auto _what = what.c_str();
-  char _result_id[4096];
+  char _result_id[4097];
   // intent=out character array container
   auto lines{CharacterAlloc1D()};
   int _nl{};
@@ -3425,7 +3429,7 @@ int Tao::tao_srdt_calc_needed(std::string data_type, std::string data_source) {
 }
 Tao::TaoSubinUniNumber Tao::tao_subin_uni_number(std::string name_in, int ix_uni) {
   auto _name_in = name_in.c_str();
-  char _name_out[4096];
+  char _name_out[4097];
   bool _ok{};
   fortran_tao_subin_uni_number(/* const char* */ _name_in,
                                /* int& */ ix_uni,
@@ -3590,12 +3594,12 @@ bool Tao::tao_user_is_terminating_optimization() {
   return _is_terminating;
 }
 std::string Tao::tao_var1_name(TaoVarStruct &var) {
-  char _var1_name[4096];
+  char _var1_name[4097];
   fortran_tao_var1_name(/* void* */ var.get_fortran_ptr(), /* const char* */ _var1_name);
   return _var1_name;
 }
 std::string Tao::tao_var_attrib_name(TaoVarStruct &var) {
-  char _var_attrib_name[4096];
+  char _var_attrib_name[4097];
   fortran_tao_var_attrib_name(/* void* */ var.get_fortran_ptr(),
                               /* const char* */ _var_attrib_name);
   return _var_attrib_name;

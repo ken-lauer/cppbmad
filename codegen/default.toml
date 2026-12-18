@@ -396,7 +396,7 @@ project = "bmad"
 name = "time_runge_kutta_periodic_kick"
 def_name = "time_runge_kutta_periodic_kick_hook_def"
 type_name = "TimeRungeKuttaHook"
-inout_scalars = ["stop_time", "init_needed"]
+inout_scalars = ["stop_time"]
 
 [[hooks]]
 project = "bmad"

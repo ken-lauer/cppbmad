@@ -1,8 +1,10 @@
 #pragma once
 
+#include <algorithm>
 #include <array>
 #include <complex>
 #include <optional>
+#include <string>
 #include <vector>
 
 using std::array;
@@ -38,5 +40,15 @@ using VariableArray3D = std::vector<VariableArray2D<T>>;
 
 template <typename T>
 using optional_ref = std::optional<std::reference_wrapper<T>>;
+
+// Fortran shims hold strings in character(len=4096) and to_c_str writes back
+// len_trim chars + NUL, so writable C buffers need 4097 bytes.
+using FortranStrBuf = std::array<char, 4097>;
+
+inline FortranStrBuf to_fortran_str_buf(const std::string &s) {
+  FortranStrBuf buf{};
+  s.copy(buf.data(), std::min(s.size(), buf.size() - 1));
+  return buf;
+}
 
 } // namespace Bmad

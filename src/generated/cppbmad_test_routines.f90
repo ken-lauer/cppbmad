@@ -68,6 +68,7 @@ subroutine fortran_test_bunch_struct_array (arr_in, arr_inout, arr_out, opt_stat
     f_arr_inout => null()
   endif
   !! container type array (1D_ALLOC_type)
+  nullify(f_arr_out)
   if (c_associated(arr_out))   call c_f_pointer(arr_out, f_arr_out)
   !! general array (1D_NOT_integer) out
   if (c_associated(opt_status%data_ptr)) then
@@ -139,8 +140,10 @@ subroutine fortran_test_bunch_struct_scalar (val_in, val_inout, val_out, opt_sta
     f_opt_status_ptr => null()
   endif
   ! in: f_val_in_opt 0D_NOT_type
+  nullify(f_val_in_opt)
   if (c_associated(val_in_opt))   call c_f_pointer(val_in_opt, f_val_in_opt)
   ! inout: f_val_inout_opt 0D_NOT_type
+  nullify(f_val_inout_opt)
   if (c_associated(val_inout_opt))   call c_f_pointer(val_inout_opt, f_val_inout_opt)
   call test_bunch_struct_scalar(f_val_in, f_val_inout, f_val_out, f_opt_status, f_val_in_opt, &
       f_val_inout_opt)
@@ -181,18 +184,25 @@ subroutine fortran_test_character_array (arr_in, arr_inout, arr_out, opt_status,
   character(200), allocatable :: f_arr_inout_opt_local(:)
   ! ** End of parameters **
   !! container character array (1D_NOT_character)
+  nullify(f_arr_in)
   if (c_associated(arr_in))   call c_f_pointer(arr_in, f_arr_in)
-  if (c_associated(arr_in) .and. allocated(f_arr_in%data)) then
-    allocate(f_arr_in_local, mold=f_arr_in%data)
-    f_arr_in_local = ''
+  if (associated(f_arr_in)) then
+    if (allocated(f_arr_in%data)) then
+      allocate(f_arr_in_local, mold=f_arr_in%data)
+      f_arr_in_local = f_arr_in%data
+    endif
   endif
   !! container character array (1D_NOT_character)
+  nullify(f_arr_inout)
   if (c_associated(arr_inout))   call c_f_pointer(arr_inout, f_arr_inout)
-  if (c_associated(arr_inout) .and. allocated(f_arr_inout%data)) then
-    allocate(f_arr_inout_local, mold=f_arr_inout%data)
-    f_arr_inout_local = ''
+  if (associated(f_arr_inout)) then
+    if (allocated(f_arr_inout%data)) then
+      allocate(f_arr_inout_local, mold=f_arr_inout%data)
+      f_arr_inout_local = f_arr_inout%data
+    endif
   endif
   !! container character array (1D_ALLOC_character)
+  nullify(f_arr_out)
   if (c_associated(arr_out))   call c_f_pointer(arr_out, f_arr_out)
   !! general array (1D_NOT_integer) out
   if (c_associated(opt_status%data_ptr)) then
@@ -202,34 +212,46 @@ subroutine fortran_test_character_array (arr_in, arr_inout, arr_out, opt_status,
     f_opt_status_ptr => null()
   endif
   !! container character array (1D_NOT_character)
+  nullify(f_arr_in_opt)
   if (c_associated(arr_in_opt))   call c_f_pointer(arr_in_opt, f_arr_in_opt)
-  if (c_associated(arr_in_opt) .and. allocated(f_arr_in_opt%data)) then
-    allocate(f_arr_in_opt_local, mold=f_arr_in_opt%data)
-    f_arr_in_opt_local = ''
+  if (associated(f_arr_in_opt)) then
+    if (allocated(f_arr_in_opt%data)) then
+      allocate(f_arr_in_opt_local, mold=f_arr_in_opt%data)
+      f_arr_in_opt_local = f_arr_in_opt%data
+    endif
   endif
   !! container character array (1D_NOT_character)
+  nullify(f_arr_inout_opt)
   if (c_associated(arr_inout_opt))   call c_f_pointer(arr_inout_opt, f_arr_inout_opt)
-  if (c_associated(arr_inout_opt) .and. allocated(f_arr_inout_opt%data)) then
-    allocate(f_arr_inout_opt_local, mold=f_arr_inout_opt%data)
-    f_arr_inout_opt_local = ''
+  if (associated(f_arr_inout_opt)) then
+    if (allocated(f_arr_inout_opt%data)) then
+      allocate(f_arr_inout_opt_local, mold=f_arr_inout_opt%data)
+      f_arr_inout_opt_local = f_arr_inout_opt%data
+    endif
   endif
   call test_character_array(f_arr_in_local, f_arr_inout_local, f_arr_out_local, f_opt_status, &
       f_arr_in_opt_local, f_arr_inout_opt_local)
 
   !! copy allocatable character result into container
-  if (c_associated(arr_in) .and. allocated(f_arr_in_local)) then
-    if (allocated(f_arr_in%data)) deallocate(f_arr_in%data)
-    allocate(f_arr_in%data, source=f_arr_in_local)
+  if (associated(f_arr_in)) then
+    if (allocated(f_arr_in_local)) then
+      if (allocated(f_arr_in%data)) deallocate(f_arr_in%data)
+      allocate(f_arr_in%data, source=f_arr_in_local)
+    endif
   endif
   !! copy allocatable character result into container
-  if (c_associated(arr_inout) .and. allocated(f_arr_inout_local)) then
-    if (allocated(f_arr_inout%data)) deallocate(f_arr_inout%data)
-    allocate(f_arr_inout%data, source=f_arr_inout_local)
+  if (associated(f_arr_inout)) then
+    if (allocated(f_arr_inout_local)) then
+      if (allocated(f_arr_inout%data)) deallocate(f_arr_inout%data)
+      allocate(f_arr_inout%data, source=f_arr_inout_local)
+    endif
   endif
   !! copy allocatable character result into container
-  if (c_associated(arr_out) .and. allocated(f_arr_out_local)) then
-    if (allocated(f_arr_out%data)) deallocate(f_arr_out%data)
-    allocate(f_arr_out%data, source=f_arr_out_local)
+  if (associated(f_arr_out)) then
+    if (allocated(f_arr_out_local)) then
+      if (allocated(f_arr_out%data)) deallocate(f_arr_out%data)
+      allocate(f_arr_out%data, source=f_arr_out_local)
+    endif
   endif
   ! out: f_opt_status 1D_NOT_integer
   if (c_associated(opt_status%data_ptr)) then
@@ -237,14 +259,18 @@ subroutine fortran_test_character_array (arr_in, arr_inout, arr_out, opt_status,
     f_opt_status_ptr = f_opt_status(:)
   endif
   !! copy allocatable character result into container
-  if (c_associated(arr_in_opt) .and. allocated(f_arr_in_opt_local)) then
-    if (allocated(f_arr_in_opt%data)) deallocate(f_arr_in_opt%data)
-    allocate(f_arr_in_opt%data, source=f_arr_in_opt_local)
+  if (associated(f_arr_in_opt)) then
+    if (allocated(f_arr_in_opt_local)) then
+      if (allocated(f_arr_in_opt%data)) deallocate(f_arr_in_opt%data)
+      allocate(f_arr_in_opt%data, source=f_arr_in_opt_local)
+    endif
   endif
   !! copy allocatable character result into container
-  if (c_associated(arr_inout_opt) .and. allocated(f_arr_inout_opt_local)) then
-    if (allocated(f_arr_inout_opt%data)) deallocate(f_arr_inout_opt%data)
-    allocate(f_arr_inout_opt%data, source=f_arr_inout_opt_local)
+  if (associated(f_arr_inout_opt)) then
+    if (allocated(f_arr_inout_opt_local)) then
+      if (allocated(f_arr_inout_opt%data)) deallocate(f_arr_inout_opt%data)
+      allocate(f_arr_inout_opt%data, source=f_arr_inout_opt_local)
+    endif
   endif
 end subroutine
 subroutine fortran_test_character_scalar (val_in, val_inout, val_out, opt_status, val_in_opt, &
@@ -368,6 +394,7 @@ subroutine fortran_test_complex_array (arr_in, arr_inout, arr_out, opt_status, a
     f_arr_inout => null()
   endif
   !! container general array (1D_ALLOC_complex)
+  nullify(f_arr_out)
   if (c_associated(arr_out))   call c_f_pointer(arr_out, f_arr_out)
   !! general array (1D_NOT_integer) out
   if (c_associated(opt_status%data_ptr)) then
@@ -509,6 +536,7 @@ subroutine fortran_test_integer8_array (arr_in, arr_inout, arr_out, opt_status, 
     f_arr_inout => null()
   endif
   !! container general array (1D_ALLOC_integer8)
+  nullify(f_arr_out)
   if (c_associated(arr_out))   call c_f_pointer(arr_out, f_arr_out)
   !! general array (1D_NOT_integer) out
   if (c_associated(opt_status%data_ptr)) then
@@ -650,6 +678,7 @@ subroutine fortran_test_integer_array (arr_in, arr_inout, arr_out, opt_status, a
     f_arr_inout => null()
   endif
   !! container general array (1D_ALLOC_integer)
+  nullify(f_arr_out)
   if (c_associated(arr_out))   call c_f_pointer(arr_out, f_arr_out)
   !! general array (1D_NOT_integer) out
   if (c_associated(opt_status%data_ptr)) then
@@ -773,10 +802,13 @@ subroutine fortran_test_logical_array (arr_in, arr_inout, arr_out, opt_status, a
   type(logical_container_alloc), pointer :: f_arr_inout_opt
   ! ** End of parameters **
   !! container general array (1D_ALLOC_logical)
+  nullify(f_arr_in)
   if (c_associated(arr_in))   call c_f_pointer(arr_in, f_arr_in)
   !! container general array (1D_ALLOC_logical)
+  nullify(f_arr_inout)
   if (c_associated(arr_inout))   call c_f_pointer(arr_inout, f_arr_inout)
   !! container general array (1D_ALLOC_logical)
+  nullify(f_arr_out)
   if (c_associated(arr_out))   call c_f_pointer(arr_out, f_arr_out)
   !! general array (1D_NOT_integer) out
   if (c_associated(opt_status%data_ptr)) then
@@ -786,8 +818,10 @@ subroutine fortran_test_logical_array (arr_in, arr_inout, arr_out, opt_status, a
     f_opt_status_ptr => null()
   endif
   !! container general array (1D_ALLOC_logical)
+  nullify(f_arr_in_opt)
   if (c_associated(arr_in_opt))   call c_f_pointer(arr_in_opt, f_arr_in_opt)
   !! container general array (1D_ALLOC_logical)
+  nullify(f_arr_inout_opt)
   if (c_associated(arr_inout_opt))   call c_f_pointer(arr_inout_opt, f_arr_inout_opt)
   call test_logical_array(f_arr_in%data, f_arr_inout%data, f_arr_out%data, f_opt_status, &
       f_arr_in_opt%data, f_arr_inout_opt%data)
@@ -1021,6 +1055,7 @@ subroutine fortran_test_real_array (arr_in, arr_inout, arr_out, opt_status, arr_
     f_arr_inout => null()
   endif
   !! container general array (1D_ALLOC_real)
+  nullify(f_arr_out)
   if (c_associated(arr_out))   call c_f_pointer(arr_out, f_arr_out)
   !! general array (1D_NOT_integer) out
   if (c_associated(opt_status%data_ptr)) then

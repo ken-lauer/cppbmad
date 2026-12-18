@@ -101,7 +101,7 @@ void bsim::insert_phase_trombone(BranchStruct &branch) {
   fortran_insert_phase_trombone(/* void* */ branch.get_fortran_ptr());
 }
 std::string bsim::logical_to_python(bool logic) {
-  char _string[4096];
+  char _string[4097];
   fortran_logical_to_python(/* bool& */ logic, /* const char* */ _string);
   return _string;
 }

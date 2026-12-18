@@ -550,7 +550,7 @@ std::string Bmad::array_re_str(FArray1D<Real> &arr, std::optional<std::string> p
   _arr_desc.data_ptr = arr.data();
   _arr_desc.dims[0] = arr.size();
   const char *_parens_in = parens_in.has_value() ? parens_in->c_str() : nullptr;
-  char _str_out[4096];
+  char _str_out[4097];
   fortran_array_re_str(/* Bmad::array_descriptor_t& */ _arr_desc,
                        /* const char* */ _parens_in,
                        /* const char* */ _str_out);
@@ -720,7 +720,7 @@ Bmad::AttributeIndex1 Bmad::attribute_index(
     std::optional<bool> print_error
 ) {
   auto _name = name.c_str();
-  char _full_name[4096];
+  char _full_name[4097];
   bool can_abbreviate_lvalue;
   auto *_can_abbreviate{&can_abbreviate_lvalue};
   if (can_abbreviate.has_value()) {
@@ -751,7 +751,7 @@ Bmad::AttributeIndex2 Bmad::attribute_index(
     std::optional<bool> print_error
 ) {
   auto _name = name.c_str();
-  char _full_name[4096];
+  char _full_name[4097];
   bool can_abbreviate_lvalue;
   auto *_can_abbreviate{&can_abbreviate_lvalue};
   if (can_abbreviate.has_value()) {
@@ -790,7 +790,7 @@ std::string Bmad::attribute_name(int key, int ix_att, std::optional<bool> show_p
   } else {
     _show_private = nullptr;
   }
-  char _attrib_name[4096];
+  char _attrib_name[4097];
   fortran_attribute_name1(/* int& */ key,
                           /* int& */ ix_att,
                           /* bool* */ _show_private,
@@ -805,7 +805,7 @@ std::string Bmad::attribute_name(EleStruct &ele, int ix_att, std::optional<bool>
   } else {
     _show_private = nullptr;
   }
-  char _attrib_name[4096];
+  char _attrib_name[4097];
   fortran_attribute_name2(/* void* */ ele.get_fortran_ptr(),
                           /* int& */ ix_att,
                           /* bool* */ _show_private,
@@ -838,7 +838,7 @@ Bmad::attribute_units(std::string attrib_name, std::optional<std::string> unreco
   auto _attrib_name = attrib_name.c_str();
   const char *_unrecognized_units =
       unrecognized_units.has_value() ? unrecognized_units->c_str() : nullptr;
-  char _attrib_units[4096];
+  char _attrib_units[4097];
   fortran_attribute_units(/* const char* */ _attrib_name,
                           /* const char* */ _unrecognized_units,
                           /* const char* */ _attrib_units);
@@ -1447,7 +1447,7 @@ void Bmad::branch_equal_branch(BranchStruct &branch1, BranchStruct &branch2) {
                               /* void* */ branch2.get_fortran_ptr());
 }
 std::string Bmad::branch_name(BranchStruct &branch) {
-  char _name[4096];
+  char _name[4097];
   fortran_branch_name(/* void* */ branch.get_fortran_ptr(), /* const char* */ _name);
   return _name;
 }
@@ -2073,7 +2073,7 @@ Bmad::ClosedOrbitFromTracking Bmad::closed_orbit_from_tracking(
   return ClosedOrbitFromTracking{std::move(closed_orb), _err_flag};
 }
 std::string Bmad::cmplx_re_str(std::complex<double> cmp) {
-  char _str_out[4096];
+  char _str_out[4097];
   fortran_cmplx_re_str(/* std::complex<double>& */ cmp, /* const char* */ _str_out);
   return _str_out;
 }
@@ -2449,7 +2449,7 @@ void Bmad::convert_bend_exact_multipole(
 Bmad::ConvertCoords
 Bmad::convert_coords(std::string in_type_str, CoordStruct &coord_in, EleStruct &ele) {
   auto _in_type_str = in_type_str.c_str();
-  char _out_type_str[4096];
+  char _out_type_str[4097];
   CoordStruct _coord_out;
   bool _err_flag{};
   fortran_convert_coords(/* const char* */ _in_type_str,
@@ -2617,7 +2617,7 @@ std::string Bmad::coord_state_name(int coord_state, std::optional<bool> one_word
   } else {
     _one_word = nullptr;
   }
-  char _state_str[4096];
+  char _state_str[4097];
   fortran_coord_state_name(/* int& */ coord_state,
                            /* bool* */ _one_word,
                            /* const char* */ _state_str);
@@ -3599,7 +3599,7 @@ void Bmad::ele_finalizer(EleStruct &ele) {
 }
 std::string Bmad::ele_full_name(EleStruct &ele, std::optional<std::string> template_) {
   const char *_template_ = template_.has_value() ? template_->c_str() : nullptr;
-  char _str[4096];
+  char _str[4097];
   fortran_ele_full_name(/* void* */ ele.get_fortran_ptr(),
                         /* const char* */ _template_,
                         /* const char* */ _str);
@@ -3695,7 +3695,7 @@ std::string Bmad::ele_loc_name(
     _show_branch0 = nullptr;
   }
   const char *_parens = parens.has_value() ? parens->c_str() : nullptr;
-  char _str[4096];
+  char _str[4097];
   fortran_ele_loc_name(/* void* */ ele.get_fortran_ptr(),
                        /* bool* */ _show_branch0,
                        /* const char* */ _parens,
@@ -3894,7 +3894,7 @@ Bmad::EleToTaylor Bmad::ele_to_taylor(
   return EleToTaylor{std::move(std::move(orbital_taylor)), std::move(std::move(spin_taylor))};
 }
 std::string Bmad::ele_unique_name(EleStruct &ele, LatEleOrderStruct &order) {
-  char _unique_name[4096];
+  char _unique_name[4097];
   fortran_ele_unique_name(/* void* */ ele.get_fortran_ptr(),
                           /* void* */ order.get_fortran_ptr(),
                           /* const char* */ _unique_name);
@@ -5058,9 +5058,9 @@ Bmad::EvaluateArrayIndex
 Bmad::evaluate_array_index(std::string delim_list1, std::string delim_list2) {
   bool _err_flag{};
   auto _delim_list1 = delim_list1.c_str();
-  char _word2[4096];
+  char _word2[4097];
   auto _delim_list2 = delim_list2.c_str();
-  char _delim2[4096];
+  char _delim2[4097];
   int _this_index{};
   fortran_evaluate_array_index(/* bool& */ _err_flag,
                                /* const char* */ _delim_list1,
@@ -5166,14 +5166,15 @@ bool Bmad::expect_one_of(
 ) {
   auto _delim_list = delim_list.c_str();
   auto _ele_name = ele_name.c_str();
-  auto _delim = delim.c_str(); // ptr, inout, required
+  auto _delim = to_fortran_str_buf(delim);
   bool _is_ok{};
   fortran_expect_one_of(/* const char* */ _delim_list,
                         /* bool& */ check_input_delim,
                         /* const char* */ _ele_name,
-                        /* const char* */ _delim,
+                        /* const char* */ _delim.data(),
                         /* bool& */ delim_found,
                         /* bool& */ _is_ok);
+  delim = _delim.data();
   return _is_ok;
 }
 Bmad::ExpectThis Bmad::expect_this(
@@ -5185,7 +5186,7 @@ Bmad::ExpectThis Bmad::expect_this(
 ) {
   auto _expecting = expecting.c_str();
   auto _err_str = err_str.c_str();
-  char _delim[4096];
+  char _delim[4097];
   bool _delim_found{};
   bool _is_ok{};
   fortran_expect_this(/* const char* */ _expecting,
@@ -5213,7 +5214,7 @@ Bmad::expression_stack_to_string(ExpressionAtomStructArray1D stack, std::optiona
   } else {
     _polish = nullptr;
   }
-  char _str[4096];
+  char _str[4097];
   fortran_expression_stack_to_string(/* Bmad::array_descriptor_t& */ _stack_desc,
                                      /* bool* */ _polish,
                                      /* const char* */ _str);
@@ -5231,7 +5232,7 @@ Bmad::ExpressionStackValue Bmad::expression_stack_value(
   _stack_desc.dims[0] = stack.size();
   _stack_desc.strides[0] = 1;
   bool _err_flag{};
-  char _err_str[4096];
+  char _err_str[4097];
   // var: ControlVar1Struct in (CppWrapperTypeArgumentArray)
   Bmad::array_descriptor_t _var_desc;
   _var_desc.rank = 1;
@@ -5265,7 +5266,7 @@ Bmad::ExpressionStringToStack Bmad::expression_string_to_stack(std::string strin
   auto stack{ExpressionAtomStructAlloc1D()};
   int _n_stack{};
   bool _err_flag{};
-  char _err_str[4096];
+  char _err_str[4097];
   fortran_expression_string_to_stack(/* const char* */ _string,
                                      /* void* */ stack.get_fortran_ptr(),
                                      /* int& */ _n_stack,
@@ -5277,7 +5278,7 @@ Bmad::ExpressionStringToTree
 Bmad::expression_string_to_tree(std::string string, ExpressionTreeStruct &root_tree) {
   auto _string = string.c_str();
   bool _err_flag{};
-  char _err_str[4096];
+  char _err_str[4097];
   fortran_expression_string_to_tree(/* const char* */ _string,
                                     /* void* */ root_tree.get_fortran_ptr(),
                                     /* bool& */ _err_flag,
@@ -5305,7 +5306,7 @@ std::string Bmad::expression_tree_to_string(
     _n_node = nullptr;
   }
   auto *_parent = parent.has_value() ? parent->get().get_fortran_ptr() : nullptr; // input, optional
-  char _str_out[4096];
+  char _str_out[4097];
   fortran_expression_tree_to_string(/* void* */ tree.get_fortran_ptr(),
                                     /* bool* */ _include_root,
                                     /* int* */ _n_node,
@@ -5320,7 +5321,7 @@ Bmad::ExpressionValue Bmad::expression_value(
 ) {
   auto _expression = expression.c_str();
   bool _err_flag{};
-  char _err_str[4096];
+  char _err_str[4097];
   // var: ControlVar1Struct in (CppWrapperTypeArgumentArray)
   Bmad::array_descriptor_t _var_desc;
   _var_desc.rank = 1;
@@ -5529,8 +5530,8 @@ ComplexTaylorStruct Bmad::form_complex_taylor(TaylorStruct &re_taylor, TaylorStr
 Bmad::FormDigestedBmadFileName
 Bmad::form_digested_bmad_file_name(std::string lat_file, std::optional<std::string> use_line) {
   auto _lat_file = lat_file.c_str();
-  char _digested_file[4096];
-  char _full_lat_file[4096];
+  char _digested_file[4097];
+  char _full_lat_file[4097];
   const char *_use_line = use_line.has_value() ? use_line->c_str() : nullptr;
   fortran_form_digested_bmad_file_name(/* const char* */ _lat_file,
                                        /* const char* */ _digested_file,
@@ -5658,7 +5659,7 @@ Bmad::GetAstraFieldgridNameAndScaling Bmad::get_astra_fieldgrid_name_and_scaling
     StrIndexStruct &name_indexx,
     std::optional<int> dimensions
 ) {
-  char _output_name[4096];
+  char _output_name[4097];
   double _field_scale{};
   int dimensions_lvalue;
   auto *_dimensions{&dimensions_lvalue};
@@ -5733,7 +5734,7 @@ Bmad::GetGptFieldgridNameAndScaling Bmad::get_gpt_fieldgrid_name_and_scaling(
     StrIndexStruct &name_indexx,
     std::optional<int> dimensions
 ) {
-  char _output_name[4096];
+  char _output_name[4097];
   double _field_scale{};
   double _ref_time{};
   int dimensions_lvalue;
@@ -5778,7 +5779,7 @@ Bmad::GetNextWord Bmad::get_next_word(
   auto _word = word.c_str();
   int _ix_word{};
   auto _delim_list = delim_list.c_str();
-  char _delim[4096];
+  char _delim[4097];
   bool _delim_found{};
   bool upper_case_word_lvalue;
   auto *_upper_case_word{&upper_case_word_lvalue};
@@ -5810,7 +5811,7 @@ Bmad::GetOpalFieldgridNameAndScaling Bmad::get_opal_fieldgrid_name_and_scaling(
     LatParamStruct &param,
     StrIndexStruct &name_indexx
 ) {
-  char _output_name[4096];
+  char _output_name[4097];
   double _field_scale{};
   fortran_get_opal_fieldgrid_name_and_scaling(/* void* */ ele.get_fortran_ptr(),
                                               /* void* */ param.get_fortran_ptr(),
@@ -7303,7 +7304,7 @@ void Bmad::kill_taylor(TaylorStructArray1D bmad_taylor) {
   fortran_kill_taylor(/* Bmad::array_descriptor_t& */ _bmad_taylor_desc);
 }
 std::string Bmad::kind_name(int this_kind) {
-  char _kind_str[4096];
+  char _kind_str[4097];
   fortran_kind_name(/* int* */ &this_kind, /* const char* */ _kind_str);
   return _kind_str;
 }
@@ -7344,7 +7345,7 @@ std::string Bmad::knots_to_string(FArray1D<Real> &x_knot, FArray1D<Real> &y_knot
   _y_knot_desc.rank = 1;
   _y_knot_desc.data_ptr = y_knot.data();
   _y_knot_desc.dims[0] = y_knot.size();
-  char _str[4096];
+  char _str[4097];
   fortran_knots_to_string(/* Bmad::array_descriptor_t& */ _x_knot_desc,
                           /* Bmad::array_descriptor_t& */ _y_knot_desc,
                           /* const char* */ _str);
@@ -9894,7 +9895,7 @@ Bmad::ParseIntegerList2 Bmad::parse_integer_list2(
   auto _err_str = err_str.c_str();
   // intent=inout allocatable general array
   int _num_found{};
-  char _delim[4096];
+  char _delim[4097];
   bool _delim_found{};
   int num_expected_lvalue;
   auto *_num_expected{&num_expected_lvalue};
@@ -9956,7 +9957,7 @@ Bmad::ParseRealList Bmad::parse_real_list(
   _real_array_desc.rank = 1;
   _real_array_desc.data_ptr = real_array.data();
   _real_array_desc.dims[0] = real_array.size();
-  char _delim[4096];
+  char _delim[4097];
   bool _delim_found{};
   const char *_open_delim = open_delim.has_value() ? open_delim->c_str() : nullptr;
   const char *_separator = separator.has_value() ? separator->c_str() : nullptr;
@@ -9998,7 +9999,7 @@ Bmad::ParseRealList2 Bmad::parse_real_list2(
   auto _err_str = err_str.c_str();
   // intent=inout allocatable general array
   int _num_found{};
-  char _delim[4096];
+  char _delim[4097];
   bool _delim_found{};
   int num_expected_lvalue;
   auto *_num_expected{&num_expected_lvalue};
@@ -10267,7 +10268,7 @@ Bmad::parser_fast_complex_read(FArray1D<Complex> &cmplx_vec, EleStruct &ele, std
   _cmplx_vec_desc.rank = 1;
   _cmplx_vec_desc.data_ptr = cmplx_vec.data();
   _cmplx_vec_desc.dims[0] = cmplx_vec.size();
-  char _delim[4096];
+  char _delim[4097];
   auto _err_str = err_str.c_str();
   bool _is_ok{};
   fortran_parser_fast_complex_read(/* Bmad::array_descriptor_t& */ _cmplx_vec_desc,
@@ -10311,7 +10312,7 @@ Bmad::ParserFastRealRead Bmad::parser_fast_real_read(
   _real_vec_desc.data_ptr = real_vec.data();
   _real_vec_desc.dims[0] = real_vec.size();
   auto _end_delims = end_delims.c_str();
-  char _delim[4096];
+  char _delim[4097];
   auto _err_str = err_str.c_str();
   bool exact_size_lvalue;
   auto *_exact_size{&exact_size_lvalue};
@@ -10458,7 +10459,7 @@ Bmad::ParserSetAttribute Bmad::parser_set_attribute(
     std::optional<bool> heterogeneous_ele_list,
     std::optional<bool> set_field_master
 ) {
-  char _delim[4096];
+  char _delim[4097];
   bool _delim_found{};
   bool _err_flag{};
   ParserEleStruct _pele;
@@ -11984,7 +11985,7 @@ bool Bmad::randomize_lr_wake_frequencies(EleStruct &ele) {
   return _set_done;
 }
 std::string Bmad::rchomp(double rel, int plc) {
-  char _out[4096];
+  char _out[4097];
   fortran_rchomp(/* double& */ rel, /* int& */ plc, /* const char* */ _out);
   return _out;
 }
@@ -12053,12 +12054,12 @@ void Bmad::re_associate_node_array(ExpressionTreeStruct &tree, int n, std::optio
                                   /* bool* */ _exact);
 }
 std::string Bmad::re_str(long double rel) {
-  char _str_out[4096];
+  char _str_out[4097];
   fortran_re_str_qp(/* long double& */ rel, /* const char* */ _str_out);
   return _str_out;
 }
 std::string Bmad::re_str(double rel) {
-  char _str_out[4096];
+  char _str_out[4097];
   fortran_re_str_rp(/* double& */ rel, /* const char* */ _str_out);
   return _str_out;
 }
@@ -14459,7 +14460,7 @@ int Bmad::stream_ele_end(int physical_end, int ele_orientation) {
 }
 std::string Bmad::string_attrib(std::string attrib_name, EleStruct &ele) {
   auto _attrib_name = attrib_name.c_str();
-  char _attrib_value[4096];
+  char _attrib_value[4097];
   fortran_string_attrib(/* const char* */ _attrib_name,
                         /* void* */ ele.get_fortran_ptr(),
                         /* const char* */ _attrib_value);
@@ -14527,7 +14528,7 @@ Bmad::switch_attrib_value_name(std::string attrib_name, double attrib_value, Ele
   bool _is_default{};
   // intent=out character array container
   auto name_list{CharacterAlloc1D()};
-  char _attrib_val_name[4096];
+  char _attrib_val_name[4097];
   fortran_switch_attrib_value_name(/* const char* */ _attrib_name,
                                    /* double& */ attrib_value,
                                    /* void* */ ele.get_fortran_ptr(),
@@ -18608,7 +18609,7 @@ void Bmad::write_lat_line(
     std::optional<bool> do_split,
     std::optional<bool> ampersand_at_ends
 ) {
-  auto _line = line.c_str(); // ptr, inout, required
+  auto _line = to_fortran_str_buf(line);
   bool do_split_lvalue;
   auto *_do_split{&do_split_lvalue};
   if (do_split.has_value()) {
@@ -18623,11 +18624,12 @@ void Bmad::write_lat_line(
   } else {
     _ampersand_at_ends = nullptr;
   }
-  fortran_write_lat_line(/* const char* */ _line,
+  fortran_write_lat_line(/* const char* */ _line.data(),
                          /* int& */ iu,
                          /* bool& */ end_is_neigh,
                          /* bool* */ _do_split,
                          /* bool* */ _ampersand_at_ends);
+  line = _line.data();
 }
 bool Bmad::write_lattice_elegant_format(
     std::string out_file_name,
@@ -18792,7 +18794,7 @@ bool Bmad::write_lattice_mad_format(
   return _err;
 }
 Bmad::WriteLatticePalsFormat Bmad::write_lattice_pals_format(LatStruct &lat) {
-  char _pals_file[4096];
+  char _pals_file[4097];
   bool _err_flag{};
   fortran_write_lattice_pals_format(/* const char* */ _pals_file,
                                     /* void* */ lat.get_fortran_ptr(),

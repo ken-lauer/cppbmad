@@ -132,8 +132,8 @@ CppBmadTest::TestCharacterScalar CppBmadTest::test_character_scalar(
     optional_ref<std::string> val_inout_opt
 ) {
   auto _val_in = val_in.c_str();
-  auto _val_inout = val_inout.c_str(); // ptr, inout, required
-  char _val_out[4096];
+  auto _val_inout = to_fortran_str_buf(val_inout);
+  char _val_out[4097];
   // opt_status: out NOT (CppWrapperGeneralArgumentArray) (['2'])
   Bmad::array_descriptor_t _opt_status_desc;
   _opt_status_desc.rank = 1;
@@ -141,13 +141,18 @@ CppBmadTest::TestCharacterScalar CppBmadTest::test_character_scalar(
   _opt_status_desc.data_ptr = _opt_status.data();
   _opt_status_desc.dims[0] = _opt_status.size();
   const char *_val_in_opt = val_in_opt.has_value() ? val_in_opt->c_str() : nullptr;
-  const char *_val_inout_opt = val_inout_opt.has_value() ? val_inout_opt->get().c_str() : nullptr;
+  auto _val_inout_opt =
+      val_inout_opt.has_value() ? to_fortran_str_buf(val_inout_opt->get()) : FortranStrBuf{};
   fortran_test_character_scalar(/* const char* */ _val_in,
-                                /* const char* */ _val_inout,
+                                /* const char* */ _val_inout.data(),
                                 /* const char* */ _val_out,
                                 /* Bmad::array_descriptor_t& */ _opt_status_desc,
                                 /* const char* */ _val_in_opt,
-                                /* const char* */ _val_inout_opt);
+                                /* const char* */ val_inout_opt.has_value() ? _val_inout_opt.data()
+                                                                            : nullptr);
+  val_inout = _val_inout.data();
+  if (val_inout_opt.has_value())
+    val_inout_opt->get() = _val_inout_opt.data();
   return TestCharacterScalar{_val_out, _opt_status};
 }
 CppBmadTest::TestComplexArray CppBmadTest::test_complex_array(

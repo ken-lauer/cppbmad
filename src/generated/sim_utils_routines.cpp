@@ -22,7 +22,7 @@ std::string SimUtils::all_pointer_to_string(AllPointerStruct &a_ptr, std::option
   } else {
     _err = nullptr;
   }
-  char _str[4096];
+  char _str[4097];
   fortran_all_pointer_to_string(/* void* */ a_ptr.get_fortran_ptr(),
                                 /* bool* */ _err,
                                 /* const char* */ _str);
@@ -504,7 +504,7 @@ SimUtils::Celbd SimUtils::celbd(double mc) {
   return Celbd{_elb, _eld};
 }
 std::string SimUtils::cesr_getarg(int i_arg) {
-  char _arg[4096];
+  char _arg[4097];
   fortran_cesr_getarg(/* int& */ i_arg, /* const char* */ _arg);
   return _arg;
 }
@@ -705,7 +705,7 @@ int SimUtils::djb_hash(std::string str, std::optional<int> old_hash) {
 }
 std::string SimUtils::djb_str_hash(std::string in_str) {
   auto _in_str = in_str.c_str();
-  char _hash_str[4096];
+  char _hash_str[4097];
   fortran_djb_str_hash(/* const char* */ _in_str, /* const char* */ _hash_str);
   return _hash_str;
 }
@@ -1039,7 +1039,7 @@ bool SimUtils::general_bin_index_in_bounds(
   return _in_bounds;
 }
 std::string SimUtils::get_a_char(bool wait, optional_ref<CharacterAlloc1D> ignore_this) {
-  char _this_char[4096];
+  char _this_char[4097];
   // intent=in character array container
   auto *_ignore_this =
       ignore_this.has_value() ? ignore_this->get().get_fortran_ptr() : nullptr; // input, optional
@@ -1065,7 +1065,7 @@ void SimUtils::get_file_time_stamp(std::string file, std::string time_stamp) {
   fortran_get_file_time_stamp(/* const char* */ _file, /* const char* */ _time_stamp);
 }
 std::string SimUtils::get_tty_char(bool wait, bool flush) {
-  char _this_char[4096];
+  char _this_char[4097];
   fortran_get_tty_char(/* const char* */ _this_char, /* bool& */ wait, /* bool& */ flush);
   return _this_char;
 }
@@ -1125,7 +1125,7 @@ std::string SimUtils::int_str(int int_, std::optional<int> width) {
   } else {
     _width = nullptr;
   }
-  char _str[4096];
+  char _str[4097];
   fortran_int_str(/* int& */ int_, /* int* */ _width, /* const char* */ _str);
   return _str;
 }
@@ -1389,7 +1389,7 @@ SimUtils::linear_fit_2d(FArray1D<Real> &x, FArray1D<Real> &y, FArray1D<Real> &z)
   return _coef;
 }
 std::string SimUtils::logic_str(bool logic) {
-  char _str[4096];
+  char _str[4097];
   fortran_logic_str(/* bool& */ logic, /* const char* */ _str);
   return _str;
 }
@@ -1674,17 +1674,17 @@ FixedArray1D<Real, 4> SimUtils::omega_to_quat(FixedArray1D<Real, 3> omega) {
   return _quat;
 }
 std::string SimUtils::openpmd_species_name(int species) {
-  char _pmd_name[4096];
+  char _pmd_name[4097];
   fortran_openpmd_species_name(/* int& */ species, /* const char* */ _pmd_name);
   return _pmd_name;
 }
 std::string SimUtils::ordinal_str(int n) {
-  char _str[4096];
+  char _str[4097];
   fortran_ordinal_str(/* int& */ n, /* const char* */ _str);
   return _str;
 }
 std::string SimUtils::out_io_buffer_get_line(int ix_line) {
-  char _line[4096];
+  char _line[4097];
   fortran_out_io_buffer_get_line(/* int& */ ix_line, /* const char* */ _line);
   return _line;
 }
@@ -2475,14 +2475,14 @@ void SimUtils::query_string(
 }
 std::string SimUtils::quote(std::string str) {
   auto _str = str.c_str();
-  char _q_str[4096];
+  char _q_str[4097];
   fortran_quote(/* const char* */ _str, /* const char* */ _q_str);
   return _q_str;
 }
 std::string SimUtils::quoten(CharacterAlloc1D &str, std::optional<std::string> delim) {
   // intent=inout character array container
   const char *_delim = delim.has_value() ? delim->c_str() : nullptr;
-  char _q_str[4096];
+  char _q_str[4097];
   fortran_quoten(/* void* */ str.get_fortran_ptr(),
                  /* const char* */ _delim,
                  /* const char* */ _q_str);
@@ -2519,7 +2519,7 @@ SimUtils::RanGaussConverter SimUtils::ran_gauss_converter(
   } else {
     _set_sigma_cut = nullptr;
   }
-  char _get[4096];
+  char _get[4097];
   double _get_sigma_cut{};
   auto *_ran_state =
       ran_state.has_value() ? ran_state->get().get_fortran_ptr() : nullptr; // input, optional
@@ -2634,7 +2634,7 @@ std::string SimUtils::read_a_line(
     std::optional<std::string> history_file
 ) {
   auto _prompt = prompt.c_str();
-  char _line_out[4096];
+  char _line_out[4097];
   bool trim_prompt_lvalue;
   auto *_trim_prompt{&trim_prompt_lvalue};
   if (trim_prompt.has_value()) {
@@ -2680,7 +2680,7 @@ SimUtils::real_num_fortran_format(double number, int width, std::optional<int> n
   } else {
     _n_blanks = nullptr;
   }
-  char _fmt_str[4096];
+  char _fmt_str[4097];
   fortran_real_num_fortran_format(/* double& */ number,
                                   /* int& */ width,
                                   /* int* */ _n_blanks,
@@ -2710,7 +2710,7 @@ SimUtils::real_str(double r_num, std::optional<int> n_signif, std::optional<int>
   } else {
     _n_decimal = nullptr;
   }
-  char _str[4096];
+  char _str[4097];
   fortran_real_str(/* double& */ r_num,
                    /* int* */ _n_signif,
                    /* int* */ _n_decimal,
@@ -2737,7 +2737,7 @@ std::string SimUtils::real_to_string(
   } else {
     _n_decimal = nullptr;
   }
-  char _str[4096];
+  char _str[4097];
   fortran_real_to_string(/* double& */ real_num,
                          /* int& */ width,
                          /* int* */ _n_signif,
@@ -3058,7 +3058,7 @@ int SimUtils::species_id_from_openpmd(std::string pmd_name, int charge) {
   return _species;
 }
 std::string SimUtils::species_name(int species) {
-  char _name[4096];
+  char _name[4097];
   fortran_species_name(/* int& */ species, /* const char* */ _name);
   return _name;
 }
@@ -3170,7 +3170,7 @@ int SimUtils::str_count(std::string str, std::string match) {
   return _num;
 }
 std::string SimUtils::str_downcase(std::string src) {
-  char _dst[4096];
+  char _dst[4097];
   auto _src = src.c_str();
   fortran_str_downcase(/* const char* */ _dst, /* const char* */ _src);
   return _dst;
@@ -3259,7 +3259,7 @@ void SimUtils::str_substitute(
                          /* bool* */ _ignore_escaped);
 }
 std::string SimUtils::str_upcase(std::string src) {
-  char _dst[4096];
+  char _dst[4097];
   auto _src = src.c_str();
   fortran_str_upcase(/* const char* */ _dst, /* const char* */ _src);
   return _dst;
@@ -3528,7 +3528,7 @@ std::string SimUtils::to_str(double num, std::optional<int> max_signif) {
   } else {
     _max_signif = nullptr;
   }
-  char _string[4096];
+  char _string[4097];
   fortran_to_str(/* double& */ num, /* int* */ _max_signif, /* const char* */ _string);
   return _string;
 }

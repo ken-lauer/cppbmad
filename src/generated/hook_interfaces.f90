@@ -13,7 +13,7 @@ module hook_c_interfaces
       type(c_ptr), value :: ele
       type(c_ptr), value :: param
       real(c_double) :: stop_time
-      integer(c_int) :: init_needed
+      integer(c_int), value :: init_needed
     end subroutine
 
     subroutine ci_track1_bunch(bunch, ele, err, centroid_data, centroid_lb, centroid_ub, centroid_esize, direction, finished, bunch_track) bind(c)

@@ -53,13 +53,11 @@ contains
     integer :: init_needed
     procedure(ci_time_runge_kutta_periodic_kick), pointer :: cproc
     real(c_double) :: cst
-    integer(c_int) :: cin
     call c_f_procpointer(cb_time_rk, cproc)
     cst = stop_time
-    cin = init_needed
-    call cproc(cloc_coord(orbit), cloc_ele(ele), cloc_lat_param(param), cst, cin)
+    ! init_needed is input-only: Bmad passes the constants true_int$/false_int$.
+    call cproc(cloc_coord(orbit), cloc_ele(ele), cloc_lat_param(param), cst, int(init_needed, c_int))
     stop_time = cst
-    init_needed = cin
   end subroutine
 
   subroutine bmad_hook_register_time_rk(cfun) &
@@ -120,7 +118,6 @@ contains
     call cproc(cloc_bunch(bunch), cloc_ele(ele), cerr, cdata, clb, cub, cesize, dirp, cfin, btp)
     err = (cerr /= 0)
     finished = (cfin /= 0)
-    if (present(direction)) direction = cdir
   end subroutine
 
   subroutine bmad_hook_register_track1_bunch(cfun) bind(c, name='bmad_hook_register_track1_bunch')
@@ -211,7 +208,6 @@ contains
     call cproc(cfin, cloc_lat(lat), odata, olb, oub, oesize, &
         int(ix_start, c_int), int(ix_end, c_int), int(direction, c_int), ixbp, tsp)
     finished = (cfin /= 0)
-    if (present(ix_branch)) ix_branch = cixb
     if (present(track_state)) track_state = cts
   end subroutine
 
