@@ -6,6 +6,12 @@ import pybmad
 import pytest
 
 
+@pytest.fixture(autouse=True)
+def dirty_stack():
+    """Leave garbage on the stack so undefined shim pointers misbehave deterministically."""
+    pybmad.test.test_dirty_stack()
+
+
 def container_create(container_cls, values: list):
     arr = container_cls()
     n = len(values)
