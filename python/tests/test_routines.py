@@ -386,3 +386,17 @@ def test_type_array_getitem():
 
 if __name__ == "__main__":
     sys.exit(pytest.main(["-v", *sys.argv[1:], __file__]))
+
+
+def make_char_array(values: list[str]) -> pybmad.CharacterAlloc1D:
+    arr = pybmad.CharacterAlloc1D(len(values))
+    for i, value in enumerate(values):
+        arr[i] = value
+    return arr
+
+
+def test_character_array_inputs_reach_fortran():
+    arr_inout = make_char_array(["x", "y"])
+    res = pybmad.test.test_character_array(make_char_array(["a", "bb"]), arr_inout)
+    assert res.arr_out.to_list() == ["a", "bb"]
+    assert arr_inout.to_list() == ["x_mod", "y_mod"]

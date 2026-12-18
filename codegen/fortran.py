@@ -261,12 +261,12 @@ class FortranWrapperStringArrayAllocatableArgument(FortranWrapperArgument):
         if self.needs_local_copy:
             self.custom_call_arg_name = self.local_name
             if not self.type_info.allocatable:
-                # Non-allocatable dummy: pre-allocate and blank-fill local from container
+                # Non-allocatable dummy: pre-allocate local and copy in from the container
                 result.extend(
                     [
                         f"  if (c_associated({self.c_name}) .and. allocated({self.f_name}%data)) then",
                         f"    allocate({self.local_name}, mold={self.f_name}%data)",
-                        f"    {self.local_name} = ''",
+                        f"    {self.local_name} = {self.f_name}%data",
                         "  endif",
                     ]
                 )
