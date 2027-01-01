@@ -447,8 +447,19 @@ branch : BranchStruct
       nb::arg("s_chord1"),
       nb::arg("spline"),
       nb::arg("dtheta_ref") = nb::none(),
-      R"""(Routine to calculate the difference in length between the spline curve length and a referece line.
+      nb::arg("dlen0") = nb::none(),
+      R"""(Routine to calculate the difference in length between the spline curve length and the projection of
+the spline curve onto a referece line.
 Referece line is centroid chord (referece system of the spline) rotated by dtheta_ref.
+
+The projection of the curve onto the reference line is Integral: cos(theta(s) - dtheta_ref) ds_arc
+where theta(s) = atan(x'). The difference is thus exactly:
+  dlen = Integral: x'^2 / (1 + sqrt(1 + x'^2)) ds + 2 * sin^2(dtheta_ref/2) * ds - sin(dtheta_ref) * dx
+where ds = s_chord1 - s_chord0 and dx = x(s_chord1) - x(s_chord0).
+The integral is evaluated using 4-point Gauss-Legendre quadrature.
+
+Note: The small angle approximation of this is Integral: (x' - dtheta_ref)^2 / 2 ds which
+is not accurate enough when dtheta_ref is not small (EG: for image charges far from the kick point).
 
 Parameters
 ----------
@@ -464,10 +475,14 @@ spline : SplineStruct
 dtheta_ref : float, optional
     angle to rotate the reference line from the centroid chord. Default is 0.
 
+dlen0 : float, optional
+    The value of dspline_len(s_chord0, s_chord1, spline), that is, with dtheta_ref = 0, if already known. EG:
+    .dL_s of an element. If present, the quadrature is skipped.
+
 Returns
 -------
 dlen : float
-    L_spline - L_chord
+    L_spline - L_projection
 )"""
   );
   m.def(

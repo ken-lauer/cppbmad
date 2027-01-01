@@ -2746,7 +2746,7 @@ Fortran source: [`tao/code/tao_plot_mod.f90`]({{ upstream_source }}/tao/code/tao
 
 Not exposed at the top level — import as `pybmad.tao.tao_ele_geometry_with_misalignments`.
 
-Fortran source: [`tao/code/tao_data_and_eval_mod.f90`]({{ upstream_source }}/tao/code/tao_data_and_eval_mod.f90#L2040)
+Fortran source: [`tao/code/tao_data_and_eval_mod.f90`]({{ upstream_source }}/tao/code/tao_data_and_eval_mod.f90#L2044)
 
 ::: pybmad.tao.tao_ele_geometry_with_misalignments
     options:
@@ -2801,7 +2801,7 @@ Fortran source: [`tao/code/tao_command_names_mod.f90`]({{ upstream_source }}/tao
 
 Not exposed at the top level — import as `pybmad.tao.tao_eval_floor_orbit`.
 
-Fortran source: [`tao/code/tao_data_and_eval_mod.f90`]({{ upstream_source }}/tao/code/tao_data_and_eval_mod.f90#L2094)
+Fortran source: [`tao/code/tao_data_and_eval_mod.f90`]({{ upstream_source }}/tao/code/tao_data_and_eval_mod.f90#L2098)
 
 ::: pybmad.tao.tao_eval_floor_orbit
     options:
@@ -2823,7 +2823,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_evaluate_datum_at_s`.
 
-Fortran source: [`tao/code/tao_data_and_eval_mod.f90`]({{ upstream_source }}/tao/code/tao_data_and_eval_mod.f90#L1495)
+Fortran source: [`tao/code/tao_data_and_eval_mod.f90`]({{ upstream_source }}/tao/code/tao_data_and_eval_mod.f90#L1499)
 
 ::: pybmad.tao.tao_evaluate_datum_at_s
     options:
@@ -2889,7 +2889,7 @@ Fortran source: [`tao/code/tao_data_and_eval_mod.f90`]({{ upstream_source }}/tao
 
 Not exposed at the top level — import as `pybmad.tao.tao_evaluate_stack_old`.
 
-Fortran source: [`tao/code/tao_data_and_eval_mod.f90`]({{ upstream_source }}/tao/code/tao_data_and_eval_mod.f90#L1619)
+Fortran source: [`tao/code/tao_data_and_eval_mod.f90`]({{ upstream_source }}/tao/code/tao_data_and_eval_mod.f90#L1623)
 
 ::: pybmad.tao.tao_evaluate_stack_old
     options:
@@ -2900,7 +2900,7 @@ Fortran source: [`tao/code/tao_data_and_eval_mod.f90`]({{ upstream_source }}/tao
 
 Not exposed at the top level — import as `pybmad.tao.tao_evaluate_tree`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L351)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L352)
 
 ::: pybmad.tao.tao_evaluate_tree
     options:
@@ -2944,7 +2944,7 @@ Fortran source: [`tao/code/tao_expression_tree_mod.f90`]({{ upstream_source }}/t
 
 Not exposed at the top level — import as `pybmad.tao.tao_find_data`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L363)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L364)
 
 ::: pybmad.tao.tao_find_data
     options:
@@ -2955,7 +2955,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_find_plot_region`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L398)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L399)
 
 ::: pybmad.tao.tao_find_plot_region
     options:
@@ -2966,7 +2966,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_find_plots`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L407)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L408)
 
 ::: pybmad.tao.tao_find_plots
     options:
@@ -2977,7 +2977,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_find_var`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L383)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L384)
 
 ::: pybmad.tao.tao_find_var
     options:
@@ -2988,7 +2988,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_fixer`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L418)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L419)
 
 ::: pybmad.tao.tao_fixer
     options:
@@ -2999,7 +2999,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_floor_to_screen`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L423)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L424)
 
 ::: pybmad.tao.tao_floor_to_screen
     options:
@@ -3010,7 +3010,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_floor_to_screen_coords`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L430)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L431)
 
 ::: pybmad.tao.tao_floor_to_screen_coords
     options:
@@ -3043,7 +3043,7 @@ Fortran source: [`tao/code/tao_data_and_eval_mod.f90`]({{ upstream_source }}/tao
 
 Not exposed at the top level — import as `pybmad.tao.tao_get_opt_vars`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L437)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L438)
 
 ::: pybmad.tao.tao_get_opt_vars
     options:
@@ -3120,7 +3120,7 @@ Fortran source: [`tao/code/tao_graph_setup_mod.f90`]({{ upstream_source }}/tao/c
 
 Not exposed at the top level — import as `pybmad.tao.tao_graph_name`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L448)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L449)
 
 ::: pybmad.tao.tao_graph_name
     options:
@@ -3164,7 +3164,7 @@ Fortran source: [`tao/code/tao_graph_setup_mod.f90`]({{ upstream_source }}/tao/c
 
 Not exposed at the top level — import as `pybmad.tao.tao_help`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L456)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L457)
 
 ::: pybmad.tao.tao_help
     options:
@@ -3175,7 +3175,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_init`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L463)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L464)
 
 ::: pybmad.tao.tao_init
     options:
@@ -3252,7 +3252,7 @@ Fortran source: [`tao/code/tao_init_mod.f90`]({{ upstream_source }}/tao/code/tao
 
 Not exposed at the top level — import as `pybmad.tao.tao_init_find_elements`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L468)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L469)
 
 ::: pybmad.tao.tao_init_find_elements
     options:
@@ -3274,7 +3274,7 @@ Fortran source: [`tao/code/tao_init_mod.f90`]({{ upstream_source }}/tao/code/tao
 
 Not exposed at the top level — import as `pybmad.tao.tao_init_lattice`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L478)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L479)
 
 ::: pybmad.tao.tao_init_lattice
     options:
@@ -3285,7 +3285,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_init_plotting`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L484)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L485)
 
 ::: pybmad.tao.tao_init_plotting
     options:
@@ -3307,7 +3307,7 @@ Fortran source: [`tao/code/tao_init_variables_mod.f90`]({{ upstream_source }}/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_inject_beam`.
 
-Fortran source: [`tao/code/tao_lattice_calc_mod.f90`]({{ upstream_source }}/tao/code/tao_lattice_calc_mod.f90#L896)
+Fortran source: [`tao/code/tao_lattice_calc_mod.f90`]({{ upstream_source }}/tao/code/tao_lattice_calc_mod.f90#L921)
 
 ::: pybmad.tao.tao_inject_beam
     options:
@@ -3318,7 +3318,7 @@ Fortran source: [`tao/code/tao_lattice_calc_mod.f90`]({{ upstream_source }}/tao/
 
 Not exposed at the top level — import as `pybmad.tao.tao_inject_particle`.
 
-Fortran source: [`tao/code/tao_lattice_calc_mod.f90`]({{ upstream_source }}/tao/code/tao_lattice_calc_mod.f90#L802)
+Fortran source: [`tao/code/tao_lattice_calc_mod.f90`]({{ upstream_source }}/tao/code/tao_lattice_calc_mod.f90#L827)
 
 ::: pybmad.tao.tao_inject_particle
     options:
@@ -3329,7 +3329,7 @@ Fortran source: [`tao/code/tao_lattice_calc_mod.f90`]({{ upstream_source }}/tao/
 
 Not exposed at the top level — import as `pybmad.tao.tao_is_valid_name`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L489)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L490)
 
 ::: pybmad.tao.tao_is_valid_name
     options:
@@ -3340,7 +3340,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_json_cmd`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L495)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L496)
 
 ::: pybmad.tao.tao_json_cmd
     options:
@@ -3351,7 +3351,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_key_info_to_str`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L501)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L502)
 
 ::: pybmad.tao.tao_key_info_to_str
     options:
@@ -3362,7 +3362,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_lat_bookkeeper`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L509)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L510)
 
 ::: pybmad.tao.tao_lat_bookkeeper
     options:
@@ -3373,7 +3373,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_lat_emit_calc`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L517)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L518)
 
 ::: pybmad.tao.tao_lat_emit_calc
     options:
@@ -3384,7 +3384,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_lat_sigma_calc_needed`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L526)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L527)
 
 ::: pybmad.tao.tao_lat_sigma_calc_needed
     options:
@@ -3417,7 +3417,7 @@ Fortran source: [`tao/code/tao_struct.f90`]({{ upstream_source }}/tao/code/tao_s
 
 Not exposed at the top level — import as `pybmad.tao.tao_lattice_calc`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L533)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L534)
 
 ::: pybmad.tao.tao_lattice_calc
     options:
@@ -3439,7 +3439,7 @@ Fortran source: [`tao/code/tao_struct.f90`]({{ upstream_source }}/tao/code/tao_s
 
 Not exposed at the top level — import as `pybmad.tao.tao_limit_calc`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L539)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L540)
 
 ::: pybmad.tao.tao_limit_calc
     options:
@@ -3461,7 +3461,7 @@ Fortran source: [`tao/code/tao_lm_optimizer_mod.f90`]({{ upstream_source }}/tao/
 
 Not exposed at the top level — import as `pybmad.tao.tao_lmdif_optimizer`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L544)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L545)
 
 ::: pybmad.tao.tao_lmdif_optimizer
     options:
@@ -3483,7 +3483,7 @@ Fortran source: [`tao/code/tao_data_and_eval_mod.f90`]({{ upstream_source }}/tao
 
 Not exposed at the top level — import as `pybmad.tao.tao_locate_all_elements`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L549)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L550)
 
 ::: pybmad.tao.tao_locate_all_elements
     options:
@@ -3494,7 +3494,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_locate_elements`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L558)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L559)
 
 ::: pybmad.tao.tao_locate_elements
     options:
@@ -3505,7 +3505,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_mark_lattice_ele`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L571)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L572)
 
 ::: pybmad.tao.tao_mark_lattice_ele
     options:
@@ -3516,7 +3516,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_merit`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L577)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L578)
 
 ::: pybmad.tao.tao_merit
     options:
@@ -3549,7 +3549,7 @@ Fortran source: [`tao/code/tao_command_mod.f90`]({{ upstream_source }}/tao/code/
 
 Not exposed at the top level — import as `pybmad.tao.tao_one_turn_map_calc_needed`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L584)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L585)
 
 ::: pybmad.tao.tao_one_turn_map_calc_needed
     options:
@@ -3560,7 +3560,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_open_file`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L591)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L592)
 
 ::: pybmad.tao.tao_open_file
     options:
@@ -3571,7 +3571,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_open_scratch_file`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L599)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L600)
 
 ::: pybmad.tao.tao_open_scratch_file
     options:
@@ -3582,7 +3582,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_optimization_status`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L605)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L606)
 
 ::: pybmad.tao.tao_optimization_status
     options:
@@ -3604,7 +3604,7 @@ Fortran source: [`tao/code/tao_wave_mod.f90`]({{ upstream_source }}/tao/code/tao
 
 Not exposed at the top level — import as `pybmad.tao.tao_oreint_building_wall_pt`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L612)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L613)
 
 ::: pybmad.tao.tao_oreint_building_wall_pt
     options:
@@ -3615,7 +3615,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_param_value_at_s`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L646)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L647)
 
 ::: pybmad.tao.tao_param_value_at_s
     options:
@@ -3637,7 +3637,7 @@ Fortran source: [`tao/code/tao_data_and_eval_mod.f90`]({{ upstream_source }}/tao
 
 Not exposed at the top level — import as `pybmad.tao.tao_parse_command_args`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L658)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L659)
 
 ::: pybmad.tao.tao_parse_command_args
     options:
@@ -3648,7 +3648,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_parse_element_param_str`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L665)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L666)
 
 ::: pybmad.tao.tao_parse_element_param_str
     options:
@@ -3670,7 +3670,7 @@ Fortran source: [`tao/code/tao_graph_setup_mod.f90`]({{ upstream_source }}/tao/c
 
 Not exposed at the top level — import as `pybmad.tao.tao_pause_cmd`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L673)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L674)
 
 ::: pybmad.tao.tao_pause_cmd
     options:
@@ -3703,7 +3703,7 @@ Fortran source: [`tao/code/tao_wave_mod.f90`]({{ upstream_source }}/tao/code/tao
 
 Not exposed at the top level — import as `pybmad.tao.tao_pick_universe`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L679)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L680)
 
 ::: pybmad.tao.tao_pick_universe
     options:
@@ -3714,7 +3714,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_pipe_cmd`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L689)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L690)
 
 ::: pybmad.tao.tao_pipe_cmd
     options:
@@ -3725,7 +3725,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_place_cmd`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L695)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L696)
 
 ::: pybmad.tao.tao_place_cmd
     options:
@@ -3736,7 +3736,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_plot_cmd`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L702)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L703)
 
 ::: pybmad.tao.tao_plot_cmd
     options:
@@ -3780,7 +3780,7 @@ Fortran source: [`tao/code/tao_plot_mod.f90`]({{ upstream_source }}/tao/code/tao
 
 Not exposed at the top level — import as `pybmad.tao.tao_plot_setup`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L708)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L709)
 
 ::: pybmad.tao.tao_plot_setup
     options:
@@ -3791,7 +3791,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_plot_struct_transfer`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L712)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L713)
 
 ::: pybmad.tao.tao_plot_struct_transfer
     options:
@@ -3813,7 +3813,7 @@ Fortran source: [`tao/code/tao_plot_mod.f90`]({{ upstream_source }}/tao/code/tao
 
 Not exposed at the top level — import as `pybmad.tao.tao_pointer_to_branches`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L626)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L627)
 
 ::: pybmad.tao.tao_pointer_to_branches
     options:
@@ -3824,7 +3824,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_pointer_to_building_wall_shape`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L718)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L719)
 
 ::: pybmad.tao.tao_pointer_to_building_wall_shape
     options:
@@ -3835,7 +3835,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_pointer_to_datum`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L618)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L619)
 
 ::: pybmad.tao.tao_pointer_to_datum
     options:
@@ -3857,7 +3857,7 @@ Fortran source: [`tao/code/tao_data_and_eval_mod.f90`]({{ upstream_source }}/tao
 
 Not exposed at the top level — import as `pybmad.tao.tao_pointer_to_ele_shape`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L725)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L726)
 
 ::: pybmad.tao.tao_pointer_to_ele_shape
     options:
@@ -3868,7 +3868,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_pointer_to_tao_lat`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L738)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L739)
 
 ::: pybmad.tao.tao_pointer_to_tao_lat
     options:
@@ -3881,8 +3881,8 @@ Not exposed at the top level — import as `pybmad.tao.tao_pointer_to_universe`.
 
 Fortran sources (overloaded):
 
-- `tao_pointer_to_universe_int`: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L1289)
-- `tao_pointer_to_universe_str`: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L1321)
+- `tao_pointer_to_universe_int`: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L1290)
+- `tao_pointer_to_universe_str`: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L1322)
 
 ::: pybmad.tao.tao_pointer_to_universe
     options:
@@ -3893,7 +3893,7 @@ Fortran sources (overloaded):
 
 Not exposed at the top level — import as `pybmad.tao.tao_pointer_to_universes`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L635)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L636)
 
 ::: pybmad.tao.tao_pointer_to_universes
     options:
@@ -3926,7 +3926,7 @@ Fortran source: [`tao/code/tao_init_variables_mod.f90`]({{ upstream_source }}/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_print_command_line_info`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L746)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L747)
 
 ::: pybmad.tao.tao_print_command_line_info
     options:
@@ -3948,7 +3948,7 @@ Fortran source: [`tao/code/tao_top10_mod.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_ptc_normal_form`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L751)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L752)
 
 ::: pybmad.tao.tao_ptc_normal_form
     options:
@@ -3959,7 +3959,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_python_cmd`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L759)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L760)
 
 ::: pybmad.tao.tao_python_cmd
     options:
@@ -3970,7 +3970,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_quiet_set`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L890)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L891)
 
 ::: pybmad.tao.tao_quiet_set
     options:
@@ -3981,7 +3981,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_rad_int_calc_needed`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L765)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L766)
 
 ::: pybmad.tao.tao_rad_int_calc_needed
     options:
@@ -3992,7 +3992,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_re_allocate_expression_info`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L772)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L773)
 
 ::: pybmad.tao.tao_re_allocate_expression_info
     options:
@@ -4025,7 +4025,7 @@ Fortran source: [`tao/code/tao_command_mod.f90`]({{ upstream_source }}/tao/code/
 
 Not exposed at the top level — import as `pybmad.tao.tao_read_cmd`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L790)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L791)
 
 ::: pybmad.tao.tao_read_cmd
     options:
@@ -4036,7 +4036,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_read_phase_space_index`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L796)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L797)
 
 ::: pybmad.tao.tao_read_phase_space_index
     options:
@@ -4058,7 +4058,7 @@ Fortran source: [`tao/code/tao_completion_mod.f90`]({{ upstream_source }}/tao/co
 
 Not exposed at the top level — import as `pybmad.tao.tao_regression_test`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L780)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L781)
 
 ::: pybmad.tao.tao_regression_test
     options:
@@ -4069,7 +4069,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_remove_blank_characters`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L785)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L786)
 
 ::: pybmad.tao.tao_remove_blank_characters
     options:
@@ -4080,7 +4080,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_run_cmd`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L804)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L805)
 
 ::: pybmad.tao.tao_run_cmd
     options:
@@ -4091,7 +4091,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_run_program`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L810)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L811)
 
 ::: pybmad.tao.tao_run_program
     options:
@@ -4102,7 +4102,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_run_python_script`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L816)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L817)
 
 ::: pybmad.tao.tao_run_python_script
     options:
@@ -4135,7 +4135,7 @@ Fortran source: [`tao/code/tao_scale_mod.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_scale_ping_data`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L822)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L823)
 
 ::: pybmad.tao.tao_scale_ping_data
     options:
@@ -4256,7 +4256,7 @@ Fortran source: [`tao/code/tao_set_mod.f90`]({{ upstream_source }}/tao/code/tao_
 
 Not exposed at the top level — import as `pybmad.tao.tao_set_data_useit_opt`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L828)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L829)
 
 ::: pybmad.tao.tao_set_data_useit_opt
     options:
@@ -4311,7 +4311,7 @@ Fortran source: [`tao/code/tao_set_mod.f90`]({{ upstream_source }}/tao/code/tao_
 
 Not exposed at the top level — import as `pybmad.tao.tao_set_flags_for_changed_attribute`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L834)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L835)
 
 ::: pybmad.tao.tao_set_flags_for_changed_attribute
     options:
@@ -4377,7 +4377,7 @@ Fortran source: [`tao/code/tao_set_mod.f90`]({{ upstream_source }}/tao/code/tao_
 
 Not exposed at the top level — import as `pybmad.tao.tao_set_invalid`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L844)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L845)
 
 ::: pybmad.tao.tao_set_invalid
     options:
@@ -4432,7 +4432,7 @@ Fortran source: [`tao/code/tao_set_mod.f90`]({{ upstream_source }}/tao/code/tao_
 
 Not exposed at the top level — import as `pybmad.tao.tao_set_opt_vars`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L865)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L866)
 
 ::: pybmad.tao.tao_set_opt_vars
     options:
@@ -4630,7 +4630,7 @@ Fortran source: [`tao/code/tao_set_mod.f90`]({{ upstream_source }}/tao/code/tao_
 
 Not exposed at the top level — import as `pybmad.tao.tao_set_var_model_value`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L854)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L855)
 
 ::: pybmad.tao.tao_set_var_model_value
     options:
@@ -4641,7 +4641,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_set_var_useit_opt`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L862)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L863)
 
 ::: pybmad.tao.tao_set_var_useit_opt
     options:
@@ -4674,7 +4674,7 @@ Fortran source: [`tao/code/tao_set_mod.f90`]({{ upstream_source }}/tao/code/tao_
 
 Not exposed at the top level — import as `pybmad.tao.tao_setup_key_table`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L872)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L873)
 
 ::: pybmad.tao.tao_setup_key_table
     options:
@@ -4685,7 +4685,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_shape_init`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L937)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L938)
 
 ::: pybmad.tao.tao_shape_init
     options:
@@ -4696,7 +4696,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_show_cmd`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L945)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L946)
 
 ::: pybmad.tao.tao_show_cmd
     options:
@@ -4718,7 +4718,7 @@ Fortran source: [`tao/code/tao_top10_mod.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_show_this`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L957)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L958)
 
 ::: pybmad.tao.tao_show_this
     options:
@@ -4729,7 +4729,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_show_this_capture`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L950)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L951)
 
 ::: pybmad.tao.tao_show_this_capture
     options:
@@ -4740,7 +4740,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_single_mode`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L896)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L897)
 
 ::: pybmad.tao.tao_single_mode
     options:
@@ -4762,7 +4762,7 @@ Fortran source: [`tao/code/tao_lattice_calc_mod.f90`]({{ upstream_source }}/tao/
 
 Not exposed at the top level — import as `pybmad.tao.tao_spin_matrices_calc_needed`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L927)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L928)
 
 ::: pybmad.tao.tao_spin_matrices_calc_needed
     options:
@@ -4773,7 +4773,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_spin_tracking_turn_on`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L934)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L935)
 
 ::: pybmad.tao.tao_spin_tracking_turn_on
     options:
@@ -4784,7 +4784,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_split_component`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L901)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L902)
 
 ::: pybmad.tao.tao_split_component
     options:
@@ -4795,7 +4795,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_srdt_calc_needed`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L877)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L878)
 
 ::: pybmad.tao.tao_srdt_calc_needed
     options:
@@ -4806,7 +4806,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_subin_uni_number`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L965)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L966)
 
 ::: pybmad.tao.tao_subin_uni_number
     options:
@@ -4839,7 +4839,7 @@ Fortran source: [`tao/code/tao_command_names_mod.f90`]({{ upstream_source }}/tao
 
 Not exposed at the top level — import as `pybmad.tao.tao_symbol_import_from_lat`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L884)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L885)
 
 ::: pybmad.tao.tao_symbol_import_from_lat
     options:
@@ -4850,7 +4850,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_taper_cmd`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L973)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L974)
 
 ::: pybmad.tao.tao_taper_cmd
     options:
@@ -4872,7 +4872,7 @@ Fortran source: [`tao/code/tao_change_mod.f90`]({{ upstream_source }}/tao/code/t
 
 Not exposed at the top level — import as `pybmad.tao.tao_to_int`.
 
-Fortran source: [`tao/code/tao_data_and_eval_mod.f90`]({{ upstream_source }}/tao/code/tao_data_and_eval_mod.f90#L1995)
+Fortran source: [`tao/code/tao_data_and_eval_mod.f90`]({{ upstream_source }}/tao/code/tao_data_and_eval_mod.f90#L1999)
 
 ::: pybmad.tao.tao_to_int
     options:
@@ -4894,7 +4894,7 @@ Fortran source: [`tao/code/tao_data_and_eval_mod.f90`]({{ upstream_source }}/tao
 
 Not exposed at the top level — import as `pybmad.tao.tao_to_real`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L979)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L980)
 
 ::: pybmad.tao.tao_to_real
     options:
@@ -4916,7 +4916,7 @@ Fortran source: [`tao/code/tao_top10_mod.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_too_many_particles_lost`.
 
-Fortran source: [`tao/code/tao_lattice_calc_mod.f90`]({{ upstream_source }}/tao/code/tao_lattice_calc_mod.f90#L765)
+Fortran source: [`tao/code/tao_lattice_calc_mod.f90`]({{ upstream_source }}/tao/code/tao_lattice_calc_mod.f90#L790)
 
 ::: pybmad.tao.tao_too_many_particles_lost
     options:
@@ -4949,7 +4949,7 @@ Fortran source: [`tao/code/tao_top10_mod.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_top_level`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L987)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L988)
 
 ::: pybmad.tao.tao_top_level
     options:
@@ -4971,7 +4971,7 @@ Fortran source: [`tao/code/tao_data_and_eval_mod.f90`]({{ upstream_source }}/tao
 
 Not exposed at the top level — import as `pybmad.tao.tao_turn_on_special_calcs_if_needed_for_plotting`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L993)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L994)
 
 ::: pybmad.tao.tao_turn_on_special_calcs_if_needed_for_plotting
     options:
@@ -4993,7 +4993,7 @@ Fortran source: [`tao/code/tao_expression_tree_mod.f90`]({{ upstream_source }}/t
 
 Not exposed at the top level — import as `pybmad.tao.tao_uni_atsign_index`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L1385)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L1386)
 
 ::: pybmad.tao.tao_uni_atsign_index
     options:
@@ -5004,7 +5004,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_universe_index`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L998)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L999)
 
 ::: pybmad.tao.tao_universe_index
     options:
@@ -5015,7 +5015,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_use_data`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L1005)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L1006)
 
 ::: pybmad.tao.tao_use_data
     options:
@@ -5026,7 +5026,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_use_var`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L1011)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L1012)
 
 ::: pybmad.tao.tao_use_var
     options:
@@ -5037,7 +5037,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_user_is_terminating_optimization`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L1017)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L1018)
 
 ::: pybmad.tao.tao_user_is_terminating_optimization
     options:
@@ -5048,7 +5048,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_var1_name`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L1022)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L1023)
 
 ::: pybmad.tao.tao_var1_name
     options:
@@ -5059,7 +5059,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_var_attrib_name`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L1029)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L1030)
 
 ::: pybmad.tao.tao_var_attrib_name
     options:
@@ -5081,7 +5081,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_var_repoint`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L1036)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L1037)
 
 ::: pybmad.tao.tao_var_repoint
     options:
@@ -5092,7 +5092,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_var_show_use`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L1039)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L1040)
 
 ::: pybmad.tao.tao_var_show_use
     options:
@@ -5103,7 +5103,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_var_target_calc`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L1047)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L1048)
 
 ::: pybmad.tao.tao_var_target_calc
     options:
@@ -5114,7 +5114,7 @@ Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_var_useit_plot_calc`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L1052)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L1053)
 
 ::: pybmad.tao.tao_var_useit_plot_calc
     options:
@@ -5180,7 +5180,7 @@ Fortran source: [`tao/code/tao_wave_mod.f90`]({{ upstream_source }}/tao/code/tao
 
 Not exposed at the top level — import as `pybmad.tao.tao_write_cmd`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L1059)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L1060)
 
 ::: pybmad.tao.tao_write_cmd
     options:
@@ -5202,7 +5202,7 @@ Fortran source: [`tao/code/tao_top10_mod.f90`]({{ upstream_source }}/tao/code/ta
 
 Not exposed at the top level — import as `pybmad.tao.tao_x_axis_cmd`.
 
-Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L1064)
+Fortran source: [`tao/code/tao_interface.f90`]({{ upstream_source }}/tao/code/tao_interface.f90#L1065)
 
 ::: pybmad.tao.tao_x_axis_cmd
     options:

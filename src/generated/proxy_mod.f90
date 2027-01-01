@@ -18487,7 +18487,34 @@ contains
     endif
   end subroutine
     
-  ! dispatch: csr_ele_info_struct%real (3 fields)
+  ! dispatch: csr_ele_info_struct%logical (1 fields)
+
+  subroutine csr_ele_info_struct_get_logical(struct_obj_ptr, field_id, value_out) &
+      bind(c, name='csr_ele_info_struct_get_logical')
+    type(c_ptr), intent(in), value :: struct_obj_ptr
+    integer(c_int), intent(in), value :: field_id
+    logical(c_bool), intent(out) :: value_out
+    type(csr_ele_info_struct), pointer :: struct_obj
+    call c_f_pointer(struct_obj_ptr, struct_obj)
+    select case(field_id)
+    case(0); value_out = struct_obj%large_angle
+    end select
+  end subroutine
+
+
+  subroutine csr_ele_info_struct_set_logical(struct_obj_ptr, field_id, value_in) &
+      bind(c, name='csr_ele_info_struct_set_logical')
+    type(c_ptr), intent(in), value :: struct_obj_ptr
+    integer(c_int), intent(in), value :: field_id
+    logical(c_bool), intent(in), value :: value_in
+    type(csr_ele_info_struct), pointer :: struct_obj
+    call c_f_pointer(struct_obj_ptr, struct_obj)
+    select case(field_id)
+    case(0); struct_obj%large_angle = value_in
+    end select
+  end subroutine
+
+  ! dispatch: csr_ele_info_struct%real (5 fields)
 
   subroutine csr_ele_info_struct_get_real(struct_obj_ptr, field_id, value_out) &
       bind(c, name='csr_ele_info_struct_get_real')
@@ -18500,6 +18527,8 @@ contains
     case(0); value_out = struct_obj%theta_chord
     case(1); value_out = struct_obj%L_chord
     case(2); value_out = struct_obj%dL_s
+    case(3); value_out = struct_obj%y_floor1
+    case(4); value_out = struct_obj%theta_end
     end select
   end subroutine
 
@@ -18515,6 +18544,8 @@ contains
     case(0); struct_obj%theta_chord = value_in
     case(1); struct_obj%L_chord = value_in
     case(2); struct_obj%dL_s = value_in
+    case(3); struct_obj%y_floor1 = value_in
+    case(4); struct_obj%theta_end = value_in
     end select
   end subroutine
 
@@ -19285,7 +19316,7 @@ contains
     end select
   end subroutine
 
-  ! dispatch: csr_struct%real (13 fields)
+  ! dispatch: csr_struct%real (14 fields)
 
   subroutine csr_struct_get_real(struct_obj_ptr, field_id, value_out) &
       bind(c, name='csr_struct_get_real')
@@ -19297,17 +19328,18 @@ contains
     select case(field_id)
     case(0); value_out = struct_obj%gamma
     case(1); value_out = struct_obj%gamma2
-    case(2); value_out = struct_obj%rel_mass
-    case(3); value_out = struct_obj%beta
-    case(4); value_out = struct_obj%dz_slice
-    case(5); value_out = struct_obj%ds_track_step
-    case(6); value_out = struct_obj%s_kick
-    case(7); value_out = struct_obj%s_chord_kick
+    case(2); value_out = struct_obj%beta
+    case(3); value_out = struct_obj%dz_slice
+    case(4); value_out = struct_obj%ds_track_step
+    case(5); value_out = struct_obj%s_kick
+    case(6); value_out = struct_obj%s_chord_kick
+    case(7); value_out = struct_obj%dL_s_kick
     case(8); value_out = struct_obj%y_source
     case(9); value_out = struct_obj%kick_factor
-    case(10); value_out = struct_obj%actual_track_step
-    case(11); value_out = struct_obj%x0_bunch
-    case(12); value_out = struct_obj%y0_bunch
+    case(10); value_out = struct_obj%step_factor
+    case(11); value_out = struct_obj%actual_track_step
+    case(12); value_out = struct_obj%x0_bunch
+    case(13); value_out = struct_obj%y0_bunch
     end select
   end subroutine
 
@@ -19322,17 +19354,18 @@ contains
     select case(field_id)
     case(0); struct_obj%gamma = value_in
     case(1); struct_obj%gamma2 = value_in
-    case(2); struct_obj%rel_mass = value_in
-    case(3); struct_obj%beta = value_in
-    case(4); struct_obj%dz_slice = value_in
-    case(5); struct_obj%ds_track_step = value_in
-    case(6); struct_obj%s_kick = value_in
-    case(7); struct_obj%s_chord_kick = value_in
+    case(2); struct_obj%beta = value_in
+    case(3); struct_obj%dz_slice = value_in
+    case(4); struct_obj%ds_track_step = value_in
+    case(5); struct_obj%s_kick = value_in
+    case(6); struct_obj%s_chord_kick = value_in
+    case(7); struct_obj%dL_s_kick = value_in
     case(8); struct_obj%y_source = value_in
     case(9); struct_obj%kick_factor = value_in
-    case(10); struct_obj%actual_track_step = value_in
-    case(11); struct_obj%x0_bunch = value_in
-    case(12); struct_obj%y0_bunch = value_in
+    case(10); struct_obj%step_factor = value_in
+    case(11); struct_obj%actual_track_step = value_in
+    case(12); struct_obj%x0_bunch = value_in
+    case(13); struct_obj%y0_bunch = value_in
     end select
   end subroutine
 

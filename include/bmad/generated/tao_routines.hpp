@@ -651,8 +651,9 @@ extern "C" void fortran_tao_evaluate_element_parameters(
     const char *dflt_source /* 0D_NOT_character in */,
     const char *dflt_component /* 0D_NOT_character in */,
     int *dflt_uni /* 0D_NOT_integer in */,
-    int *eval_point /* 0D_NOT_integer in */,
-    void *info /* 1D_ALLOC_type out */
+    int *dflt_eval_point /* 0D_NOT_integer in */,
+    void *info /* 1D_ALLOC_type out */,
+    bool *drop_slaves /* 0D_NOT_logical in */
 );
 struct TaoEvaluateElementParameters {
   bool err;
@@ -666,7 +667,8 @@ Tao::TaoEvaluateElementParameters tao_evaluate_element_parameters(
     optional_ref<EleStruct> dflt_ele = std::nullopt,
     std::optional<std::string> dflt_component = std::nullopt,
     std::optional<int> dflt_uni = std::nullopt,
-    std::optional<int> eval_point = std::nullopt
+    std::optional<int> dflt_eval_point = std::nullopt,
+    std::optional<bool> drop_slaves = std::nullopt
 );
 extern "C" void fortran_tao_evaluate_expression(
     const char *expression /* 0D_NOT_character in */,
@@ -1554,7 +1556,8 @@ extern "C" void fortran_tao_param_value_routine(
     int *dflt_eval_point /* 0D_NOT_integer in */,
     double *dflt_s_offset /* 0D_NOT_real in */,
     void *dflt_orbit /* 0D_NOT_type inout */,
-    void *datum /* 0D_NOT_type inout */
+    void *datum /* 0D_NOT_type inout */,
+    bool *drop_slaves /* 0D_NOT_logical in */
 );
 void tao_param_value_routine(
     std::string str,
@@ -1573,7 +1576,8 @@ void tao_param_value_routine(
     std::optional<int> dflt_eval_point = std::nullopt,
     std::optional<double> dflt_s_offset = std::nullopt,
     optional_ref<CoordStruct> dflt_orbit = std::nullopt,
-    optional_ref<TaoDataStruct> datum = std::nullopt
+    optional_ref<TaoDataStruct> datum = std::nullopt,
+    std::optional<bool> drop_slaves = std::nullopt
 );
 extern "C" void fortran_tao_parse_command_args(
     bool &error /* 0D_NOT_logical out */,

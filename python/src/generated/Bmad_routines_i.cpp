@@ -34,6 +34,32 @@ i_bin : int
     Bin index.
 
 csr : CsrStruct
+
+Returns
+-------
+err_flag : bool
+    Set True if there is an error. Untouched otherwise.
+)"""
+  );
+  m.def(
+      "i_csr_point",
+      &Bmad::i_csr_point,
+      nb::arg("kick1"),
+      nb::arg("csr"),
+      R"""(Routine to calculate the CSR kick integrand for a given source point (at y = 0).
+Called by I_csr.
+
+Parameters
+----------
+kick1 : CsrKick1Struct
+    Source and kick point info.
+
+csr : CsrStruct
+
+Returns
+-------
+I_point : float
+    CSR kick integrand.
 )"""
   );
   m.def(
@@ -586,7 +612,10 @@ modes : NormalModesStruct, optional
     Normal mode parameters. See above.
 
 print_p0c_shift_warning : bool, optional
-    Default is True. See hdf5_read_beam doc. Only used when reading hdf5 file.
+    Default is True. See hdf5_read_beam doc. Only used when reading a hdf5 file.
+
+conserve_momentum : bool, optional
+    Default is True. See hdf5_read_beam doc. Only used when reading a hdf5 file.
 
 Returns
 -------
@@ -725,6 +754,9 @@ modes : NormalModesStruct, optional
     Normal mode parameters. See above.
 
 print_p0c_shift_warning : bool, optional
+    Default is True. See hdf5_read_beam doc. Only used when reading hdf5 file.
+
+conserve_momentum : bool, optional
     Default is True. See hdf5_read_beam doc. Only used when reading hdf5 file.
 
 Returns

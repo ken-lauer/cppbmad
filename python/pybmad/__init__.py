@@ -2,7 +2,7 @@
 from __future__ import annotations
 import sys as _sys
 
-__version__ = "20261217.0"
+__version__ = "20270101.0"
 
 # Globals
 from ._pybmad import get_bmad_com
@@ -1069,6 +1069,7 @@ hwang_bend_edge_kick = bmad.hwang_bend_edge_kick
 i_bessel = simutils.i_bessel
 i_bessel_extended = simutils.i_bessel_extended
 i_csr = bmad.i_csr
+i_csr_point = bmad.i_csr_point
 ibs1 = bmad.ibs1
 ibs_blowup1turn = bmad.ibs_blowup1turn
 ibs_delta_calc = bmad.ibs_delta_calc
@@ -1760,6 +1761,8 @@ type_taylors = bmad.type_taylors
 type_this_file = simutils.type_this_file
 type_twiss = bmad.type_twiss
 upcase_string = simutils.upcase_string
+update_beta_after_energy_kicks = bmad.update_beta_after_energy_kicks
+update_beta_after_pz_kick = bmad.update_beta_after_pz_kick
 update_ele_from_fibre = bmad.update_ele_from_fibre
 update_fibre_from_ele = bmad.update_fibre_from_ele
 update_floor_angles = bmad.update_floor_angles
@@ -4015,6 +4018,7 @@ __all__ = [
     "i_bessel",
     "i_bessel_extended",
     "i_csr",
+    "i_csr_point",
     "ibs1",
     "ibs_blowup1turn",
     "ibs_delta_calc",
@@ -4706,6 +4710,8 @@ __all__ = [
     "type_this_file",
     "type_twiss",
     "upcase_string",
+    "update_beta_after_energy_kicks",
+    "update_beta_after_pz_kick",
     "update_ele_from_fibre",
     "update_fibre_from_ele",
     "update_floor_angles",

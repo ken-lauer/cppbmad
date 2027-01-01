@@ -2051,13 +2051,15 @@ extern "C" bool fortran_dspline_len(
     double &s_chord1 /* 0D_NOT_real in */,
     void *spline /* 0D_NOT_type in */,
     double *dtheta_ref /* 0D_NOT_real in */,
+    double *dlen0 /* 0D_NOT_real in */,
     double &dlen /* 0D_NOT_real out */
 );
 double dspline_len(
     double s_chord0,
     double s_chord1,
     SplineStruct &spline,
-    std::optional<double> dtheta_ref = std::nullopt
+    std::optional<double> dtheta_ref = std::nullopt,
+    std::optional<double> dlen0 = std::nullopt
 );
 
 // Skipped unusable routine dxds_func:
@@ -3969,9 +3971,16 @@ void hwang_bend_edge_kick(
 extern "C" void fortran_i_csr(
     void *kick1 /* 0D_NOT_type inout */,
     int &i_bin /* 0D_NOT_integer in */,
-    void *csr /* 0D_NOT_type in */
+    void *csr /* 0D_NOT_type in */,
+    bool &err_flag /* 0D_NOT_logical out */
 );
-void i_csr(CsrKick1Struct &kick1, int i_bin, CsrStruct &csr);
+bool i_csr(CsrKick1Struct &kick1, int i_bin, CsrStruct &csr);
+extern "C" bool fortran_i_csr_point(
+    void *kick1 /* 0D_NOT_type in */,
+    void *csr /* 0D_NOT_type in */,
+    double &I_point /* 0D_NOT_real out */
+);
+double i_csr_point(CsrKick1Struct &kick1, CsrStruct &csr);
 extern "C" void fortran_ibs1(
     void *lat /* 0D_NOT_type inout */,
     void *ibs_sim_params /* 0D_NOT_type inout */,
@@ -7828,10 +7837,12 @@ extern "C" bool fortran_s_source_calc(
     void *csr /* 0D_NOT_type in */,
     bool &err_flag /* 0D_NOT_logical out */,
     Bmad::array_descriptor_t &dr_match /* 1D_NOT_real inout */,
+    bool &source_ahead /* 0D_NOT_logical out */,
     double &s_source /* 0D_NOT_real out */
 );
 struct SSourceCalc {
   bool err_flag;
+  bool source_ahead;
   double s_source;
 };
 Bmad::SSourceCalc
@@ -10440,6 +10451,16 @@ int type_twiss(
 
 // Skipped unusable routine unlink_wall3d:
 // - Routine in configuration skip list
+extern "C" void fortran_update_beta_after_energy_kicks(
+    void *bunch /* 0D_NOT_type inout */,
+    Bmad::array_descriptor_t &pz_old /* 1D_NOT_real in */
+);
+void update_beta_after_energy_kicks(BunchStruct &bunch, FArray1D<Real> &pz_old);
+extern "C" void fortran_update_beta_after_pz_kick(
+    void *orbit /* 0D_NOT_type inout */,
+    double &pz_old /* 0D_NOT_real in */
+);
+void update_beta_after_pz_kick(CoordStruct &orbit, double pz_old);
 extern "C" void fortran_update_ele_from_fibre(void *ele /* 0D_NOT_type inout */);
 void update_ele_from_fibre(EleStruct &ele);
 extern "C" void fortran_update_fibre_from_ele(

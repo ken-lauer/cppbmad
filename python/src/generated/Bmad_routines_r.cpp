@@ -560,8 +560,7 @@ If non_zero, the following components of beam_init are used to rescale the beam:
     %n_particle
     %charge_tot
 
-If the beam file has '.h5' or '.hdf5' suffix then the file is taken to be an HDF5 file.
-Otherwise the file is assumed to be ASCII.
+This routine only reads ASCII files. Use read_beam_file to read either ASCII or HDF5 files.
 
 Parameters
 ----------
@@ -642,7 +641,10 @@ ele : EleStruct, optional
     Element with reference energy, etc.
 
 print_mom_shift_warning : bool, optional
-    Default is True. See hdf5_read_beam doc. Only used when reading hdf5 file.
+    Default is True. See hdf5_read_beam doc. Only used when reading a hdf5 file.
+
+conserve_momentum : bool, optional
+    Default is True. See hdf5_read_beam doc. Only used when reading a hdf5 file.
 
 Returns
 -------

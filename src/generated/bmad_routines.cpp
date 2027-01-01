@@ -3439,7 +3439,8 @@ double Bmad::dspline_len(
     double s_chord0,
     double s_chord1,
     SplineStruct &spline,
-    std::optional<double> dtheta_ref
+    std::optional<double> dtheta_ref,
+    std::optional<double> dlen0
 ) {
   double dtheta_ref_lvalue;
   auto *_dtheta_ref{&dtheta_ref_lvalue};
@@ -3448,11 +3449,19 @@ double Bmad::dspline_len(
   } else {
     _dtheta_ref = nullptr;
   }
+  double dlen0_lvalue;
+  auto *_dlen0{&dlen0_lvalue};
+  if (dlen0.has_value()) {
+    dlen0_lvalue = dlen0.value();
+  } else {
+    _dlen0 = nullptr;
+  }
   double _dlen{};
   fortran_dspline_len(/* double& */ s_chord0,
                       /* double& */ s_chord1,
                       /* void* */ spline.get_fortran_ptr(),
                       /* double* */ _dtheta_ref,
+                      /* double* */ _dlen0,
                       /* double& */ _dlen);
   return _dlen;
 }
@@ -6224,10 +6233,20 @@ void Bmad::hwang_bend_edge_kick(
   if (mat6.has_value())
     vec_to_matrix(_mat6_vec, mat6.value());
 }
-void Bmad::i_csr(CsrKick1Struct &kick1, int i_bin, CsrStruct &csr) {
+bool Bmad::i_csr(CsrKick1Struct &kick1, int i_bin, CsrStruct &csr) {
+  bool _err_flag{};
   fortran_i_csr(/* void* */ kick1.get_fortran_ptr(),
                 /* int& */ i_bin,
-                /* void* */ csr.get_fortran_ptr());
+                /* void* */ csr.get_fortran_ptr(),
+                /* bool& */ _err_flag);
+  return _err_flag;
+}
+double Bmad::i_csr_point(CsrKick1Struct &kick1, CsrStruct &csr) {
+  double _I_point{};
+  fortran_i_csr_point(/* void* */ kick1.get_fortran_ptr(),
+                      /* void* */ csr.get_fortran_ptr(),
+                      /* double& */ _I_point);
+  return _I_point;
 }
 void Bmad::ibs1(
     LatStruct &lat,
@@ -12690,13 +12709,15 @@ Bmad::s_source_calc(CsrKick1Struct &kick1, CsrStruct &csr, FixedArray1D<Real, 3>
   _dr_match_desc.rank = 1;
   _dr_match_desc.data_ptr = dr_match.data();
   _dr_match_desc.dims[0] = dr_match.size();
+  bool _source_ahead{};
   double _s_source{};
   fortran_s_source_calc(/* void* */ kick1.get_fortran_ptr(),
                         /* void* */ csr.get_fortran_ptr(),
                         /* bool& */ _err_flag,
                         /* Bmad::array_descriptor_t& */ _dr_match_desc,
+                        /* bool& */ _source_ahead,
                         /* double& */ _s_source);
-  return SSourceCalc{_err_flag, _s_source};
+  return SSourceCalc{_err_flag, _source_ahead, _s_source};
 }
 void Bmad::sad_mult_hard_bend_edge_kick(
     EleStruct &ele,
@@ -17781,6 +17802,18 @@ int Bmad::type_twiss(
                      /* void* */ _lines,
                      /* int& */ _n_lines);
   return _n_lines;
+}
+void Bmad::update_beta_after_energy_kicks(BunchStruct &bunch, FArray1D<Real> &pz_old) {
+  // pz_old: in NOT (CppWrapperGeneralArgumentArray) ([':'])
+  Bmad::array_descriptor_t _pz_old_desc;
+  _pz_old_desc.rank = 1;
+  _pz_old_desc.data_ptr = pz_old.data();
+  _pz_old_desc.dims[0] = pz_old.size();
+  fortran_update_beta_after_energy_kicks(/* void* */ bunch.get_fortran_ptr(),
+                                         /* Bmad::array_descriptor_t& */ _pz_old_desc);
+}
+void Bmad::update_beta_after_pz_kick(CoordStruct &orbit, double pz_old) {
+  fortran_update_beta_after_pz_kick(/* void* */ orbit.get_fortran_ptr(), /* double& */ pz_old);
 }
 void Bmad::update_ele_from_fibre(EleStruct &ele) {
   fortran_update_ele_from_fibre(/* void* */ ele.get_fortran_ptr());
