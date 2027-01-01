@@ -1854,7 +1854,8 @@ value : float
          EleStruct *dflt_ele,
          std::optional<std::string> dflt_component,
          std::optional<int> dflt_uni,
-         std::optional<int> eval_point) {
+         std::optional<int> dflt_eval_point,
+         std::optional<bool> drop_slaves) {
         auto fn = static_cast<Tao::TaoEvaluateElementParameters (*)(
             std::string,
             bool,
@@ -1862,7 +1863,8 @@ value : float
             optional_ref<EleStruct>,
             std::optional<std::string>,
             std::optional<int>,
-            std::optional<int>
+            std::optional<int>,
+            std::optional<bool>
         )>(&Tao::tao_evaluate_element_parameters);
         return fn(
             param_name,
@@ -1871,7 +1873,8 @@ value : float
             ptr_to_opt_ref(dflt_ele),
             dflt_component,
             dflt_uni,
-            eval_point
+            dflt_eval_point,
+            drop_slaves
         );
       },
       nb::arg("param_name"),
@@ -1880,7 +1883,8 @@ value : float
       nb::arg("dflt_ele") = nb::none(),
       nb::arg("dflt_component") = nb::none(),
       nb::arg("dflt_uni") = nb::none(),
-      nb::arg("eval_point") = nb::none(),
+      nb::arg("dflt_eval_point") = nb::none(),
+      nb::arg("drop_slaves") = nb::none(),
       R"""(Wrapper for Fortran routine tao_evaluate_element_parameters
 
 Parameters
@@ -1903,7 +1907,11 @@ dflt_component : str, optional
 dflt_uni : int, optional
     Default universe to use.
 
-eval_point : int, optional
+dflt_eval_point : int, optional
+    Evaluation point: anchor_beginning$, anchor_center$, or anchor_end$.
+
+drop_slaves : bool, optional
+    Drop slaves whose lord is also matched? Default is False. See above.
 
 Returns
 -------
@@ -4421,7 +4429,8 @@ bad_datum : bool, optional
          std::optional<int> dflt_eval_point,
          std::optional<double> dflt_s_offset,
          CoordStruct *dflt_orbit,
-         TaoDataStruct *datum) {
+         TaoDataStruct *datum,
+         std::optional<bool> drop_slaves) {
         auto fn = static_cast<void (*)(
             std::string,
             bool,
@@ -4439,7 +4448,8 @@ bad_datum : bool, optional
             std::optional<int>,
             std::optional<double>,
             optional_ref<CoordStruct>,
-            optional_ref<TaoDataStruct>
+            optional_ref<TaoDataStruct>,
+            std::optional<bool>
         )>(&Tao::tao_param_value_routine);
         return fn(
             str,
@@ -4458,7 +4468,8 @@ bad_datum : bool, optional
             dflt_eval_point,
             dflt_s_offset,
             ptr_to_opt_ref(dflt_orbit),
-            ptr_to_opt_ref(datum)
+            ptr_to_opt_ref(datum),
+            drop_slaves
         );
       },
       nb::arg("str"),
@@ -4478,6 +4489,7 @@ bad_datum : bool, optional
       nb::arg("dflt_s_offset") = nb::none(),
       nb::arg("dflt_orbit") = nb::none(),
       nb::arg("datum") = nb::none(),
+      nb::arg("drop_slaves") = nb::none(),
       R"""(Wrapper for Fortran routine tao_param_value_routine
 
 Parameters
@@ -4515,6 +4527,8 @@ dflt_s_offset : float, optional
 dflt_orbit : CoordStruct, optional
 
 datum : TaoDataStruct, optional
+
+drop_slaves : bool, optional
 )"""
   );
   m.def(

@@ -78,6 +78,10 @@ lat : LatStruct
       nb::arg("eleinfo"),
       R"""(Routine to calculate s_chord given s_ref.
 
+For a bend, s_chord is the chord coordinate where the centroid spline crosses the plane that is
+normal to the reference orbit at s_ref. This is solved for using Newton's method.
+If Newton's method fails, a warning is issued and the linear estimate s_ref * L_chord / L_element is used.
+
 Parameters
 ----------
 s_ref : float
@@ -94,14 +98,17 @@ s_chord : float
   );
   nb::class_<Bmad::SSourceCalc>(m, "SSourceCalc", "s_source_calc return type")
       .def_ro("err_flag", &Bmad::SSourceCalc::err_flag)
+      .def_ro("source_ahead", &Bmad::SSourceCalc::source_ahead)
       .def_ro("s_source", &Bmad::SSourceCalc::s_source)
-      .def("__len__", [](const Bmad::SSourceCalc &) { return 2; })
+      .def("__len__", [](const Bmad::SSourceCalc &) { return 3; })
       .def("__getitem__", [](const Bmad::SSourceCalc &s, int i) -> nb::object {
         if (i < 0)
-          i += 2;
+          i += 3;
         if (i == 0)
           return nb::cast(s.err_flag);
         if (i == 1)
+          return nb::cast(s.source_ahead);
+        if (i == 2)
           return nb::cast(s.s_source);
         throw nb::index_error();
       });
@@ -129,6 +136,13 @@ err_flag : bool
 
 s_source : float
     source s-position.
+
+source_ahead : bool, optional
+    Set True if the source point is to be ignored. This is the case if the source point is ahead of the kick
+    point and outside of the kick element for CSR (csr.y_source = 0). For image charges this is the case if
+    the source point is beyond the downstream elements where csr.eleinfo has been computed, beyond a
+    floor_shift element, or beyond where the centroid is lost. In this case the source point is not computed
+    and kick1 does not hold a valid source geometry.
 )"""
   );
   m.def(

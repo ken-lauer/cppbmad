@@ -4020,6 +4020,30 @@ double CsrEleInfoStruct::dL_s() const {
 void CsrEleInfoStruct::set_dL_s(double value) {
   csr_ele_info_struct_set_real(fortran_ptr_, 2, value);
 }
+double CsrEleInfoStruct::y_floor1() const {
+  double value;
+  csr_ele_info_struct_get_real(fortran_ptr_, 3, &value);
+  return value;
+}
+void CsrEleInfoStruct::set_y_floor1(double value) {
+  csr_ele_info_struct_set_real(fortran_ptr_, 3, value);
+}
+double CsrEleInfoStruct::theta_end() const {
+  double value;
+  csr_ele_info_struct_get_real(fortran_ptr_, 4, &value);
+  return value;
+}
+void CsrEleInfoStruct::set_theta_end(double value) {
+  csr_ele_info_struct_set_real(fortran_ptr_, 4, value);
+}
+bool CsrEleInfoStruct::large_angle() const {
+  bool value;
+  csr_ele_info_struct_get_logical(fortran_ptr_, 0, &value);
+  return value;
+}
+void CsrEleInfoStruct::set_large_angle(bool value) {
+  csr_ele_info_struct_set_logical(fortran_ptr_, 0, value);
+}
 double CsrKick1Struct::I_csr() const {
   double value;
   csr_kick1_struct_get_real(fortran_ptr_, 0, &value);
@@ -4144,42 +4168,42 @@ double CsrStruct::gamma2() const {
   return value;
 }
 void CsrStruct::set_gamma2(double value) { csr_struct_set_real(fortran_ptr_, 1, value); }
-double CsrStruct::rel_mass() const {
+double CsrStruct::beta() const {
   double value;
   csr_struct_get_real(fortran_ptr_, 2, &value);
   return value;
 }
-void CsrStruct::set_rel_mass(double value) { csr_struct_set_real(fortran_ptr_, 2, value); }
-double CsrStruct::beta() const {
+void CsrStruct::set_beta(double value) { csr_struct_set_real(fortran_ptr_, 2, value); }
+double CsrStruct::dz_slice() const {
   double value;
   csr_struct_get_real(fortran_ptr_, 3, &value);
   return value;
 }
-void CsrStruct::set_beta(double value) { csr_struct_set_real(fortran_ptr_, 3, value); }
-double CsrStruct::dz_slice() const {
+void CsrStruct::set_dz_slice(double value) { csr_struct_set_real(fortran_ptr_, 3, value); }
+double CsrStruct::ds_track_step() const {
   double value;
   csr_struct_get_real(fortran_ptr_, 4, &value);
   return value;
 }
-void CsrStruct::set_dz_slice(double value) { csr_struct_set_real(fortran_ptr_, 4, value); }
-double CsrStruct::ds_track_step() const {
+void CsrStruct::set_ds_track_step(double value) { csr_struct_set_real(fortran_ptr_, 4, value); }
+double CsrStruct::s_kick() const {
   double value;
   csr_struct_get_real(fortran_ptr_, 5, &value);
   return value;
 }
-void CsrStruct::set_ds_track_step(double value) { csr_struct_set_real(fortran_ptr_, 5, value); }
-double CsrStruct::s_kick() const {
+void CsrStruct::set_s_kick(double value) { csr_struct_set_real(fortran_ptr_, 5, value); }
+double CsrStruct::s_chord_kick() const {
   double value;
   csr_struct_get_real(fortran_ptr_, 6, &value);
   return value;
 }
-void CsrStruct::set_s_kick(double value) { csr_struct_set_real(fortran_ptr_, 6, value); }
-double CsrStruct::s_chord_kick() const {
+void CsrStruct::set_s_chord_kick(double value) { csr_struct_set_real(fortran_ptr_, 6, value); }
+double CsrStruct::dL_s_kick() const {
   double value;
   csr_struct_get_real(fortran_ptr_, 7, &value);
   return value;
 }
-void CsrStruct::set_s_chord_kick(double value) { csr_struct_set_real(fortran_ptr_, 7, value); }
+void CsrStruct::set_dL_s_kick(double value) { csr_struct_set_real(fortran_ptr_, 7, value); }
 double CsrStruct::y_source() const {
   double value;
   csr_struct_get_real(fortran_ptr_, 8, &value);
@@ -4192,26 +4216,32 @@ double CsrStruct::kick_factor() const {
   return value;
 }
 void CsrStruct::set_kick_factor(double value) { csr_struct_set_real(fortran_ptr_, 9, value); }
-double CsrStruct::actual_track_step() const {
+double CsrStruct::step_factor() const {
   double value;
   csr_struct_get_real(fortran_ptr_, 10, &value);
   return value;
 }
-void CsrStruct::set_actual_track_step(double value) {
-  csr_struct_set_real(fortran_ptr_, 10, value);
-}
-double CsrStruct::x0_bunch() const {
+void CsrStruct::set_step_factor(double value) { csr_struct_set_real(fortran_ptr_, 10, value); }
+double CsrStruct::actual_track_step() const {
   double value;
   csr_struct_get_real(fortran_ptr_, 11, &value);
   return value;
 }
-void CsrStruct::set_x0_bunch(double value) { csr_struct_set_real(fortran_ptr_, 11, value); }
-double CsrStruct::y0_bunch() const {
+void CsrStruct::set_actual_track_step(double value) {
+  csr_struct_set_real(fortran_ptr_, 11, value);
+}
+double CsrStruct::x0_bunch() const {
   double value;
   csr_struct_get_real(fortran_ptr_, 12, &value);
   return value;
 }
-void CsrStruct::set_y0_bunch(double value) { csr_struct_set_real(fortran_ptr_, 12, value); }
+void CsrStruct::set_x0_bunch(double value) { csr_struct_set_real(fortran_ptr_, 12, value); }
+double CsrStruct::y0_bunch() const {
+  double value;
+  csr_struct_get_real(fortran_ptr_, 13, &value);
+  return value;
+}
+void CsrStruct::set_y0_bunch(double value) { csr_struct_set_real(fortran_ptr_, 13, value); }
 FloorPositionStruct CsrStruct::floor_k() const {
   void *ptr;
   csr_struct_get_floor_k(fortran_ptr_, &ptr);

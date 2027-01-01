@@ -1038,6 +1038,7 @@
 | [`i_bessel`](sim_utils.md#i_bessel) | Routine | [Sim Utils](sim_utils.md) |
 | [`i_bessel_extended`](sim_utils.md#i_bessel_extended) | Routine | [Sim Utils](sim_utils.md) |
 | [`i_csr`](bmad.md#i_csr) | Routine | [Bmad](bmad.md) |
+| [`i_csr_point`](bmad.md#i_csr_point) | Routine | [Bmad](bmad.md) |
 | [`ibs1`](bmad.md#ibs1) | Routine | [Bmad](bmad.md) |
 | [`ibs_blowup1turn`](bmad.md#ibs_blowup1turn) | Routine | [Bmad](bmad.md) |
 | [`ibs_delta_calc`](bmad.md#ibs_delta_calc) | Routine | [Bmad](bmad.md) |
@@ -2709,6 +2710,8 @@
 | `UNSTABLE_A` | Enum | [Enums](enums.md) |
 | `UNSTABLE_B` | Enum | [Enums](enums.md) |
 | [`upcase_string`](sim_utils.md#upcase_string) | Routine | [Sim Utils](sim_utils.md) |
+| [`update_beta_after_energy_kicks`](bmad.md#update_beta_after_energy_kicks) | Routine | [Bmad](bmad.md) |
+| [`update_beta_after_pz_kick`](bmad.md#update_beta_after_pz_kick) | Routine | [Bmad](bmad.md) |
 | [`update_ele_from_fibre`](bmad.md#update_ele_from_fibre) | Routine | [Bmad](bmad.md) |
 | [`update_fibre_from_ele`](bmad.md#update_fibre_from_ele) | Routine | [Bmad](bmad.md) |
 | [`update_floor_angles`](bmad.md#update_floor_angles) | Routine | [Bmad](bmad.md) |

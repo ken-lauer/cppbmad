@@ -111,10 +111,11 @@ use bmad_routine_interface, only: absolute_time_tracking, ac_kicker_amp, &
     transfer_mat_from_twiss, transfer_matrix_calc, transfer_twiss, transfer_wake, &
     twiss1_propagate, twiss_and_track_from_s_to_s, twiss_and_track_intra_ele, twiss_at_element, &
     twiss_at_start, twiss_from_tracking, twiss_propagate1, twiss_propagate_all, &
-    twiss_to_1_turn_mat, type_coord, type_ele, type_taylors, type_twiss, update_fibre_from_ele, &
-    update_floor_angles, valid_field_calc, valid_fringe_type, valid_mat6_calc_method, &
-    valid_spin_tracking_method, valid_tracking_method, value_of_attribute, vec_to_polar, &
-    vec_to_spinor, w_mat_for_bend_angle, w_mat_for_tilt, w_mat_for_x_pitch, w_mat_for_y_pitch, &
+    twiss_to_1_turn_mat, type_coord, type_ele, type_taylors, type_twiss, &
+    update_beta_after_pz_kick, update_fibre_from_ele, update_floor_angles, valid_field_calc, &
+    valid_fringe_type, valid_mat6_calc_method, valid_spin_tracking_method, &
+    valid_tracking_method, value_of_attribute, vec_to_polar, vec_to_spinor, &
+    w_mat_for_bend_angle, w_mat_for_tilt, w_mat_for_x_pitch, w_mat_for_y_pitch, &
     write_beam_floor_positions, write_bmad_lattice_file, write_digested_bmad_file, &
     write_lattice_elegant_format, write_lattice_foreign_format, write_lattice_mad_format, &
     write_lattice_pals_format, write_lattice_sad_format, write_lattice_scibmad_format, &
@@ -159,7 +160,7 @@ use bookkeeper_mod, only: aperture_bookkeeper, compute_slave_coupler, makeup_con
     makeup_group_lord, makeup_multipass_slave, makeup_super_slave, makeup_super_slave1
 
 use csr_and_space_charge_mod, only: apply_fft_3d_kicks, csr_and_sc_apply_kicks, csr_bin_kicks, &
-    csr_bin_particles, ddz_calc_csr, dspline_len, i_csr, image_charge_kick_calc, &
+    csr_bin_particles, ddz_calc_csr, dspline_len, i_csr, i_csr_point, image_charge_kick_calc, &
     lsc_kick_params_calc, s_ref_to_s_chord, s_source_calc, track1_bunch_csr, track1_bunch_csr3d
 
 use ptc_interface_mod, only: apply_patch_to_ptc_fibre, beambeam_fibre_setup, &
@@ -334,7 +335,7 @@ use binary_parser_mod, only: open_binary_file, read_binary_cartesian_map, &
 
 use wake_mod, only: order_particles_in_z, randomize_lr_wake_frequencies, &
     sr_longitudinal_wake_particle, sr_transverse_wake_particle, sr_z_long_wake, track1_lr_wake, &
-    track1_sr_wake, zero_lr_wakes_in_lat
+    track1_sr_wake, update_beta_after_energy_kicks, zero_lr_wakes_in_lat
 
 use parser_set_attribute_mod, only: parser_set_attribute
 
@@ -8251,7 +8252,7 @@ subroutine fortran_drift_particle_to_t (p, t, branch) bind(c)
   call drift_particle_to_t(f_p, f_t, f_branch)
 
 end subroutine
-subroutine fortran_dspline_len (s_chord0, s_chord1, spline, dtheta_ref, dlen) bind(c)
+subroutine fortran_dspline_len (s_chord0, s_chord1, spline, dtheta_ref, dlen0, dlen) bind(c)
 
   use array_desc_mod
   use spline_mod, only: spline_struct
@@ -8266,6 +8267,9 @@ subroutine fortran_dspline_len (s_chord0, s_chord1, spline, dtheta_ref, dlen) bi
   type(c_ptr), intent(in), value :: dtheta_ref  ! 0D_NOT_real
   real(c_double) :: f_dtheta_ref
   real(c_double), pointer :: f_dtheta_ref_ptr
+  type(c_ptr), intent(in), value :: dlen0  ! 0D_NOT_real
+  real(c_double) :: f_dlen0
+  real(c_double), pointer :: f_dlen0_ptr
   ! ** Out parameters **
   type(c_ptr), intent(in), value :: dlen  ! 0D_NOT_real
   real(rp) :: f_dlen
@@ -8284,7 +8288,13 @@ subroutine fortran_dspline_len (s_chord0, s_chord1, spline, dtheta_ref, dlen) bi
   else
     f_dtheta_ref_ptr => null()
   endif
-  f_dlen = dspline_len(f_s_chord0, f_s_chord1, f_spline, f_dtheta_ref_ptr)
+  ! in: f_dlen0 0D_NOT_real
+  if (c_associated(dlen0)) then
+    call c_f_pointer(dlen0, f_dlen0_ptr)
+  else
+    f_dlen0_ptr => null()
+  endif
+  f_dlen = dspline_len(f_s_chord0, f_s_chord1, f_spline, f_dtheta_ref_ptr, f_dlen0_ptr)
 
   ! out: f_dlen 0D_NOT_real
   call c_f_pointer(dlen, f_dlen_ptr)
@@ -15694,7 +15704,7 @@ subroutine fortran_hwang_bend_edge_kick (ele, param, particle_at, orb, mat6, mak
       f_make_matrix_native_ptr)
 
 end subroutine
-subroutine fortran_i_csr (kick1, i_bin, csr) bind(c)
+subroutine fortran_i_csr (kick1, i_bin, csr, err_flag) bind(c)
 
   use array_desc_mod
   use csr_and_space_charge_mod, only: csr_kick1_struct, csr_struct
@@ -15704,20 +15714,62 @@ subroutine fortran_i_csr (kick1, i_bin, csr) bind(c)
   integer :: f_i_bin
   type(c_ptr), value :: csr  ! 0D_NOT_type
   type(csr_struct), pointer :: f_csr
+  ! ** Out parameters **
+  type(c_ptr), intent(in), value :: err_flag  ! 0D_NOT_logical
+  logical :: f_err_flag
+  logical(c_bool), pointer :: f_err_flag_ptr
   ! ** Inout parameters **
   type(c_ptr), value :: kick1  ! 0D_NOT_type
   type(csr_kick1_struct), pointer :: f_kick1
   ! ** End of parameters **
   ! inout: f_kick1 0D_NOT_type
-  if (.not. c_associated(kick1)) return
+  if (.not. c_associated(kick1)) then
+    call c_f_pointer(err_flag, f_err_flag_ptr)
+    f_err_flag_ptr = .true.
+    return
+  endif
   call c_f_pointer(kick1, f_kick1)
   ! in: f_i_bin 0D_NOT_integer
   f_i_bin = i_bin
   ! in: f_csr 0D_NOT_type
+  if (.not. c_associated(csr)) then
+    call c_f_pointer(err_flag, f_err_flag_ptr)
+    f_err_flag_ptr = .true.
+    return
+  endif
+  call c_f_pointer(csr, f_csr)
+  call i_csr(f_kick1, f_i_bin, f_csr, f_err_flag)
+
+  ! out: f_err_flag 0D_NOT_logical
+  call c_f_pointer(err_flag, f_err_flag_ptr)
+  f_err_flag_ptr = f_err_flag
+end subroutine
+subroutine fortran_i_csr_point (kick1, csr, I_point) bind(c)
+
+  use array_desc_mod
+  use csr_and_space_charge_mod, only: csr_kick1_struct, csr_struct
+  implicit none
+  ! ** In parameters **
+  type(c_ptr), value :: kick1  ! 0D_NOT_type
+  type(csr_kick1_struct), pointer :: f_kick1
+  type(c_ptr), value :: csr  ! 0D_NOT_type
+  type(csr_struct), pointer :: f_csr
+  ! ** Out parameters **
+  type(c_ptr), intent(in), value :: I_point  ! 0D_NOT_real
+  real(rp) :: f_I_point
+  real(c_double), pointer :: f_I_point_ptr
+  ! ** End of parameters **
+  ! in: f_kick1 0D_NOT_type
+  if (.not. c_associated(kick1)) return
+  call c_f_pointer(kick1, f_kick1)
+  ! in: f_csr 0D_NOT_type
   if (.not. c_associated(csr)) return
   call c_f_pointer(csr, f_csr)
-  call i_csr(f_kick1, f_i_bin, f_csr)
+  f_I_point = i_csr_point(f_kick1, f_csr)
 
+  ! out: f_I_point 0D_NOT_real
+  call c_f_pointer(I_point, f_I_point_ptr)
+  f_I_point_ptr = f_I_point
 end subroutine
 subroutine fortran_ibs1 (lat, ibs_sim_params, rates, i, s) bind(c)
 
@@ -30455,7 +30507,8 @@ subroutine fortran_s_ref_to_s_chord (s_ref, eleinfo, s_chord) bind(c)
   call c_f_pointer(s_chord, f_s_chord_ptr)
   f_s_chord_ptr = f_s_chord
 end subroutine
-subroutine fortran_s_source_calc (kick1, csr, err_flag, dr_match, s_source) bind(c)
+subroutine fortran_s_source_calc (kick1, csr, err_flag, dr_match, source_ahead, s_source) &
+    bind(c)
 
   use array_desc_mod
   use csr_and_space_charge_mod, only: csr_kick1_struct, csr_struct
@@ -30467,6 +30520,9 @@ subroutine fortran_s_source_calc (kick1, csr, err_flag, dr_match, s_source) bind
   type(c_ptr), intent(in), value :: err_flag  ! 0D_NOT_logical
   logical :: f_err_flag
   logical(c_bool), pointer :: f_err_flag_ptr
+  type(c_ptr), intent(in), value :: source_ahead  ! 0D_NOT_logical
+  logical :: f_source_ahead
+  logical(c_bool), pointer :: f_source_ahead_ptr
   type(c_ptr), intent(in), value :: s_source  ! 0D_NOT_real
   real(rp) :: f_s_source
   real(c_double), pointer :: f_s_source_ptr
@@ -30498,11 +30554,20 @@ subroutine fortran_s_source_calc (kick1, csr, err_flag, dr_match, s_source) bind
   else
     f_dr_match_ptr => null()
   endif
-  f_s_source = s_source_calc(f_kick1, f_csr, f_err_flag, f_dr_match)
+  ! out: f_source_ahead 0D_NOT_logical
+  if (c_associated(source_ahead)) then
+    call c_f_pointer(source_ahead, f_source_ahead_ptr)
+  else
+    f_source_ahead_ptr => null()
+  endif
+  f_s_source = s_source_calc(f_kick1, f_csr, f_err_flag, f_dr_match, f_source_ahead)
 
   ! out: f_err_flag 0D_NOT_logical
   call c_f_pointer(err_flag, f_err_flag_ptr)
   f_err_flag_ptr = f_err_flag
+  ! out: f_source_ahead 0D_NOT_logical
+  call c_f_pointer(source_ahead, f_source_ahead_ptr)
+  f_source_ahead_ptr = f_source_ahead
   ! out: f_s_source 0D_NOT_real
   call c_f_pointer(s_source, f_s_source_ptr)
   f_s_source_ptr = f_s_source
@@ -40676,6 +40741,52 @@ subroutine fortran_type_twiss (ele, frequency_units, compact_format, lines, n_li
   ! out: f_n_lines 0D_NOT_integer
   call c_f_pointer(n_lines, f_n_lines_ptr)
   f_n_lines_ptr = f_n_lines
+end subroutine
+subroutine fortran_update_beta_after_energy_kicks (bunch, pz_old) bind(c)
+
+  use array_desc_mod
+  use bmad_struct, only: bunch_struct
+  implicit none
+  ! ** In parameters **
+  type(array_descriptor_t), intent(in) :: pz_old
+  real(rp), pointer :: f_pz_old(:)
+  real(c_double), pointer :: f_pz_old_ptr(:)
+  ! ** Inout parameters **
+  type(c_ptr), value :: bunch  ! 0D_NOT_type
+  type(bunch_struct), pointer :: f_bunch
+  ! ** End of parameters **
+  ! inout: f_bunch 0D_NOT_type
+  if (.not. c_associated(bunch)) return
+  call c_f_pointer(bunch, f_bunch)
+  !! general array (1D_NOT_real) in
+  if (c_associated(pz_old%data_ptr)) then
+    call c_f_pointer(pz_old%data_ptr, f_pz_old_ptr, [pz_old%dims(1)])
+    f_pz_old => f_pz_old_ptr
+  else
+    f_pz_old => null()
+  endif
+  call update_beta_after_energy_kicks(f_bunch, f_pz_old)
+
+end subroutine
+subroutine fortran_update_beta_after_pz_kick (orbit, pz_old) bind(c)
+
+  use array_desc_mod
+  use bmad_struct, only: coord_struct
+  implicit none
+  ! ** In parameters **
+  real(c_double) :: pz_old  ! 0D_NOT_real
+  real(rp) :: f_pz_old
+  ! ** Inout parameters **
+  type(c_ptr), value :: orbit  ! 0D_NOT_type
+  type(coord_struct), pointer :: f_orbit
+  ! ** End of parameters **
+  ! inout: f_orbit 0D_NOT_type
+  if (.not. c_associated(orbit)) return
+  call c_f_pointer(orbit, f_orbit)
+  ! in: f_pz_old 0D_NOT_real
+  f_pz_old = pz_old
+  call update_beta_after_pz_kick(f_orbit, f_pz_old)
+
 end subroutine
 subroutine fortran_update_ele_from_fibre (ele) bind(c)
 

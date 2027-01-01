@@ -1045,7 +1045,7 @@ All attributes may be passed to the initializer as arguments:
 
 ### CsrBunchSliceStruct
 
-Fortran struct: `csr_bunch_slice_struct` ([`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L34))
+Fortran struct: `csr_bunch_slice_struct` ([`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L49))
 
 All attributes may be passed to the initializer as arguments:
 
@@ -1095,6 +1095,9 @@ All attributes may be passed to the initializer as arguments:
 | `theta_chord` | float | Reference angle of chord in z-x plane |
 | `L_chord` | float | Chord Length. Negative if bunch moves backwards in element. |
 | `dL_s` | float | L_s(of element) - L_chord |
+| `y_floor1` | float | Floor height of the centroid at the exit end. The geometry above is the projection onto the horizontal plane. y_floor1 is only used for the orbit length in the kick weight (csr%actual_track_step). |
+| `theta_end` | float | Max of \|theta0\|, \|theta1\|: Centroid end angles with respect to the chord. |
+| `large_angle` | bool | theta_end > csr_spline_theta_max and not yet warned about? See csr_spline_slope. |
 
 ::: pybmad.CsrKick1Struct
     options:
@@ -1107,7 +1110,7 @@ All attributes may be passed to the initializer as arguments:
 
 ### CsrKick1Struct
 
-Fortran struct: `csr_kick1_struct` ([`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L57))
+Fortran struct: `csr_kick1_struct` ([`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L72))
 
 All attributes may be passed to the initializer as arguments:
 
@@ -1138,7 +1141,7 @@ All attributes may be passed to the initializer as arguments:
 
 ### CsrParticlePositionStruct
 
-Fortran struct: `csr_particle_position_struct` ([`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L73))
+Fortran struct: `csr_particle_position_struct` ([`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L88))
 
 All attributes may be passed to the initializer as arguments:
 
@@ -1158,7 +1161,7 @@ All attributes may be passed to the initializer as arguments:
 
 ### CsrStruct
 
-Fortran struct: `csr_struct` ([`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L78))
+Fortran struct: `csr_struct` ([`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L93))
 
 All attributes may be passed to the initializer as arguments:
 
@@ -1166,15 +1169,16 @@ All attributes may be passed to the initializer as arguments:
 |-----------|------|-------------|
 | `gamma` | float | Relativistic gamma factor. |
 | `gamma2` | float | Relativistic gamma factor. |
-| `rel_mass` | float | m_particle / m_electron |
 | `beta` | float | Relativistic beta factor. |
 | `dz_slice` | float | Bin width |
 | `ds_track_step` | float | True step size |
 | `s_kick` | float | Kick point longitudinal location (element ref coords) from entrance end |
 | `s_chord_kick` | float | Kick point along beam centroid line |
+| `dL_s_kick` | float | = dspline_len(0, s_chord_kick, kick element spline). Ls - L_chord up to the kick pt. |
 | `y_source` | float | Height of source particle. |
-| `kick_factor` | float | Coefficient to scale the kick |
-| `actual_track_step` | float | ds_track_step scalled by Length_centroid_chord / Length_element ratio |
+| `kick_factor` | float | Coefficient to scale the kick. = step_factor * image charge factor. |
+| `step_factor` | float | Trapezoidal weight of the step: 1/2 at the first and last steps of an element, 1 otherwise. |
+| `actual_track_step` | float | ds_track_step scaled by Length_centroid_orbit / Length_element ratio |
 | `x0_bunch` | float | Bunch centroid |
 | `y0_bunch` | float | Bunch centroid |
 | `floor_k` | [FloorPositionStruct](bmad.md#floorpositionstruct) | Floor coords at kick point |
@@ -4327,7 +4331,7 @@ All attributes may be passed to the initializer as arguments:
 
 ### ab_multipole_kick
 
-Fortran source: [`bmad/modules/multipole_mod.f90`]({{ upstream_source }}/bmad/modules/multipole_mod.f90#L314)
+Fortran source: [`bmad/modules/multipole_mod.f90`]({{ upstream_source }}/bmad/modules/multipole_mod.f90#L317)
 
 ::: pybmad.bmad.ab_multipole_kick
     options:
@@ -4543,7 +4547,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### apply_fft_3d_kicks
 
-Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L1675)
+Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L1907)
 
 ::: pybmad.bmad.apply_fft_3d_kicks
     options:
@@ -4733,7 +4737,7 @@ Fortran source: [`bmad/multiparticle/envelope_mod.f90`]({{ upstream_source }}/bm
 
 ### beam_equal_beam
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L5333)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L5340)
 
 ::: pybmad.bmad.beam_equal_beam
     options:
@@ -4940,7 +4944,7 @@ Fortran source: [`bmad/parsing/bmad_parser_mod.f90`]({{ upstream_source }}/bmad/
 
 ### branch_equal_branch
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4849)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4856)
 
 ::: pybmad.bmad.branch_equal_branch
     options:
@@ -4967,7 +4971,7 @@ Fortran source: [`bmad/ptc/ptc_layout_mod.f90`]({{ upstream_source }}/bmad/ptc/p
 
 ### bunch_equal_bunch
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L5280)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L5287)
 
 ::: pybmad.bmad.bunch_equal_bunch
     options:
@@ -5294,7 +5298,7 @@ Fortran sources (overloaded):
 
 ### complex_taylor_equal_complex_taylor
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L5146)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L5153)
 
 ::: pybmad.bmad.complex_taylor_equal_complex_taylor
     options:
@@ -5330,7 +5334,7 @@ Fortran source: [`bmad/modules/complex_taylor_mod.f90`]({{ upstream_source }}/bm
 
 ### complex_taylors_equal_complex_taylors
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L5182)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L5189)
 
 ::: pybmad.bmad.complex_taylors_equal_complex_taylors
     options:
@@ -5483,7 +5487,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### coord_equal_coord
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4898)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4905)
 
 ::: pybmad.bmad.coord_equal_coord
     options:
@@ -5753,7 +5757,7 @@ Fortran source: [`bmad/interface/xraylib_interface.f90`]({{ upstream_source }}/b
 
 ### csr_and_sc_apply_kicks
 
-Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L1513)
+Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L1744)
 
 ::: pybmad.bmad.csr_and_sc_apply_kicks
     options:
@@ -5762,7 +5766,7 @@ Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_s
 
 ### csr_bin_kicks
 
-Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L701)
+Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L768)
 
 ::: pybmad.bmad.csr_bin_kicks
     options:
@@ -5771,7 +5775,7 @@ Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_s
 
 ### csr_bin_particles
 
-Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L434)
+Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L501)
 
 ::: pybmad.bmad.csr_bin_particles
     options:
@@ -5825,7 +5829,7 @@ Fortran source: [`bmad/multiparticle/envelope_mod.f90`]({{ upstream_source }}/bm
 
 ### ddz_calc_csr
 
-Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L1023)
+Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L1151)
 
 ::: pybmad.bmad.ddz_calc_csr
     options:
@@ -5978,7 +5982,7 @@ Fortran source: [`bmad/space_charge/space_charge_mod.f90`]({{ upstream_source }}
 
 ### dspline_len
 
-Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L1774)
+Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L2017)
 
 ::: pybmad.bmad.dspline_len
     options:
@@ -6041,7 +6045,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### ele_equal_ele
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4272)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4279)
 
 ::: pybmad.bmad.ele_equal_ele
     options:
@@ -6050,7 +6054,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### ele_equals_ele
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4303)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4310)
 
 ::: pybmad.bmad.ele_equals_ele
     options:
@@ -6248,7 +6252,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### ele_vec_equal_ele_vec
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4683)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4690)
 
 ::: pybmad.bmad.ele_vec_equal_ele_vec
     options:
@@ -6323,7 +6327,7 @@ Fortran source: [`bmad/modules/time_tracker_mod.f90`]({{ upstream_source }}/bmad
 
 ### em_field_plus_em_field
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4238)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4245)
 
 ::: pybmad.bmad.em_field_plus_em_field
     options:
@@ -7772,7 +7776,7 @@ Fortran source: [`bmad/modules/gg_coef_table_mod.f90`]({{ upstream_source }}/bma
 
 ### gg_taylor_equal_gg_taylor
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L5003)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L5010)
 
 ::: pybmad.bmad.gg_taylor_equal_gg_taylor
     options:
@@ -7781,7 +7785,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### gg_taylors_equal_gg_taylors
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L5049)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L5056)
 
 ::: pybmad.bmad.gg_taylors_equal_gg_taylors
     options:
@@ -7916,9 +7920,18 @@ Fortran source: [`bmad/modules/fringe_mod.f90`]({{ upstream_source }}/bmad/modul
 
 ### i_csr
 
-Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L1368)
+Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L1530)
 
 ::: pybmad.bmad.i_csr
+    options:
+      show_root_heading: false
+      show_root_toc_entry: false
+
+### i_csr_point
+
+Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L1650)
+
+::: pybmad.bmad.i_csr_point
     options:
       show_root_heading: false
       show_root_toc_entry: false
@@ -8033,7 +8046,7 @@ Fortran source: [`bmad/space_charge/open_spacecharge_core_mod.f90`]({{ upstream_
 
 ### image_charge_kick_calc
 
-Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L1451)
+Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L1682)
 
 ::: pybmad.bmad.image_charge_kick_calc
     options:
@@ -8096,7 +8109,7 @@ Fortran source: [`bmad/multiparticle/beam_utils.f90`]({{ upstream_source }}/bmad
 
 ### init_complex_taylor_series
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L5220)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L5227)
 
 ::: pybmad.bmad.init_complex_taylor_series
     options:
@@ -8145,7 +8158,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### init_gg_taylor_series
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L5087)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L5094)
 
 ::: pybmad.bmad.init_gg_taylor_series
     options:
@@ -8400,7 +8413,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### lat_equal_lat
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4726)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4733)
 
 ::: pybmad.bmad.lat_equal_lat
     options:
@@ -8445,7 +8458,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### lat_vec_equal_lat_vec
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4807)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4814)
 
 ::: pybmad.bmad.lat_vec_equal_lat_vec
     options:
@@ -8526,7 +8539,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### lsc_kick_params_calc
 
-Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L1107)
+Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L1267)
 
 ::: pybmad.bmad.lsc_kick_params_calc
     options:
@@ -8913,7 +8926,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### map1_times_map1
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4198)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4205)
 
 ::: pybmad.bmad.map1_times_map1
     options:
@@ -9165,7 +9178,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### multipole_kick
 
-Fortran source: [`bmad/modules/multipole_mod.f90`]({{ upstream_source }}/bmad/modules/multipole_mod.f90#L203)
+Fortran source: [`bmad/modules/multipole_mod.f90`]({{ upstream_source }}/bmad/modules/multipole_mod.f90#L204)
 
 ::: pybmad.bmad.multipole_kick
     options:
@@ -9435,7 +9448,7 @@ Fortran source: [`bmad/modules/mode3_mod.f90`]({{ upstream_source }}/bmad/module
 
 ### order_particles_in_z
 
-Fortran source: [`bmad/multiparticle/wake_mod.f90`]({{ upstream_source }}/bmad/multiparticle/wake_mod.f90#L639)
+Fortran source: [`bmad/multiparticle/wake_mod.f90`]({{ upstream_source }}/bmad/multiparticle/wake_mod.f90#L644)
 
 ::: pybmad.bmad.order_particles_in_z
     options:
@@ -9462,7 +9475,7 @@ Fortran source: [`bmad/space_charge/open_spacecharge_core_mod.f90`]({{ upstream_
 
 ### osc_alloc_image_array
 
-Fortran source: [`bmad/space_charge/open_spacecharge_core_mod.f90`]({{ upstream_source }}/bmad/space_charge/open_spacecharge_core_mod.f90#L1095)
+Fortran source: [`bmad/space_charge/open_spacecharge_core_mod.f90`]({{ upstream_source }}/bmad/space_charge/open_spacecharge_core_mod.f90#L1096)
 
 ::: pybmad.bmad.osc_alloc_image_array
     options:
@@ -9471,7 +9484,7 @@ Fortran source: [`bmad/space_charge/open_spacecharge_core_mod.f90`]({{ upstream_
 
 ### osc_alloc_rectpipe_arrays
 
-Fortran source: [`bmad/space_charge/open_spacecharge_core_mod.f90`]({{ upstream_source }}/bmad/space_charge/open_spacecharge_core_mod.f90#L876)
+Fortran source: [`bmad/space_charge/open_spacecharge_core_mod.f90`]({{ upstream_source }}/bmad/space_charge/open_spacecharge_core_mod.f90#L877)
 
 ::: pybmad.bmad.osc_alloc_rectpipe_arrays
     options:
@@ -9489,7 +9502,7 @@ Fortran source: [`bmad/space_charge/open_spacecharge_core_mod.f90`]({{ upstream_
 
 ### osc_read_rectpipe_grn
 
-Fortran source: [`bmad/space_charge/open_spacecharge_core_mod.f90`]({{ upstream_source }}/bmad/space_charge/open_spacecharge_core_mod.f90#L825)
+Fortran source: [`bmad/space_charge/open_spacecharge_core_mod.f90`]({{ upstream_source }}/bmad/space_charge/open_spacecharge_core_mod.f90#L826)
 
 ::: pybmad.bmad.osc_read_rectpipe_grn
     options:
@@ -9498,7 +9511,7 @@ Fortran source: [`bmad/space_charge/open_spacecharge_core_mod.f90`]({{ upstream_
 
 ### osc_write_rectpipe_grn
 
-Fortran source: [`bmad/space_charge/open_spacecharge_core_mod.f90`]({{ upstream_source }}/bmad/space_charge/open_spacecharge_core_mod.f90#L851)
+Fortran source: [`bmad/space_charge/open_spacecharge_core_mod.f90`]({{ upstream_source }}/bmad/space_charge/open_spacecharge_core_mod.f90#L852)
 
 ::: pybmad.bmad.osc_write_rectpipe_grn
     options:
@@ -10016,10 +10029,10 @@ Fortran sources (overloaded):
 
 Fortran sources (overloaded):
 
-- `pointer_to_ele1`: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4059)
-- `pointer_to_ele2`: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4107)
-- `pointer_to_ele3`: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4135)
-- `pointer_to_ele4`: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4168)
+- `pointer_to_ele1`: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4066)
+- `pointer_to_ele2`: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4114)
+- `pointer_to_ele3`: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4142)
+- `pointer_to_ele4`: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4175)
 
 ::: pybmad.bmad.pointer_to_ele
     options:
@@ -10556,7 +10569,7 @@ Fortran sources (overloaded):
 
 ### read_beam_ascii
 
-Fortran source: [`bmad/multiparticle/beam_file_io.f90`]({{ upstream_source }}/bmad/multiparticle/beam_file_io.f90#L836)
+Fortran source: [`bmad/multiparticle/beam_file_io.f90`]({{ upstream_source }}/bmad/multiparticle/beam_file_io.f90#L831)
 
 ::: pybmad.bmad.read_beam_ascii
     options:
@@ -10902,7 +10915,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### s_ref_to_s_chord
 
-Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L1821)
+Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L2166)
 
 ::: pybmad.bmad.s_ref_to_s_chord
     options:
@@ -10911,7 +10924,7 @@ Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_s
 
 ### s_source_calc
 
-Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L857)
+Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L939)
 
 ::: pybmad.bmad.s_source_calc
     options:
@@ -11495,7 +11508,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### sr_longitudinal_wake_particle
 
-Fortran source: [`bmad/multiparticle/wake_mod.f90`]({{ upstream_source }}/bmad/multiparticle/wake_mod.f90#L309)
+Fortran source: [`bmad/multiparticle/wake_mod.f90`]({{ upstream_source }}/bmad/multiparticle/wake_mod.f90#L314)
 
 ::: pybmad.bmad.sr_longitudinal_wake_particle
     options:
@@ -11504,7 +11517,7 @@ Fortran source: [`bmad/multiparticle/wake_mod.f90`]({{ upstream_source }}/bmad/m
 
 ### sr_transverse_wake_particle
 
-Fortran source: [`bmad/multiparticle/wake_mod.f90`]({{ upstream_source }}/bmad/multiparticle/wake_mod.f90#L405)
+Fortran source: [`bmad/multiparticle/wake_mod.f90`]({{ upstream_source }}/bmad/multiparticle/wake_mod.f90#L410)
 
 ::: pybmad.bmad.sr_transverse_wake_particle
     options:
@@ -11513,7 +11526,7 @@ Fortran source: [`bmad/multiparticle/wake_mod.f90`]({{ upstream_source }}/bmad/m
 
 ### sr_z_long_wake
 
-Fortran source: [`bmad/multiparticle/wake_mod.f90`]({{ upstream_source }}/bmad/multiparticle/wake_mod.f90#L512)
+Fortran source: [`bmad/multiparticle/wake_mod.f90`]({{ upstream_source }}/bmad/multiparticle/wake_mod.f90#L517)
 
 ::: pybmad.bmad.sr_z_long_wake
     options:
@@ -11648,7 +11661,7 @@ Fortran source: [`bmad/photon/track1_photon_mod.f90`]({{ upstream_source }}/bmad
 
 ### taylor_equal_taylor
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4931)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4938)
 
 ::: pybmad.bmad.taylor_equal_taylor
     options:
@@ -11684,7 +11697,7 @@ Fortran source: [`bmad/modules/mad_mod.f90`]({{ upstream_source }}/bmad/modules/
 
 ### taylors_equal_taylors
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4968)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L4975)
 
 ::: pybmad.bmad.taylors_equal_taylors
     options:
@@ -11864,7 +11877,7 @@ Fortran source: [`bmad/multiparticle/beam_mod.f90`]({{ upstream_source }}/bmad/m
 
 ### track1_bunch_csr
 
-Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L137)
+Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L155)
 
 ::: pybmad.bmad.track1_bunch_csr
     options:
@@ -11873,7 +11886,7 @@ Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_s
 
 ### track1_bunch_csr3d
 
-Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L1890)
+Fortran source: [`bmad/space_charge/csr_and_space_charge_mod.f90`]({{ upstream_source }}/bmad/space_charge/csr_and_space_charge_mod.f90#L2272)
 
 ::: pybmad.bmad.track1_bunch_csr3d
     options:
@@ -12053,7 +12066,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### track1_sr_wake
 
-Fortran source: [`bmad/multiparticle/wake_mod.f90`]({{ upstream_source }}/bmad/multiparticle/wake_mod.f90#L707)
+Fortran source: [`bmad/multiparticle/wake_mod.f90`]({{ upstream_source }}/bmad/multiparticle/wake_mod.f90#L712)
 
 ::: pybmad.bmad.track1_sr_wake
     options:
@@ -12810,6 +12823,24 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
       show_root_heading: false
       show_root_toc_entry: false
 
+### update_beta_after_energy_kicks
+
+Fortran source: [`bmad/multiparticle/wake_mod.f90`]({{ upstream_source }}/bmad/multiparticle/wake_mod.f90#L810)
+
+::: pybmad.bmad.update_beta_after_energy_kicks
+    options:
+      show_root_heading: false
+      show_root_toc_entry: false
+
+### update_beta_after_pz_kick
+
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3597)
+
+::: pybmad.bmad.update_beta_after_pz_kick
+    options:
+      show_root_heading: false
+      show_root_toc_entry: false
+
 ### update_ele_from_fibre
 
 Fortran source: [`bmad/ptc/ptc_layout_mod.f90`]({{ upstream_source }}/bmad/ptc/ptc_layout_mod.f90#L1204)
@@ -12821,7 +12852,7 @@ Fortran source: [`bmad/ptc/ptc_layout_mod.f90`]({{ upstream_source }}/bmad/ptc/p
 
 ### update_fibre_from_ele
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3604)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3611)
 
 ::: pybmad.bmad.update_fibre_from_ele
     options:
@@ -12830,7 +12861,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### update_floor_angles
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3597)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3604)
 
 ::: pybmad.bmad.update_floor_angles
     options:
@@ -12839,7 +12870,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### valid_field_calc
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3611)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3618)
 
 ::: pybmad.bmad.valid_field_calc
     options:
@@ -12848,7 +12879,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### valid_fringe_type
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3619)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3626)
 
 ::: pybmad.bmad.valid_fringe_type
     options:
@@ -12857,7 +12888,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### valid_mat6_calc_method
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3627)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3634)
 
 ::: pybmad.bmad.valid_mat6_calc_method
     options:
@@ -12866,7 +12897,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### valid_spin_tracking_method
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3635)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3642)
 
 ::: pybmad.bmad.valid_spin_tracking_method
     options:
@@ -12875,7 +12906,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### valid_tracking_method
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3643)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3650)
 
 ::: pybmad.bmad.valid_tracking_method
     options:
@@ -12884,7 +12915,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### value_of_attribute
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3651)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3658)
 
 ::: pybmad.bmad.value_of_attribute
     options:
@@ -12902,7 +12933,7 @@ Fortran source: [`bmad/output/write_lattice_file_mod.f90`]({{ upstream_source }}
 
 ### vec_to_polar
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3662)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3669)
 
 ::: pybmad.bmad.vec_to_polar
     options:
@@ -12911,7 +12942,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### vec_to_spinor
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3670)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3677)
 
 ::: pybmad.bmad.vec_to_spinor
     options:
@@ -12938,7 +12969,7 @@ Fortran source: [`bmad/photon/photon_init_mod.f90`]({{ upstream_source }}/bmad/p
 
 ### w_mat_for_bend_angle
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3678)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3685)
 
 ::: pybmad.bmad.w_mat_for_bend_angle
     options:
@@ -12947,7 +12978,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### w_mat_for_tilt
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3701)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3708)
 
 ::: pybmad.bmad.w_mat_for_tilt
     options:
@@ -12956,7 +12987,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### w_mat_for_x_pitch
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3685)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3692)
 
 ::: pybmad.bmad.w_mat_for_x_pitch
     options:
@@ -12965,7 +12996,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### w_mat_for_y_pitch
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3693)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3700)
 
 ::: pybmad.bmad.w_mat_for_y_pitch
     options:
@@ -13091,7 +13122,7 @@ Fortran source: [`bmad/multiparticle/beam_file_io.f90`]({{ upstream_source }}/bm
 
 ### write_beam_floor_positions
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3709)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3716)
 
 ::: pybmad.bmad.write_beam_floor_positions
     options:
@@ -13145,7 +13176,7 @@ Fortran source: [`bmad/interface/blender_interface_mod.f90`]({{ upstream_source 
 
 ### write_bmad_lattice_file
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3729)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3736)
 
 ::: pybmad.bmad.write_bmad_lattice_file
     options:
@@ -13154,7 +13185,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### write_digested_bmad_file
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3718)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3725)
 
 ::: pybmad.bmad.write_digested_bmad_file
     options:
@@ -13217,7 +13248,7 @@ Fortran source: [`bmad/output/write_lattice_file_mod.f90`]({{ upstream_source }}
 
 ### write_lattice_elegant_format
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3739)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3746)
 
 ::: pybmad.bmad.write_lattice_elegant_format
     options:
@@ -13226,7 +13257,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### write_lattice_foreign_format
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3751)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3758)
 
 ::: pybmad.bmad.write_lattice_foreign_format
     options:
@@ -13235,7 +13266,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### write_lattice_mad_format
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3763)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3770)
 
 ::: pybmad.bmad.write_lattice_mad_format
     options:
@@ -13244,7 +13275,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### write_lattice_pals_format
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3775)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3782)
 
 ::: pybmad.bmad.write_lattice_pals_format
     options:
@@ -13253,7 +13284,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### write_lattice_sad_format
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3783)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3790)
 
 ::: pybmad.bmad.write_lattice_sad_format
     options:
@@ -13262,7 +13293,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### write_lattice_scibmad_format
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3792)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3799)
 
 ::: pybmad.bmad.write_lattice_scibmad_format
     options:
@@ -13343,7 +13374,7 @@ Fortran source: [`bmad/photon/photon_utils_mod.f90`]({{ upstream_source }}/bmad/
 
 ### zero_ele_kicks
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3811)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3818)
 
 ::: pybmad.bmad.zero_ele_kicks
     options:
@@ -13352,7 +13383,7 @@ Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }
 
 ### zero_ele_offsets
 
-Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3817)
+Fortran source: [`bmad/modules/bmad_routine_interface.f90`]({{ upstream_source }}/bmad/modules/bmad_routine_interface.f90#L3824)
 
 ::: pybmad.bmad.zero_ele_offsets
     options:

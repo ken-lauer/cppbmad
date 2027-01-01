@@ -806,7 +806,8 @@ Tao::TaoEvaluateElementParameters Tao::tao_evaluate_element_parameters(
     optional_ref<EleStruct> dflt_ele,
     std::optional<std::string> dflt_component,
     std::optional<int> dflt_uni,
-    std::optional<int> eval_point
+    std::optional<int> dflt_eval_point,
+    std::optional<bool> drop_slaves
 ) {
   bool _err{};
   auto _param_name = param_name.c_str();
@@ -823,15 +824,22 @@ Tao::TaoEvaluateElementParameters Tao::tao_evaluate_element_parameters(
   } else {
     _dflt_uni = nullptr;
   }
-  int eval_point_lvalue;
-  auto *_eval_point{&eval_point_lvalue};
-  if (eval_point.has_value()) {
-    eval_point_lvalue = eval_point.value();
+  int dflt_eval_point_lvalue;
+  auto *_dflt_eval_point{&dflt_eval_point_lvalue};
+  if (dflt_eval_point.has_value()) {
+    dflt_eval_point_lvalue = dflt_eval_point.value();
   } else {
-    _eval_point = nullptr;
+    _dflt_eval_point = nullptr;
   }
   // intent=out allocatable type array
   auto info{TaoExpressionInfoStructAlloc1D()};
+  bool drop_slaves_lvalue;
+  auto *_drop_slaves{&drop_slaves_lvalue};
+  if (drop_slaves.has_value()) {
+    drop_slaves_lvalue = drop_slaves.value();
+  } else {
+    _drop_slaves = nullptr;
+  }
   fortran_tao_evaluate_element_parameters(/* bool& */ _err,
                                           /* const char* */ _param_name,
                                           /* void* */ values.get_fortran_ptr(),
@@ -840,8 +848,9 @@ Tao::TaoEvaluateElementParameters Tao::tao_evaluate_element_parameters(
                                           /* const char* */ _dflt_source,
                                           /* const char* */ _dflt_component,
                                           /* int* */ _dflt_uni,
-                                          /* int* */ _eval_point,
-                                          /* void* */ info.get_fortran_ptr());
+                                          /* int* */ _dflt_eval_point,
+                                          /* void* */ info.get_fortran_ptr(),
+                                          /* bool* */ _drop_slaves);
   return TaoEvaluateElementParameters{_err, std::move(values), std::move(info)};
 }
 Tao::TaoEvaluateExpression Tao::tao_evaluate_expression(
@@ -2101,7 +2110,8 @@ void Tao::tao_param_value_routine(
     std::optional<int> dflt_eval_point,
     std::optional<double> dflt_s_offset,
     optional_ref<CoordStruct> dflt_orbit,
-    optional_ref<TaoDataStruct> datum
+    optional_ref<TaoDataStruct> datum,
+    std::optional<bool> drop_slaves
 ) {
   auto _str = str.c_str();
   auto _saved_prefix = saved_prefix.c_str();
@@ -2139,6 +2149,13 @@ void Tao::tao_param_value_routine(
   auto *_dflt_orbit =
       dflt_orbit.has_value() ? dflt_orbit->get().get_fortran_ptr() : nullptr; // input, optional
   auto *_datum = datum.has_value() ? datum->get().get_fortran_ptr() : nullptr; // input, optional
+  bool drop_slaves_lvalue;
+  auto *_drop_slaves{&drop_slaves_lvalue};
+  if (drop_slaves.has_value()) {
+    drop_slaves_lvalue = drop_slaves.value();
+  } else {
+    _drop_slaves = nullptr;
+  }
   fortran_tao_param_value_routine(/* const char* */ _str,
                                   /* bool& */ use_good_user,
                                   /* const char* */ _saved_prefix,
@@ -2155,7 +2172,8 @@ void Tao::tao_param_value_routine(
                                   /* int* */ _dflt_eval_point,
                                   /* double* */ _dflt_s_offset,
                                   /* void* */ _dflt_orbit,
-                                  /* void* */ _datum);
+                                  /* void* */ _datum,
+                                  /* bool* */ _drop_slaves);
 }
 bool Tao::tao_parse_command_args(std::optional<std::string> cmd_line) {
   bool _error{};

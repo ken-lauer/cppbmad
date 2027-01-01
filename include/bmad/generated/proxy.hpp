@@ -1356,6 +1356,8 @@ void csr_bunch_slice_struct_get_coef_lsc_minus_info(
     bool *is_alloc
 );
 void csr_bunch_slice_struct_set_coef_lsc_minus(void *s, const void *d, const int *shape);
+void csr_ele_info_struct_get_logical(const void *struct_obj, int field_id, bool *value_out);
+void csr_ele_info_struct_set_logical(void *struct_obj, int field_id, bool value_in);
 void csr_ele_info_struct_get_real(const void *struct_obj, int field_id, double *value_out);
 void csr_ele_info_struct_set_real(void *struct_obj, int field_id, double value_in);
 void csr_ele_info_struct_get_ele(const void *struct_obj, void **ptr_out);
@@ -21452,7 +21454,10 @@ public:
       optional_ref<const SplineStruct> spline = std::nullopt,
       std::optional<double> theta_chord = std::nullopt,
       std::optional<double> L_chord = std::nullopt,
-      std::optional<double> dL_s = std::nullopt
+      std::optional<double> dL_s = std::nullopt,
+      std::optional<double> y_floor1 = std::nullopt,
+      std::optional<double> theta_end = std::nullopt,
+      std::optional<bool> large_angle = std::nullopt
   )
       : FortranProxy() {
     if (ele)
@@ -21477,6 +21482,12 @@ public:
       set_L_chord(*L_chord);
     if (dL_s)
       set_dL_s(*dL_s);
+    if (y_floor1)
+      set_y_floor1(*y_floor1);
+    if (theta_end)
+      set_theta_end(*theta_end);
+    if (large_angle)
+      set_large_angle(*large_angle);
   }
 
   std::optional<EleStruct> ele() const; // 0D_PTR_type
@@ -21501,6 +21512,12 @@ public:
   void set_L_chord(double value);
   double dL_s() const; // 0D_NOT_real [dispatch:2]
   void set_dL_s(double value);
+  double y_floor1() const; // 0D_NOT_real [dispatch:3]
+  void set_y_floor1(double value);
+  double theta_end() const; // 0D_NOT_real [dispatch:4]
+  void set_theta_end(double value);
+  bool large_angle() const; // 0D_NOT_logical [dispatch:0]
+  void set_large_angle(bool value);
 };
 
 template <>
@@ -21647,14 +21664,15 @@ public:
   explicit CsrStruct(
       std::optional<double> gamma = std::nullopt,
       std::optional<double> gamma2 = std::nullopt,
-      std::optional<double> rel_mass = std::nullopt,
       std::optional<double> beta = std::nullopt,
       std::optional<double> dz_slice = std::nullopt,
       std::optional<double> ds_track_step = std::nullopt,
       std::optional<double> s_kick = std::nullopt,
       std::optional<double> s_chord_kick = std::nullopt,
+      std::optional<double> dL_s_kick = std::nullopt,
       std::optional<double> y_source = std::nullopt,
       std::optional<double> kick_factor = std::nullopt,
+      std::optional<double> step_factor = std::nullopt,
       std::optional<double> actual_track_step = std::nullopt,
       std::optional<double> x0_bunch = std::nullopt,
       std::optional<double> y0_bunch = std::nullopt,
@@ -21669,8 +21687,6 @@ public:
       set_gamma(*gamma);
     if (gamma2)
       set_gamma2(*gamma2);
-    if (rel_mass)
-      set_rel_mass(*rel_mass);
     if (beta)
       set_beta(*beta);
     if (dz_slice)
@@ -21681,10 +21697,14 @@ public:
       set_s_kick(*s_kick);
     if (s_chord_kick)
       set_s_chord_kick(*s_chord_kick);
+    if (dL_s_kick)
+      set_dL_s_kick(*dL_s_kick);
     if (y_source)
       set_y_source(*y_source);
     if (kick_factor)
       set_kick_factor(*kick_factor);
+    if (step_factor)
+      set_step_factor(*step_factor);
     if (actual_track_step)
       set_actual_track_step(*actual_track_step);
     if (x0_bunch)
@@ -21707,27 +21727,29 @@ public:
   void set_gamma(double value);
   double gamma2() const; // 0D_NOT_real [dispatch:1]
   void set_gamma2(double value);
-  double rel_mass() const; // 0D_NOT_real [dispatch:2]
-  void set_rel_mass(double value);
-  double beta() const; // 0D_NOT_real [dispatch:3]
+  double beta() const; // 0D_NOT_real [dispatch:2]
   void set_beta(double value);
-  double dz_slice() const; // 0D_NOT_real [dispatch:4]
+  double dz_slice() const; // 0D_NOT_real [dispatch:3]
   void set_dz_slice(double value);
-  double ds_track_step() const; // 0D_NOT_real [dispatch:5]
+  double ds_track_step() const; // 0D_NOT_real [dispatch:4]
   void set_ds_track_step(double value);
-  double s_kick() const; // 0D_NOT_real [dispatch:6]
+  double s_kick() const; // 0D_NOT_real [dispatch:5]
   void set_s_kick(double value);
-  double s_chord_kick() const; // 0D_NOT_real [dispatch:7]
+  double s_chord_kick() const; // 0D_NOT_real [dispatch:6]
   void set_s_chord_kick(double value);
+  double dL_s_kick() const; // 0D_NOT_real [dispatch:7]
+  void set_dL_s_kick(double value);
   double y_source() const; // 0D_NOT_real [dispatch:8]
   void set_y_source(double value);
   double kick_factor() const; // 0D_NOT_real [dispatch:9]
   void set_kick_factor(double value);
-  double actual_track_step() const; // 0D_NOT_real [dispatch:10]
+  double step_factor() const; // 0D_NOT_real [dispatch:10]
+  void set_step_factor(double value);
+  double actual_track_step() const; // 0D_NOT_real [dispatch:11]
   void set_actual_track_step(double value);
-  double x0_bunch() const; // 0D_NOT_real [dispatch:11]
+  double x0_bunch() const; // 0D_NOT_real [dispatch:12]
   void set_x0_bunch(double value);
-  double y0_bunch() const; // 0D_NOT_real [dispatch:12]
+  double y0_bunch() const; // 0D_NOT_real [dispatch:13]
   void set_y0_bunch(double value);
   FloorPositionStruct floor_k() const; // 0D_NOT_type
   void set_floor_k(const FloorPositionStruct &src);

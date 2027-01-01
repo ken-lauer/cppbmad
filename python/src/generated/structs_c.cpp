@@ -2236,7 +2236,10 @@ void init_csr_ele_info_struct(nb::module_ &m, nb::class_<CsrEleInfoStruct> &cls)
             const SplineStruct *spline,
             std::optional<double> theta_chord,
             std::optional<double> L_chord,
-            std::optional<double> dL_s) {
+            std::optional<double> dL_s,
+            std::optional<double> y_floor1,
+            std::optional<double> theta_end,
+            std::optional<bool> large_angle) {
            new (self) CsrEleInfoStruct(
                ptr_to_opt_ref(ele),
                ptr_to_opt_ref(orbit0),
@@ -2248,7 +2251,10 @@ void init_csr_ele_info_struct(nb::module_ &m, nb::class_<CsrEleInfoStruct> &cls)
                ptr_to_opt_ref(spline),
                theta_chord,
                L_chord,
-               dL_s
+               dL_s,
+               y_floor1,
+               theta_end,
+               large_angle
            );
          },
          nb::arg("ele") = nb::none(),
@@ -2261,7 +2267,10 @@ void init_csr_ele_info_struct(nb::module_ &m, nb::class_<CsrEleInfoStruct> &cls)
          nb::arg("spline") = nb::none(),
          nb::arg("theta_chord") = nb::none(),
          nb::arg("L_chord") = nb::none(),
-         nb::arg("dL_s") = nb::none()
+         nb::arg("dL_s") = nb::none(),
+         nb::arg("y_floor1") = nb::none(),
+         nb::arg("theta_end") = nb::none(),
+         nb::arg("large_angle") = nb::none()
   )
       .def_prop_rw(
           "ele",
@@ -2337,6 +2346,26 @@ void init_csr_ele_info_struct(nb::module_ &m, nb::class_<CsrEleInfoStruct> &cls)
           &CsrEleInfoStruct::dL_s,
           &CsrEleInfoStruct::set_dL_s,
           "L_s(of element) - L_chord"
+      )
+      .def_prop_rw(
+          "y_floor1",
+          &CsrEleInfoStruct::y_floor1,
+          &CsrEleInfoStruct::set_y_floor1,
+          "Floor height of the centroid at the exit end. The geometry above is the projection onto "
+          "the horizontal plane. y_floor1 is only used for the orbit length in the kick weight "
+          "(csr%actual_track_step)."
+      )
+      .def_prop_rw(
+          "theta_end",
+          &CsrEleInfoStruct::theta_end,
+          &CsrEleInfoStruct::set_theta_end,
+          "Max of |theta0|, |theta1|: Centroid end angles with respect to the chord."
+      )
+      .def_prop_rw(
+          "large_angle",
+          &CsrEleInfoStruct::large_angle,
+          &CsrEleInfoStruct::set_large_angle,
+          "theta_end > csr_spline_theta_max and not yet warned about? See csr_spline_slope."
       )
       .def_static(
           "new_array1d",
@@ -2653,14 +2682,15 @@ void init_csr_struct(nb::module_ &m, nb::class_<CsrStruct> &cls) {
          [](CsrStruct *self,
             std::optional<double> gamma,
             std::optional<double> gamma2,
-            std::optional<double> rel_mass,
             std::optional<double> beta,
             std::optional<double> dz_slice,
             std::optional<double> ds_track_step,
             std::optional<double> s_kick,
             std::optional<double> s_chord_kick,
+            std::optional<double> dL_s_kick,
             std::optional<double> y_source,
             std::optional<double> kick_factor,
+            std::optional<double> step_factor,
             std::optional<double> actual_track_step,
             std::optional<double> x0_bunch,
             std::optional<double> y0_bunch,
@@ -2672,14 +2702,15 @@ void init_csr_struct(nb::module_ &m, nb::class_<CsrStruct> &cls) {
            new (self) CsrStruct(
                gamma,
                gamma2,
-               rel_mass,
                beta,
                dz_slice,
                ds_track_step,
                s_kick,
                s_chord_kick,
+               dL_s_kick,
                y_source,
                kick_factor,
+               step_factor,
                actual_track_step,
                x0_bunch,
                y0_bunch,
@@ -2692,14 +2723,15 @@ void init_csr_struct(nb::module_ &m, nb::class_<CsrStruct> &cls) {
          },
          nb::arg("gamma") = nb::none(),
          nb::arg("gamma2") = nb::none(),
-         nb::arg("rel_mass") = nb::none(),
          nb::arg("beta") = nb::none(),
          nb::arg("dz_slice") = nb::none(),
          nb::arg("ds_track_step") = nb::none(),
          nb::arg("s_kick") = nb::none(),
          nb::arg("s_chord_kick") = nb::none(),
+         nb::arg("dL_s_kick") = nb::none(),
          nb::arg("y_source") = nb::none(),
          nb::arg("kick_factor") = nb::none(),
+         nb::arg("step_factor") = nb::none(),
          nb::arg("actual_track_step") = nb::none(),
          nb::arg("x0_bunch") = nb::none(),
          nb::arg("y0_bunch") = nb::none(),
@@ -2715,12 +2747,6 @@ void init_csr_struct(nb::module_ &m, nb::class_<CsrStruct> &cls) {
           &CsrStruct::gamma2,
           &CsrStruct::set_gamma2,
           "Relativistic gamma factor."
-      )
-      .def_prop_rw(
-          "rel_mass",
-          &CsrStruct::rel_mass,
-          &CsrStruct::set_rel_mass,
-          "m_particle / m_electron"
       )
       .def_prop_rw("beta", &CsrStruct::beta, &CsrStruct::set_beta, "Relativistic beta factor.")
       .def_prop_rw("dz_slice", &CsrStruct::dz_slice, &CsrStruct::set_dz_slice, "Bin width")
@@ -2743,6 +2769,12 @@ void init_csr_struct(nb::module_ &m, nb::class_<CsrStruct> &cls) {
           "Kick point along beam centroid line"
       )
       .def_prop_rw(
+          "dL_s_kick",
+          &CsrStruct::dL_s_kick,
+          &CsrStruct::set_dL_s_kick,
+          "= dspline_len(0, s_chord_kick, kick element spline). Ls - L_chord up to the kick pt."
+      )
+      .def_prop_rw(
           "y_source",
           &CsrStruct::y_source,
           &CsrStruct::set_y_source,
@@ -2752,13 +2784,20 @@ void init_csr_struct(nb::module_ &m, nb::class_<CsrStruct> &cls) {
           "kick_factor",
           &CsrStruct::kick_factor,
           &CsrStruct::set_kick_factor,
-          "Coefficient to scale the kick"
+          "Coefficient to scale the kick. = step_factor * image charge factor."
+      )
+      .def_prop_rw(
+          "step_factor",
+          &CsrStruct::step_factor,
+          &CsrStruct::set_step_factor,
+          "Trapezoidal weight of the step: 1/2 at the first and last steps of an element, 1 "
+          "otherwise."
       )
       .def_prop_rw(
           "actual_track_step",
           &CsrStruct::actual_track_step,
           &CsrStruct::set_actual_track_step,
-          "ds_track_step scalled by Length_centroid_chord / Length_element ratio"
+          "ds_track_step scaled by Length_centroid_orbit / Length_element ratio"
       )
       .def_prop_rw("x0_bunch", &CsrStruct::x0_bunch, &CsrStruct::set_x0_bunch, "Bunch centroid")
       .def_prop_rw("y0_bunch", &CsrStruct::y0_bunch, &CsrStruct::set_y0_bunch, "Bunch centroid")

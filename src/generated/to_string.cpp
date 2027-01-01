@@ -813,7 +813,10 @@ std::string to_string(const CsrEleInfoStruct &self) {
        std::pair{"spline", to_string(self.spline())},
        std::pair{"theta_chord", to_string(self.theta_chord())},
        std::pair{"L_chord", to_string(self.L_chord())},
-       std::pair{"dL_s", to_string(self.dL_s())}}
+       std::pair{"dL_s", to_string(self.dL_s())},
+       std::pair{"y_floor1", to_string(self.y_floor1())},
+       std::pair{"theta_end", to_string(self.theta_end())},
+       std::pair{"large_angle", to_string(self.large_angle())}}
   );
 }
 std::string to_string(const CsrKick1Struct &self) {
@@ -848,14 +851,15 @@ std::string to_string(const CsrStruct &self) {
       "CsrStruct",
       {std::pair{"gamma", to_string(self.gamma())},
        std::pair{"gamma2", to_string(self.gamma2())},
-       std::pair{"rel_mass", to_string(self.rel_mass())},
        std::pair{"beta", to_string(self.beta())},
        std::pair{"dz_slice", to_string(self.dz_slice())},
        std::pair{"ds_track_step", to_string(self.ds_track_step())},
        std::pair{"s_kick", to_string(self.s_kick())},
        std::pair{"s_chord_kick", to_string(self.s_chord_kick())},
+       std::pair{"dL_s_kick", to_string(self.dL_s_kick())},
        std::pair{"y_source", to_string(self.y_source())},
        std::pair{"kick_factor", to_string(self.kick_factor())},
+       std::pair{"step_factor", to_string(self.step_factor())},
        std::pair{"actual_track_step", to_string(self.actual_track_step())},
        std::pair{"x0_bunch", to_string(self.x0_bunch())},
        std::pair{"y0_bunch", to_string(self.y0_bunch())},
@@ -5208,6 +5212,7 @@ std::string to_string(const Bmad::SSourceCalc &self) {
       &self,
       "Bmad::SSourceCalc",
       {std::pair{"err_flag", to_string(self.err_flag)},
+       std::pair{"source_ahead", to_string(self.source_ahead)},
        std::pair{"s_source", to_string(self.s_source)}}
   );
 }

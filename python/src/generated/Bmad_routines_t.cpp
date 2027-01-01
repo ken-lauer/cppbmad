@@ -1214,11 +1214,7 @@ err : bool
       nb::arg("s_start") = nb::none(),
       nb::arg("s_end") = nb::none(),
       nb::arg("bunch_track") = nb::none(),
-      R"""($OMP THREADPRIVATE(csr_kick1_ptr, csr_csr_ptr, csr_einfo_s_ptr, csr_dr_match_ptr)
-
- Subroutine track1_bunch_csr (bunch, ele, centroid, err, s_start, s_end, bunch_track)
-
- Routine to track a bunch of particles through an element with csr radiation effects.
+      R"""(Routine to track a bunch of particles through an element with csr radiation effects.
 
 Parameters
 ----------

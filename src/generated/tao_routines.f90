@@ -2574,7 +2574,8 @@ subroutine fortran_tao_evaluate_datum_at_s (datum, tao_lat, ele, ele_ref, valid_
   f_value_ptr = f_value
 end subroutine
 subroutine fortran_tao_evaluate_element_parameters (err, param_name, values, print_err, &
-    dflt_ele, dflt_source, dflt_component, dflt_uni, eval_point, info) bind(c)
+    dflt_ele, dflt_source, dflt_component, dflt_uni, dflt_eval_point, info, drop_slaves) &
+    bind(c)
 
   use array_desc_mod
   use bmad_struct, only: ele_struct
@@ -2598,9 +2599,14 @@ subroutine fortran_tao_evaluate_element_parameters (err, param_name, values, pri
   type(c_ptr), intent(in), value :: dflt_uni  ! 0D_NOT_integer
   integer(c_int) :: f_dflt_uni
   integer(c_int), pointer :: f_dflt_uni_ptr
-  type(c_ptr), intent(in), value :: eval_point  ! 0D_NOT_integer
-  integer(c_int) :: f_eval_point
-  integer(c_int), pointer :: f_eval_point_ptr
+  type(c_ptr), intent(in), value :: dflt_eval_point  ! 0D_NOT_integer
+  integer(c_int) :: f_dflt_eval_point
+  integer(c_int), pointer :: f_dflt_eval_point_ptr
+  type(c_ptr), intent(in), value :: drop_slaves  ! 0D_NOT_logical
+  logical(c_bool), pointer :: f_drop_slaves
+  logical, target :: f_drop_slaves_native
+  logical, pointer :: f_drop_slaves_native_ptr
+  logical(c_bool), pointer :: f_drop_slaves_ptr
   ! ** Out parameters **
   type(c_ptr), intent(in), value :: err  ! 0D_NOT_logical
   logical :: f_err
@@ -2640,18 +2646,26 @@ subroutine fortran_tao_evaluate_element_parameters (err, param_name, values, pri
   else
     f_dflt_uni_ptr => null()
   endif
-  ! in: f_eval_point 0D_NOT_integer
-  if (c_associated(eval_point)) then
-    call c_f_pointer(eval_point, f_eval_point_ptr)
+  ! in: f_dflt_eval_point 0D_NOT_integer
+  if (c_associated(dflt_eval_point)) then
+    call c_f_pointer(dflt_eval_point, f_dflt_eval_point_ptr)
   else
-    f_eval_point_ptr => null()
+    f_dflt_eval_point_ptr => null()
   endif
   !! container type array (1D_ALLOC_type)
   nullify(f_info)
   if (c_associated(info))   call c_f_pointer(info, f_info)
+  ! in: f_drop_slaves 0D_NOT_logical
+  if (c_associated(drop_slaves)) then
+    call c_f_pointer(drop_slaves, f_drop_slaves_ptr)
+    f_drop_slaves_native = f_drop_slaves_ptr
+    f_drop_slaves_native_ptr => f_drop_slaves_native
+  else
+    f_drop_slaves_native_ptr => null()
+  endif
   call tao_evaluate_element_parameters(f_err, f_param_name, f_values%data, f_print_err, &
-      f_dflt_ele, f_dflt_source, f_dflt_component_call_ptr, f_dflt_uni_ptr, f_eval_point_ptr, &
-      f_info%data)
+      f_dflt_ele, f_dflt_source, f_dflt_component_call_ptr, f_dflt_uni_ptr, &
+      f_dflt_eval_point_ptr, f_info%data, f_drop_slaves_native_ptr)
 
   ! out: f_err 0D_NOT_logical
   call c_f_pointer(err, f_err_ptr)
@@ -5644,7 +5658,8 @@ subroutine fortran_tao_param_value_at_s (dat_name, ele_to_s, ele_here, orbit, er
 end subroutine
 subroutine fortran_tao_param_value_routine (str, use_good_user, saved_prefix, stack, err_flag, &
     print_err, dflt_component, dflt_source, dflt_ele_ref, dflt_ele_start, dflt_ele, &
-    dflt_dat_or_var_index, dflt_uni, dflt_eval_point, dflt_s_offset, dflt_orbit, datum) bind(c)
+    dflt_dat_or_var_index, dflt_uni, dflt_eval_point, dflt_s_offset, dflt_orbit, datum, &
+    drop_slaves) bind(c)
 
   use array_desc_mod
   use tao_struct, only: tao_data_struct, tao_eval_node_struct
@@ -5684,6 +5699,11 @@ subroutine fortran_tao_param_value_routine (str, use_good_user, saved_prefix, st
   type(c_ptr), intent(in), value :: dflt_s_offset  ! 0D_NOT_real
   real(c_double) :: f_dflt_s_offset
   real(c_double), pointer :: f_dflt_s_offset_ptr
+  type(c_ptr), intent(in), value :: drop_slaves  ! 0D_NOT_logical
+  logical(c_bool), pointer :: f_drop_slaves
+  logical, target :: f_drop_slaves_native
+  logical, pointer :: f_drop_slaves_native_ptr
+  logical(c_bool), pointer :: f_drop_slaves_ptr
   ! ** Inout parameters **
   type(c_ptr), value :: stack  ! 0D_NOT_type
   type(tao_eval_node_struct), pointer :: f_stack
@@ -5772,10 +5792,19 @@ subroutine fortran_tao_param_value_routine (str, use_good_user, saved_prefix, st
   ! inout: f_datum 0D_NOT_type
   nullify(f_datum)
   if (c_associated(datum))   call c_f_pointer(datum, f_datum)
+  ! in: f_drop_slaves 0D_NOT_logical
+  if (c_associated(drop_slaves)) then
+    call c_f_pointer(drop_slaves, f_drop_slaves_ptr)
+    f_drop_slaves_native = f_drop_slaves_ptr
+    f_drop_slaves_native_ptr => f_drop_slaves_native
+  else
+    f_drop_slaves_native_ptr => null()
+  endif
   call tao_param_value_routine(f_str, f_use_good_user, f_saved_prefix, f_stack, f_err_flag, &
       f_print_err, f_dflt_component_call_ptr, f_dflt_source_call_ptr, f_dflt_ele_ref, &
       f_dflt_ele_start, f_dflt_ele, f_dflt_dat_or_var_index_call_ptr, f_dflt_uni_ptr, &
-      f_dflt_eval_point_ptr, f_dflt_s_offset_ptr, f_dflt_orbit, f_datum)
+      f_dflt_eval_point_ptr, f_dflt_s_offset_ptr, f_dflt_orbit, f_datum, &
+      f_drop_slaves_native_ptr)
 
 end subroutine
 subroutine fortran_tao_parse_command_args (error, cmd_line) bind(c)
